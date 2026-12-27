@@ -16,6 +16,7 @@ phone = max(phones, key=lambda d: int(d["name"].split()[1]))
 print("Capturing", phone["name"], file=sys.stderr)
 print(phone["udid"])' "$display")"
 mkdir -p .build/screens
+xcrun swiftc -O Scripts/Screenshots.swift -o .build/check-capture
 xcrun simctl bootstatus "$device" -b
 xcrun simctl install "$device" "$app"
 xcrun simctl status_bar "$device" override --time "9:41" --batteryLevel 100
@@ -34,9 +35,19 @@ for language in zh-Hans zh-Hant en ja; do
     else
       sleep 4
     fi
-    kill -0 "$pid"
-    xcrun simctl io "$device" screenshot ".build/screens/$language/$page.png"
-    sips -Z 840 -s format jpeg -s formatOptions 87 ".build/screens/$language/$page.png" \
+    capture=".build/screens/$language/$page.png"
+    for attempt in 1 2 3 4; do
+      kill -0 "$pid"
+      xcrun simctl io "$device" screenshot "$capture"
+      if .build/check-capture --check "$capture"; then break; fi
+      if [[ $attempt == 4 ]]; then
+        echo "No rendered UI for $language/$page after $attempt captures" >&2
+        exit 1
+      fi
+      echo "Waiting for $language/$page to render"
+      sleep 4
+    done
+    sips -Z 840 -s format jpeg -s formatOptions 87 "$capture" \
       --out ".build/preview/$language/$page.jpg" >/dev/null
   done
 done
