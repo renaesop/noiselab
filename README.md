@@ -74,4 +74,6 @@ Mac 上还可以执行 `Scripts/mac.sh` 和 `open .build/NoiseLab.app` 体验界
 
 请按[真机清单](Tests/DeviceChecklist.md)测试扬声器、运动检测和系统打断。模拟器没有真实声路，无法确认物理干涉效果。
 
-[商店文案](fastlane/metadata)和[截图](fastlane/screenshots)按语言整理。在已登录开发者账号的完整 Xcode 环境中，设置签名团队环境变量 `TEAM_ID`，执行 `Scripts/distribute.sh --export` 导出本地签名包。显式使用 `--upload` 时才上传到 App Store Connect。发布凭据留在 Xcode 钥匙串，公开的 Actions 构建不包含签名密钥。
+[商店文案](fastlane/metadata)和[截图](fastlane/screenshots)按语言整理。在已登录开发者账号的完整 Xcode 环境中，设置签名团队环境变量 `TEAM_ID`，执行 `Scripts/distribute.sh --export` 导出本地签名包。显式使用 `--upload` 时才上传到 App Store Connect。
+
+[App Store upload](.github/workflows/app-store.yml) 只接受仓库所有者从 `main` 手动发起的发布。签名和上传分别使用 `app-store` 环境中的凭据。流程会校验签名、应用标识、构建号和安装包内的语言资源，上传后还要在 App Store Connect 选择构建并提交审核。日常 CI 和拉取请求不使用发布凭据。
