@@ -79,7 +79,7 @@ Mac 上还可以执行 `Scripts/mac.sh` 和 `open .build/NoiseLab.app` 体验界
 ## 信号从哪里来
 
 - **AVAudioEngine → Accelerate**　读取实际采样率，使用 8192 点 Hann 窗和 50% 重叠 FFT。频谱按对数频率聚合为 84 个频带。声级先对功率做时间平均，再转成分贝。
-- **Sound Analysis → 可能的声源**　Apple 内置分类器在设备上推断。分类与频谱走独立队列，声音不会上传。
+- **Sound Analysis → 可能的声源**　Apple 内置分类器在设备上推断。分类与频谱走独立队列，声音不会上传。系统会把相互重叠的几秒声音一起分类。干涉实验后，只有整段分析窗口都避开实验和停声后的缓冲时间，声源线索才会重新计入历史和热点。
 - **Core Motion → 移动提示**　加速度和旋转速率辅助判断手机是否稳定。
 - **相位跟踪 → 单频控制**　根据相邻帧相位估计频率，复数解调得到目标音幅相。渲染器独立限幅，超过 400 ms 没有控制更新就静音，迟到的指令不能重新发声。另按音频采样数独立限制单次最长 8 秒。
 
@@ -102,3 +102,5 @@ xcrun simctl launch --terminate-running-process booted io.github.renaesop.noisel
 [商店文案](fastlane/metadata)和[截图](fastlane/screenshots)按语言整理。在已登录开发者账号的完整 Xcode 环境中，设置签名团队环境变量 `TEAM_ID`，执行 `Scripts/distribute.sh --export` 导出本地签名包。显式使用 `--upload` 时才上传到 App Store Connect。
 
 [App Store upload](.github/workflows/app-store.yml) 只接受仓库所有者从 `main` 手动发起的发布。签名和上传分别使用 `app-store` 环境中的凭据。流程会校验签名、应用标识、构建号和安装包内的语言资源，上传后还要在 App Store Connect 选择构建并提交审核。日常 CI 和拉取请求不使用发布凭据。
+
+仓库所有者可在已用 `gh` 登录的本机执行 `node Scripts/app-store-status.mjs`，查看最近四个 iOS 版本的审核状态和最近四次构建的处理状态。这个[只读工作流](.github/workflows/app-store-status.yml)仅向 Apple 请求 NoiseLab 的版本和构建列表。临时令牌限定为两项读取操作，日志里的回复经加密，仅发起查询的本机进程能解密。查询不会上传新构建或更改提审状态。
