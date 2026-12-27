@@ -1,0 +1,16 @@
+The lights are off, but something is still humming. Is it the fridge, a fan or the power supply under your desk?
+
+Set your iPhone down, start measuring and look for a persistent spike. Switch off one appliance. If the spike vanishes and comes back when the appliance starts again, you have a lead.
+
+Read the room
+Follow the current level, energy average, maximum and dominant frequency. Switch on A-weighting to give less weight to low frequencies. Look back over the last 30 seconds to see when a sound changed.
+
+Explore the spectrum
+Drag across the chart to inspect a frequency band. See how much energy falls in the low, mid and high ranges. On-device classification suggests possible sound sources and shows confidence separately from energy.
+
+Try a quiet experiment
+Start with a silent simulation. A virtual speaker tries to counter a steady 180 Hz hum. On a stationary iPhone, you can also run a short speaker experiment with a steady tone. Move the phone or tap Stop to end it.
+
+No account, ads or in-app purchases. Audio and motion data stay on your device. NoiseLab saves no recordings.
+
+Levels are relative to digital full scale (dBFS) by default. Calibration with a reference meter provides an estimate for the current session only. Do not use it for safety or compliance decisions. The speaker test measures one tone at the microphone. Other locations can get louder. Keep volume low and the phone away from your ears.

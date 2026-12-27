@@ -1,8 +1,15 @@
 <!doctype html><html lang="zh-Hans"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>NoiseLab · 帮助与支持</title>
-<link rel="stylesheet" href="style.css"><link rel="icon" href="icon.png">
-<nav><a href="./"><img width="42" height="42" src="icon.png" alt="">NoiseLab</a><a href="privacy/">隐私政策</a></nav>
-<main><h1>听见嗡嗡声，<br>怎么找出它的来源？</h1>
+<link rel="stylesheet" href="/noiselab/style.css"><link rel="icon" href="/noiselab/icon.png">
+<nav><a href="./"><img width="42" height="42" src="/noiselab/icon.png" alt="">NoiseLab</a><a href="privacy/">隐私政策</a></nav>
+<div class="langs"><a hreflang="zh-Hans" href="/noiselab/?lang=zh-Hans">简体中文</a><a hreflang="zh-Hant" href="/noiselab/zh-Hant/?lang=zh-Hant">繁體中文</a><a hreflang="en" href="/noiselab/en/?lang=en">English</a><a hreflang="ja" href="/noiselab/ja/?lang=ja">日本語</a></div>
+<script>
+if (!location.search) {
+  const lang = navigator.language.toLowerCase();
+  const folder = lang.startsWith("ja") ? "ja" : /^zh-(tw|hk|mo|hant)/.test(lang) ? "zh-Hant" : lang.startsWith("zh") ? "" : "en";
+  if (folder) location.replace("/noiselab/" + folder + "/");
+}
+</script><main><h1>听见嗡嗡声，<br>怎么找出它的来源？</h1>
 <p>点「开始实测」，把手机放稳，记下主频。打开「构成」看哪一段频带最强。保持手机不动，关掉一件可疑的电器，看那根频谱柱是否随之下降。</p>
 <h2>为什么显示负数？</h2><p>dBFS 以数字满刻度为零点，负值很常见。可在测量设置中使用已知参考声级校准，得到本次测量的估算值。请勿将读数用于职业安全或合规判定。</p>
 <h2>麦克风无法使用</h2><p>在 iPhone 设置中打开「隐私与安全性」下的「麦克风」，允许 NoiseLab 访问。断开外部音频设备，退出通话后重新开始测量。</p>

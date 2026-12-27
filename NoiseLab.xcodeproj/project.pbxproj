@@ -59,6 +59,7 @@
 		AB0000000000000000000011 = {isa = XCConfigurationList; buildConfigurations = (AB0000000000000000000014, AB0000000000000000000015,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
 		AB0000000000000000000012 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
 			SDKROOT = iphoneos;
+			ALWAYS_SEARCH_USER_PATHS = NO;
 			IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 			SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 			SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -67,6 +68,7 @@
 		};};
 		AB0000000000000000000013 = {isa = XCBuildConfiguration; name = Release; buildSettings = {
 			SDKROOT = iphoneos;
+			ALWAYS_SEARCH_USER_PATHS = NO;
 			IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 			SWIFT_COMPILATION_MODE = wholemodule;
 			DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";

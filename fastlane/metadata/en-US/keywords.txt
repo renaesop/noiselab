@@ -1,0 +1,1 @@
+noise,meter,decibel,frequency,analyzer,acoustics,hum,harmonics,interference,FFT,microphone

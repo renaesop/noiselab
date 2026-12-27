@@ -1,8 +1,15 @@
 <!doctype html><html lang="zh-Hans"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>NoiseLab · 隐私政策</title>
-<link rel="stylesheet" href="../style.css"><link rel="icon" href="../icon.png">
-<nav><a href="../"><img width="42" height="42" src="../icon.png" alt="">NoiseLab</a><a href="../">帮助与支持</a></nav>
-<main><h1>隐私政策</h1>
+<link rel="stylesheet" href="/noiselab/style.css"><link rel="icon" href="/noiselab/icon.png">
+<nav><a href="../"><img width="42" height="42" src="/noiselab/icon.png" alt="">NoiseLab</a><a href="../">帮助与支持</a></nav>
+<div class="langs"><a hreflang="zh-Hans" href="/noiselab/privacy/?lang=zh-Hans">简体中文</a><a hreflang="zh-Hant" href="/noiselab/zh-Hant/privacy/?lang=zh-Hant">繁體中文</a><a hreflang="en" href="/noiselab/en/privacy/?lang=en">English</a><a hreflang="ja" href="/noiselab/ja/privacy/?lang=ja">日本語</a></div>
+<script>
+if (!location.search) {
+  const lang = navigator.language.toLowerCase();
+  const folder = lang.startsWith("ja") ? "ja" : /^zh-(tw|hk|mo|hant)/.test(lang) ? "zh-Hant" : lang.startsWith("zh") ? "" : "en";
+  if (folder) location.replace("/noiselab/" + folder + "/privacy/");
+}
+</script><main><h1>隐私政策</h1>
 <p>生效日期 2026 年 12 月 27 日</p><p>NoiseLab 免费使用，无需注册，没有广告、内购、第三方统计或跨应用追踪。App 不收集或上传个人数据。</p>
 <h2>麦克风</h2><p>选择「开始实测」并授权后，App 在设备内存中实时处理音频，计算电平、频谱和可能的声音类别，或测量干涉效果。App 不保存录音，也不把音频传到服务器。模拟信号完全在设备上生成。</p>
 <h2>设备运动</h2><p>实测时使用加速度和旋转速率检测移动，提示测量干扰并停止发声实验。运动读数仅在本机处理。</p>

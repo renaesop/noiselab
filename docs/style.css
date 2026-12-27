@@ -9,3 +9,4 @@ h1 {font-size:clamp(32px,6vw,50px);line-height:1.25;letter-spacing:-1px;margin:4
 h2 {font-size:21px;margin-top:32px;margin-bottom:4px}
 p {color:#bcc7c5;margin:4px 0 18px}
 footer {border-top:1px solid #29302e;padding-top:24px;margin-top:48px}
+.langs {display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;font-size:14px}.langs a {color:#a6b6b4}nav {flex-wrap:wrap}

@@ -8,13 +8,14 @@
 <img src="https://img.shields.io/badge/SwiftUI-Liquid%20Glass-c2fb57?labelColor=191d1c" alt="SwiftUI">
 </p>
 <p align="center"><b>免费 · 无广告 · 无内购 · 不留录音</b></p>
+<p align="center"><a href="https://renaesop.github.io/noiselab/?lang=zh-Hans">简体中文</a> · <a href="https://renaesop.github.io/noiselab/zh-Hant/">繁體中文</a> · <a href="https://renaesop.github.io/noiselab/en/">English</a> · <a href="https://renaesop.github.io/noiselab/ja/">日本語</a></p>
 
 <p align="center">
-<img width="31%" src="fastlane/screenshots/zh-Hans/large-01-level.png" alt="模拟声级仪表">
-<img width="31%" src="fastlane/screenshots/zh-Hans/large-02-composition.png" alt="频谱和频段能量">
-<img width="31%" src="fastlane/screenshots/zh-Hans/large-03-experiment.png" alt="无声干涉实验">
+<img width="31%" src="fastlane/screenshots/zh-Hans/medium-01-level.png" alt="模拟声级仪表">
+<img width="31%" src="fastlane/screenshots/zh-Hans/medium-02-composition.png" alt="频谱和频段能量">
+<img width="31%" src="fastlane/screenshots/zh-Hans/medium-03-experiment.png" alt="无声干涉实验">
 </p>
-<p align="center"><sub>三张图来自 iPhone 模拟器，展示内置模拟信号。</sub></p>
+<p align="center"><sub>iPhone 模拟器实拍 · 内置无声演示 · 图中变化仅代表虚拟声场</sub></p>
 
 ## 一分钟，找出房间里的低频声
 
@@ -43,6 +44,8 @@
 
 ## 在本地运行
 
+界面、权限说明和实验提示会跟随系统语言，支持简体中文、繁体中文、英文和日文。
+
 用 Xcode 26 或更新版本打开 [NoiseLab.xcodeproj](NoiseLab.xcodeproj)，选择 NoiseLab 方案。模拟器可直接运行演示。真机选择自己的签名团队，按需更换 Bundle ID。最低系统为 iOS 17，较新系统使用原生 Liquid Glass 控件。
 
 ```sh
@@ -61,6 +64,14 @@ Mac 上还可以执行 `Scripts/mac.sh` 和 `open .build/NoiseLab.app` 体验界
 - **Core Motion → 移动提示**　加速度和旋转速率辅助判断手机是否稳定。
 - **相位跟踪 → 单频控制**　根据相邻帧相位估计频率，复数解调得到目标音幅相。渲染器独立限幅，超过 400 ms 没有控制更新就静音。
 
-[算法自检](Tests/Checks.swift)覆盖已知信号、校准、模拟声路、异常退出和输出保护。[GitHub Actions](https://github.com/renaesop/noiselab/actions/workflows/ios.yml) 自动运行这些检查，编译 iPhone 和模拟器版本，并在模拟器中启动三个页面。
+[算法自检](Tests/Checks.swift)覆盖已知信号、校准、模拟声路、异常退出和输出保护。[GitHub Actions](https://github.com/renaesop/noiselab/actions/workflows/ios.yml) 自动运行这些检查，编译 iPhone 和模拟器版本，并在模拟器中逐一启动四种语言的三个页面。
+
+想体验模拟器版本，可以从通过的构建中下载 **NoiseLab-Simulator**，解压内部的 ZIP，将 NoiseLab.app 拖到运行中的 iPhone 模拟器。**NoiseLab-Unsigned-Archive** 是未签名的设备归档，无法直接安装。
 
 [帮助与支持](https://renaesop.github.io/noiselab/) · [隐私政策](https://renaesop.github.io/noiselab/privacy/) · [反馈问题](https://github.com/renaesop/noiselab/issues)
+
+## 上架前验证
+
+请按[真机清单](Tests/DeviceChecklist.md)测试扬声器、运动检测和系统打断。模拟器没有真实声路，无法确认物理干涉效果。
+
+[商店文案](fastlane/metadata)和[截图](fastlane/screenshots)按语言整理。在已登录开发者账号的完整 Xcode 环境中，设置签名团队环境变量 `TEAM_ID`，执行 `Scripts/distribute.sh --export` 导出本地签名包。显式使用 `--upload` 时才上传到 App Store Connect。发布凭据留在 Xcode 钥匙串，公开的 Actions 构建不包含签名密钥。

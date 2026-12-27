@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#c026d3"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="32" font-weight="600" fill="#ffffff">N</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="ground" x2=".65" y2="1">
+      <stop stop-color="#1f2b1f"/><stop offset="1" stop-color="#060a0c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#ground)"/>
+  <path d="M207 466v92M329 354v316M451 231v562M573 399v226M695 315v394M817 452v120" stroke="#c2fb57" stroke-width="94" stroke-linecap="round"/>
 </svg>
