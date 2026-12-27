@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths-ignore:
       - 'docs/**'
+      - 'Scripts/sign-release.sh'
+      - '.github/workflows/app-store.yml'
       - 'fastlane/**'
       - 'assets/**'
       - '**/*.md'

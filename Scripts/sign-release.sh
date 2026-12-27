@@ -71,7 +71,7 @@ xcodebuild -quiet -exportArchive -archivePath "$archive" -exportPath "$out" \
 ditto -x -k "$out/NoiseLab.ipa" "$folder/ipa"
 app="$folder/ipa/Payload/NoiseLab.app"
 codesign --verify --deep --strict "$app"
-codesign -d --entitlements - "$app" > "$folder/entitlements.plist" 2>/dev/null
+codesign -d --xml --entitlements - "$app" > "$folder/entitlements.plist" 2>/dev/null
 [[ "$(/usr/libexec/PlistBuddy -c 'Print :application-identifier' "$folder/entitlements.plist")" == "$team.$bundle" ]]
 python3 - "$folder/entitlements.plist" <<'PY'
 import plistlib, sys
