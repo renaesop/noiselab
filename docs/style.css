@@ -1,0 +1,11 @@
+:root {color-scheme:dark;background:#0c1010;color:#f4f6ee;font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+body {max-width:680px;margin:0 auto;padding:44px 24px 60px}
+nav,footer {display:flex;align-items:center;gap:20px;font-size:15px}
+nav a:first-child {margin-right:auto;display:flex;gap:10px;align-items:center;color:white;font-size:22px;font-weight:700}
+a {color:#c2fb57;text-decoration:none}
+a:hover {text-decoration:underline}
+img {border-radius:12px}
+h1 {font-size:clamp(32px,6vw,50px);line-height:1.25;letter-spacing:-1px;margin:48px 0 20px}
+h2 {font-size:21px;margin-top:32px;margin-bottom:4px}
+p {color:#bcc7c5;margin:4px 0 18px}
+footer {border-top:1px solid #29302e;padding-top:24px;margin-top:48px}

@@ -1,5 +1,59 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<p align="center"><img src="docs/icon.png" width="100" alt="NoiseLab 波形图标"></p>
+<h1 align="center">NoiseLab · 噪声实验室</h1>
+<p align="center"><strong>夜深了，到底是哪台机器还在嗡嗡响？</strong></p>
+<p align="center">把 iPhone 放在桌上，看看那一声「嗡」落在哪个频率。</p>
+<p align="center">
+<a href="https://github.com/renaesop/noiselab/actions/workflows/ios.yml"><img src="https://github.com/renaesop/noiselab/actions/workflows/ios.yml/badge.svg" alt="iOS 构建状态"></a>
+<img src="https://img.shields.io/badge/iOS-17%2B-14191b?logo=apple" alt="iOS 17+">
+<img src="https://img.shields.io/badge/SwiftUI-Liquid%20Glass-c2fb57?labelColor=191d1c" alt="SwiftUI">
+</p>
+<p align="center"><b>免费 · 无广告 · 无内购 · 不留录音</b></p>
 
-# noiselab
+## 一分钟，找出房间里的低频声
 
-Created in [T3 Code](https://t3.codes).
+1. **放稳手机，点「开始实测」。** 看一眼主频。比如，房间里一直有一根 180 Hz 的尖峰。
+2. **切到「构成」，拖动频谱。** 看低、中、高频各占多少能量。声源识别给出可能的线索。
+3. **保持位置不变，每次关掉一件电器。** 如果关掉风扇时尖峰消失，再打开它又回来，你就找到了值得排查的对象。
+
+首次打开是无声模拟，不需要麦克风权限。进入「实验」就能看虚拟扬声器怎样改变一支 180 Hz 的纯音。
+
+## 读懂这三个数
+
+| 读数 | 它能告诉你什么 |
+| --- | --- |
+| 声级 | 默认 dBFS，以数字满刻度为基准。负数很正常。用参考仪表做一次校准后，可查看本次会话的估算声压级。 |
+| 频带能量 | 20–250 Hz、250 Hz–2 kHz、2–20 kHz 的未计权能量分布。声源旁的百分比则是模型置信度。 |
+| 目标音变化 | 干涉前后，指定频率在麦克风位置的电平差。负值表示这个位置的目标音变弱。 |
+
+## 手机能靠扬声器抵消噪声吗？
+
+可以试一次很小的实验。把 iPhone 放在桌上，远离耳朵，调低媒体音量，等待稳定的 100–450 Hz 主音。确认后，App 会测量基线，发出短探测音，估计扬声器到麦克风之间的振幅和相位变化，再根据剩余信号调节输出。
+
+- 单次最长 8 秒。移动手机、切走页面、输入过强或目标音持续增响会中止实验。
+- 只适合稳定的单一音调。其他位置可能更响，请勿贴耳操作。人声、突发声和整个房间的降噪都超出这个实验的能力。
+- 模拟信号不会驱动扬声器。虚拟声场的读数不能预测手机实测效果。
+- 没有参考仪器时，请比较同一设备、同一位置的变化。不要用估算值作安全或合规判定。
+
+## 在本地运行
+
+用 Xcode 26 或更新版本打开 [NoiseLab.xcodeproj](NoiseLab.xcodeproj)，选择 NoiseLab 方案。模拟器可直接运行演示。真机选择自己的签名团队，按需更换 Bundle ID。最低系统为 iOS 17，较新系统使用原生 Liquid Glass 控件。
+
+```sh
+git clone https://github.com/renaesop/noiselab.git
+cd noiselab
+Scripts/check.sh
+open NoiseLab.xcodeproj
+```
+
+Mac 上还可以执行 `Scripts/mac.sh` 和 `open .build/NoiseLab.app` 体验界面与麦克风分析。Mac 版只提供无声干涉模拟。
+
+## 信号从哪里来
+
+- **AVAudioEngine → Accelerate**　读取实际采样率，使用 8192 点 Hann 窗和 50% 重叠 FFT。频谱按对数频率聚合为 84 个频带。声级先对功率做时间平均，再转成分贝。
+- **Sound Analysis → 可能的声源**　Apple 内置分类器在设备上推断。分类与频谱走独立队列，声音不会上传。
+- **Core Motion → 移动提示**　加速度和旋转速率辅助判断手机是否稳定。
+- **相位跟踪 → 单频控制**　根据相邻帧相位估计频率，复数解调得到目标音幅相。渲染器独立限幅，超过 400 ms 没有控制更新就静音。
+
+[算法自检](Tests/Checks.swift)覆盖已知信号、校准、模拟声路、异常退出和输出保护。[GitHub Actions](https://github.com/renaesop/noiselab/actions/workflows/ios.yml) 自动运行这些检查，编译 iPhone 和模拟器版本，并在模拟器中启动三个页面。
+
+[帮助与支持](https://renaesop.github.io/noiselab/) · [隐私政策](https://renaesop.github.io/noiselab/privacy/) · [反馈问题](https://github.com/renaesop/noiselab/issues)

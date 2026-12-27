@@ -1,0 +1,25 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+app=".build/simulator/Build/Products/Debug-iphonesimulator/NoiseLab.app"
+bundle="$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")"
+device="$(xcrun simctl list devices available -j | python3 -c '
+import json, sys
+devices = json.load(sys.stdin)["devices"]
+phones = [d for runtime, group in devices.items() if ".iOS-" in runtime
+          for d in group if d["name"].startswith("iPhone")]
+preferred = [d for d in phones if "Pro Max" in d["name"]]
+print((preferred or phones)[-1]["udid"])')"
+mkdir -p .build/screens
+xcrun simctl bootstatus "$device" -b
+xcrun simctl install "$device" "$app"
+xcrun simctl status_bar "$device" override --time "9:41" --batteryLevel 100
+trap 'xcrun simctl status_bar "$device" clear' EXIT
+for page in level composition experiment; do
+    launch="$(xcrun simctl launch --terminate-running-process "$device" "$bundle" -DemoPage "$page")"
+    echo "$launch"
+    pid="${launch##* }"
+    sleep 4
+    kill -0 "$pid"
+    xcrun simctl io "$device" screenshot ".build/screens/$page.png"
+done

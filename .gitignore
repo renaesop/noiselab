@@ -1,0 +1,16 @@
+.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+*.xcresult
+*.ipa
+*.xcarchive
+*.p12
+*.mobileprovision
+*.p8
+*.cer
+*.pem
+*.key
+.env*
+*.provisionprofile

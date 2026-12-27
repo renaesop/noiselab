@@ -1,0 +1,227 @@
+import SwiftUI
+
+enum Page: String, CaseIterable {
+    case level = "监测", composition = "构成", experiment = "实验"
+    var icon: String {
+        switch self {
+        case .level: return "gauge.with.dots.needle.50percent"
+        case .composition: return "waveform"
+        case .experiment: return "tuningfork"
+        }
+    }
+}
+
+struct Dashboard: View {
+    @ObservedObject var model: LabModel
+    @State var page = Page.level
+    @State private var settings = false
+    @State private var sources = false
+    @State private var confirmSound = false
+    @Namespace private var tabs
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var sourceName: String {
+        switch model.mode {
+        case .demo: return "模拟信号"
+        case .live: return "实测中"
+        case .held: return "已暂停"
+        }
+    }
+
+    var body: some View {
+        GeometryReader { proxy in
+            let compact = proxy.size.height < 751
+            VStack(spacing: 0) {
+                header.padding(.horizontal, 22).frame(height: compact ? 55 : 65)
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 0) {
+                        switch page {
+                        case .level:
+                            Monitor(model: model, detail: { page = .composition }, compact: compact)
+                        case .composition:
+                            Composition(model: model)
+                        case .experiment:
+                            Experiment(model: model)
+                        }
+                    }
+                    .padding(.horizontal, 22).padding(.top, compact ? 5 : 10).padding(.bottom, 14)
+                    .frame(maxWidth: .infinity)
+                }.id(page)
+                primaryButton.padding(.horizontal, 22).padding(.top, 5).padding(.bottom, compact ? 8 : 12)
+                HStack(spacing: 0) {
+                    ForEach(Page.allCases, id: \.self) { tab in
+                        Button {
+                            if page != tab { model.stopLab("切换页面，已停声") }
+                            withAnimation(reduceMotion ? nil : .snappy(duration: 0.32)) { page = tab }
+                        } label: {
+                            VStack(spacing: 5) {
+                                Image(systemName: tab.icon).font(.system(size: 21, weight: .medium)).frame(height: 23)
+                                Text(tab.rawValue).font(.system(size: 12, weight: .semibold))
+                            }
+                            .foregroundStyle(page == tab ? Ink.lime : Ink.faint)
+                            .frame(maxWidth: .infinity, minHeight: compact ? 48 : 54)
+                            .background {
+                                if page == tab {
+                                    Capsule().fill(Ink.lime.opacity(0.115))
+                                        .matchedGeometryEffect(id: "selected", in: tabs)
+                                }
+                            }
+                            .contentShape(Capsule())
+                        }.accessibilityAddTraits(page == tab ? .isSelected : [])
+                    }
+                }
+                .padding(5).floatingGlass(in: Capsule())
+                .padding(.horizontal, 22).padding(.bottom, 6)
+            }
+        }
+        .background {
+            ZStack {
+                Ink.background
+                RadialGradient(colors: [Ink.lime.opacity(0.056), .clear],
+                               center: .topLeading, startRadius: 0, endRadius: 375)
+                RadialGradient(colors: [Ink.cyan.opacity(0.045), .clear],
+                               center: .bottomTrailing, startRadius: 0, endRadius: 270)
+            }.ignoresSafeArea()
+        }
+        .foregroundStyle(.white).buttonStyle(.plain).preferredColorScheme(.dark)
+        #if DEBUG && targetEnvironment(simulator)
+        .onAppear {
+            switch UserDefaults.standard.string(forKey: "DemoPage") {
+            case "composition": page = .composition
+            case "experiment": page = .experiment
+            default: break
+            }
+        }
+        #endif
+        .sheet(isPresented: $settings) { Preferences(model: model) }
+        .confirmationDialog("切换输入将重置本次统计和校准", isPresented: $sources, titleVisibility: .visible) {
+            if model.mode != .live {
+                Button("开始麦克风实测") { Task { await model.startLive() } }
+            }
+            if model.mode != .demo {
+                Button("使用模拟信号（不发声）") { model.startDemo() }
+            }
+            Button("取消", role: .cancel) {}
+        }
+        .alert("启动内置扬声器？", isPresented: $confirmSound) {
+            Button("取消", role: .cancel) {}
+            Button("开始 8 秒实验") { model.beginLab() }
+        } message: {
+            Text("请先调低音量，把手机放远，勿贴耳。探测音和干涉音可能使声音增强。实验只评估手机麦克风处的目标频率。")
+        }
+        .alert("测量提示", isPresented: Binding(get: { model.problem != nil },
+                                             set: { if !$0 { model.problem = nil } })) {
+            Button("知道了") { model.problem = nil }
+            #if os(iOS)
+            if model.problem?.contains("权限") == true {
+                Button("前往设置") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                }
+            }
+            #endif
+        } message: { Text(model.problem ?? "") }
+    }
+
+    private var header: some View {
+        HStack(spacing: 12) {
+            Wordmark()
+            Spacer()
+            Button {
+                model.stopLab()
+                sources = true
+            } label: {
+                HStack(spacing: 6) {
+                    Circle().fill(model.mode == .live ? Ink.lime : (model.mode == .demo ? Ink.orange : Ink.faint))
+                        .frame(width: 7, height: 7)
+                    Text(sourceName).font(.system(size: 12, weight: .medium))
+                    Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold)).foregroundStyle(Ink.faint)
+                }.padding(.horizontal, 11).frame(height: 37).floatingGlass(in: Capsule(), interactive: true).frame(minHeight: 44)
+            }.disabled(model.starting).accessibilityHint("切换输入")
+            Button {
+                model.stopLab()
+                settings = true
+            } label: {
+                Image(systemName: "slider.horizontal.3").font(.system(size: 19, weight: .medium))
+                    .frame(width: 40, height: 40).floatingGlass(in: Circle(), interactive: true).frame(minHeight: 44)
+            }.accessibilityLabel("测量设置")
+        }
+    }
+
+    @ViewBuilder private var primaryButton: some View {
+        if page == .experiment && model.mode != .held {
+            if model.lab.active {
+                Button { model.stopLab() } label: {
+                    Label(model.mode == .demo ? "停止模拟" : "立即停声", systemImage: "stop.fill")
+                        .callToAction(color: Ink.orange)
+                }
+            } else {
+                Button {
+                    if model.mode == .demo { model.beginLab() } else { confirmSound = true }
+                } label: {
+                    Label(model.mode == .demo ? "运行无声模拟" : "开始干涉实验", systemImage: "play.fill")
+                        .callToAction(color: model.labRestriction == nil ? Ink.lime : Ink.faint)
+                }.disabled(model.labRestriction != nil)
+            }
+        } else if model.mode == .live {
+            Button { model.stop() } label: {
+                Label("停止测量", systemImage: "stop.fill").callToAction(color: Ink.orange)
+            }
+        } else {
+            Button { Task { await model.startLive() } } label: {
+                Label(model.starting ? "正在连接麦克风" : "开始实测", systemImage: "mic.fill").callToAction()
+            }.disabled(model.starting)
+        }
+    }
+}
+
+struct Preferences: View {
+    @ObservedObject var model: LabModel
+    @State private var reference = 74.0
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Picker("声级计权", selection: $model.weighted) {
+                        Text("未计权").tag(false)
+                        Text("A 计权").tag(true)
+                    }.pickerStyle(.segmented)
+                } header: { Text("声级显示") } footer: {
+                    Text("A 计权会降低低频的权重。频谱和干涉实验始终使用未计权输入。")
+                }
+                Section {
+                    LabeledContent("当前单位", value: model.unit)
+                    if model.mode == .live {
+                        Stepper("参考声级  \(decimal(reference)) dB SPL", value: $reference, in: 30...110, step: 0.5)
+                        Button("用最近 3 秒校准") {
+                            model.calibrate(reference: reference)
+                            dismiss()
+                        }
+                        if model.offset != nil {
+                            Button("清除校准", role: .destructive) { model.clearCalibration() }
+                        }
+                    }
+                } header: { Text("参考校准") } footer: {
+                    Text("默认 dBFS 表示相对数字满刻度的电平。实测时将参考声级计放在手机旁，使用稳定的 1 kHz 声源，输入参考仪表的未计权读数。校准只对本次测量有效，估算值不能用于合规检测。")
+                }
+                Section("隐私与实验") {
+                    Text("音频只在本机内存中分析，不保存录音。运动传感器用于提示手持干扰，并在手机移动时中止发声。")
+                    Text("模拟信号不访问麦克风或扬声器。真机实验只允许内置扬声器短时发声。")
+                    Link("隐私政策", destination: URL(string: "https://renaesop.github.io/noiselab/privacy/")!)
+                    Link("帮助与支持", destination: URL(string: "https://renaesop.github.io/noiselab/")!)
+                }
+            }
+            .formStyle(.grouped)
+            .navigationTitle("测量设置")
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("完成") { dismiss() }
+                }
+            }
+        }.tint(Ink.lime).preferredColorScheme(.dark)
+        #if os(macOS)
+        .frame(width: 400, height: 580)
+        #endif
+    }
+}

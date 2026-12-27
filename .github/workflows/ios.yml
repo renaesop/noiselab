@@ -1,0 +1,52 @@
+name: iOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: DSP checks and iOS build
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check project and signal processing
+        run: |
+          xcodebuild -version
+          plutil -lint NoiseLab.xcodeproj/project.pbxproj
+          Scripts/check.sh
+      - name: Build for iPhone without signing
+        run: |
+          xcodebuild -quiet -project NoiseLab.xcodeproj -scheme NoiseLab \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath .build/device CODE_SIGNING_ALLOWED=NO build
+      - name: Build iOS Simulator app
+        run: |
+          xcodebuild -quiet -project NoiseLab.xcodeproj -scheme NoiseLab \
+            -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath .build/simulator build
+          ditto -c -k --keepParent .build/simulator/Build/Products/Debug-iphonesimulator/NoiseLab.app \
+            .build/NoiseLab-Simulator.zip
+      - name: Launch demo on a simulated iPhone
+        run: Scripts/smoke.sh
+      - name: Save simulator app and screenshots
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: NoiseLab-Simulator
+          path: |
+            .build/NoiseLab-Simulator.zip
+            .build/screens/*.png
+          if-no-files-found: error
+          retention-days: 14
