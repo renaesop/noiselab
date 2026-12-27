@@ -23,7 +23,12 @@ for language in zh-Hans zh-Hant en ja; do
     launch="$(xcrun simctl launch --terminate-running-process "$device" "$bundle" -AppleLanguages "($language)" -DemoPage "$page")"
     echo "$launch"
     pid="${launch##* }"
-    sleep 4
+    # A cold MapKit session may show only the grid until the first tiles arrive.
+    if [[ "$page" == hotspots && "$language" == zh-Hans ]]; then
+      sleep 22
+    else
+      sleep 4
+    fi
     kill -0 "$pid"
     xcrun simctl io "$device" screenshot ".build/screens/$language/$page.png"
     sips -Z 840 -s format jpeg -s formatOptions 87 ".build/screens/$language/$page.png" \

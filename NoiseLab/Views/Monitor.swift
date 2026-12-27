@@ -86,7 +86,7 @@ struct Composition: View {
                         Text(names[i]).font(.subheadline.weight(.medium))
                         Text(ranges[i]).font(.caption).foregroundStyle(Ink.faint)
                         Spacer()
-                        Text(String(format: "%.1f%%", meter.latest.fractions[i] * 100))
+                        Text(bandPercentage(meter.latest.fractions[i]))
                             .monospacedDigit().font(.subheadline.weight(.semibold))
                     }.accessibilityElement(children: .combine)
                 }

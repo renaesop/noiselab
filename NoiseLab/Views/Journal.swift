@@ -237,7 +237,7 @@ private struct BandBreakdown: View {
             }.frame(height: 7).background(Ink.rule).clipShape(Capsule())
             HStack {
                 ForEach(0..<3, id: \.self) { i in
-                    Text(bands[i] + " " + String(format: "%.0f%%", shares[i]))
+                    Text(bands[i] + " " + bandPercentage(shares[i]))
                         .foregroundStyle(Ink.bands[i]).lineLimit(1).minimumScaleFactor(0.75)
                     if i != 2 { Spacer(minLength: 3) }
                 }

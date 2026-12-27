@@ -2,6 +2,9 @@ import Foundation
 
 extension Checks {
     static func historyTests() async throws {
+        check([0.61, 0.32, 0.07].map(bandPercentage) == ["61.0%", "32.0%", "7.0%"] &&
+              [0.0, 1.0].map(bandPercentage) == ["0.0%", "100.0%"],
+              "live, saved and hotspot band labels convert fractions to percentages")
         check(MeasurementRecord(meter: Meter(), calibration: nil) == nil, "empty sessions do not create records")
         let cell = PlaceCell(latitude: 31.230416, longitude: 121.473705, accuracy: 30)!
         let nearby = PlaceCell(latitude: 31.230365, longitude: 121.473761, accuracy: 80)!
