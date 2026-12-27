@@ -8,7 +8,16 @@ struct NoiseLabApp: App {
     var body: some Scene {
         WindowGroup {
             Dashboard(model: model)
-                .onAppear { if model.mode == .demo { model.startDemo() } }
+                .onAppear {
+                    if model.mode == .demo {
+                        model.startDemo()
+                        #if DEBUG && targetEnvironment(simulator)
+                        if UserDefaults.standard.string(forKey: "DemoPage") == "experiment" {
+                            model.beginLab()
+                        }
+                        #endif
+                    }
+                }
                 .onChange(of: scenePhase) { _, phase in
                     if phase != .active { model.stopLab("应用已离开前台，已停声") }
                     if phase == .background { model.stop() }

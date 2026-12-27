@@ -8,7 +8,7 @@ import json, sys
 devices = json.load(sys.stdin)["devices"]
 phones = [d for runtime, group in devices.items() if ".iOS-" in runtime
           for d in group if d["name"].startswith("iPhone")]
-preferred = [d for d in phones if "Pro Max" in d["name"]]
+preferred = [d for d in phones if d["name"] == "iPhone 17 Pro"] or [d for d in phones if d["name"].endswith(" Pro")]
 print((preferred or phones)[-1]["udid"])')"
 mkdir -p .build/screens
 xcrun simctl bootstatus "$device" -b

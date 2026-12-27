@@ -9,6 +9,13 @@
 </p>
 <p align="center"><b>免费 · 无广告 · 无内购 · 不留录音</b></p>
 
+<p align="center">
+<img width="31%" src="fastlane/screenshots/zh-Hans/large-01-level.png" alt="模拟声级仪表">
+<img width="31%" src="fastlane/screenshots/zh-Hans/large-02-composition.png" alt="频谱和频段能量">
+<img width="31%" src="fastlane/screenshots/zh-Hans/large-03-experiment.png" alt="无声干涉实验">
+</p>
+<p align="center"><sub>三张图来自 iPhone 模拟器，展示内置模拟信号。</sub></p>
+
 ## 一分钟，找出房间里的低频声
 
 1. **放稳手机，点「开始实测」。** 看一眼主频。比如，房间里一直有一根 180 Hz 的尖峰。
