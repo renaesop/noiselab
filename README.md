@@ -85,7 +85,7 @@ Mac 上还可以执行 `Scripts/mac.sh` 和 `open .build/NoiseLab.app` 体验界
 
 [算法自检](Tests/Checks.swift)覆盖已知信号、校准、模拟声路、异常退出和输出保护。[回路测试](Tests/AcousticLoop.swift)将扬声器渲染的 PCM 延迟 10–100 毫秒后送回分析器，检验声源变化与控制中断。[GitHub Actions](https://github.com/renaesop/noiselab/actions/workflows/ios.yml) 自动运行这些检查，编译 iPhone 和模拟器版本，并在模拟器中逐一启动四种语言的五个页面。
 
-[下载 1.1 模拟器预览版](https://github.com/renaesop/noiselab/releases/tag/v1.1.0-preview.1)，解压后把 NoiseLab.app 拖到运行中的 iPhone 模拟器。运行下面的命令可以直接用四条虚拟记录预览热点。结束后从主屏幕正常启动，就能回到自己的记录。
+[下载 1.1 模拟器预览版](https://github.com/renaesop/noiselab/releases/tag/v1.1.0-preview.2)，解压后把 NoiseLab.app 拖到运行中的 iPhone 模拟器。运行下面的命令可以直接用四条虚拟记录预览热点。结束后从主屏幕正常启动，就能回到自己的记录。
 
 ```sh
 xcrun simctl launch --terminate-running-process booted io.github.renaesop.noiselab -DemoPage hotspots
