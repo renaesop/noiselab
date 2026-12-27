@@ -4,6 +4,23 @@ import SoundAnalysis
 extension Checks {
     // Check the live system taxonomy, not just an app-maintained list of example keys.
     static func soundLabelTests() throws {
+        var window = ClassificationWindow.measuring
+        check(window.accepts(start: 10) && !window.accepts(start: .nan), "clean input sample timestamps")
+        window.setExperimentActive(true)
+        window.receivedBuffer(endingAt: 11.5)
+        check(!window.accepts(start: 10), "exclude classifier results while the speaker test is armed")
+        window.setExperimentActive(false)
+        check(!window.accepts(start: 10), "stop cannot admit a delayed result before new input arrives")
+        window.receivedBuffer(endingAt: 12.5)
+        window.setExperimentActive(false)
+        window.receivedBuffer(endingAt: 14)
+        check(!window.accepts(start: 11.5) && !window.accepts(start: 12.99) && window.accepts(start: 13),
+              "reject three-second windows overlapping the probe or its settling time")
+        window.setExperimentActive(true)
+        window.setExperimentActive(false)
+        window.receivedBuffer(endingAt: 19)
+        check(!window.accepts(start: 13) && window.accepts(start: 19.5),
+              "a new experiment invalidates old results and clean classifications resume")
         let request = try SNClassifySoundRequest(classifierIdentifier: .version1)
         let identifiers = request.knownClassifications
         check(!identifiers.isEmpty, "Sound Analysis classifier vocabulary is available")

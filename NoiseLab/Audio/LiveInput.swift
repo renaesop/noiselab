@@ -135,6 +135,7 @@ final class LiveInput {
     }
 
     func send(_ command: ToneCommand) {
+        classifier?.setExperimentActive(command.hz != 0)
         frequency.withLock { $0 = command.hz }
         renderer?.submit(command)
     }
