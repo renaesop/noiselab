@@ -1,18 +1,21 @@
 import SwiftUI
 
 enum Page: String, CaseIterable {
-    case level = "监测", composition = "构成", experiment = "实验"
+    case level = "监测", composition = "构成", experiment = "实验", journal = "历史"
     var icon: String {
         switch self {
         case .level: return "gauge.with.dots.needle.50percent"
         case .composition: return "waveform"
         case .experiment: return "tuningfork"
+        case .journal: return "clock.arrow.circlepath"
         }
     }
 }
 
 struct Dashboard: View {
     @ObservedObject var model: LabModel
+    @StateObject private var book = HistoryBook()
+    @Environment(\.scenePhase) private var phase
     @State var page = Page.level
     @State private var settings = false
     @State private var sources = false
@@ -42,12 +45,18 @@ struct Dashboard: View {
                             Composition(model: model)
                         case .experiment:
                             Experiment(model: model)
+                        case .journal:
+                            Journal(book: book, weighted: model.weighted)
                         }
                     }
                     .padding(.horizontal, 22).padding(.top, compact ? 5 : 10).padding(.bottom, 14)
                     .frame(maxWidth: .infinity)
                 }.id(page)
-                primaryButton.padding(.horizontal, 22).padding(.top, 5).padding(.bottom, compact ? 8 : 12)
+                if let notice = book.notice {
+                    Text(notice).font(.footnote.weight(.medium)).foregroundStyle(Ink.cyan)
+                        .multilineTextAlignment(.center).padding(.horizontal, 18).padding(.vertical, 4)
+                }
+                primaryButton.disabled(book.saving).padding(.horizontal, 22).padding(.top, 5).padding(.bottom, compact ? 8 : 12)
                 HStack(spacing: 0) {
                     ForEach(Page.allCases, id: \.self) { tab in
                         Button {
@@ -89,11 +98,20 @@ struct Dashboard: View {
             switch UserDefaults.standard.string(forKey: "DemoPage") {
             case "composition": page = .composition
             case "experiment": page = .experiment
+            case "history", "hotspots": page = .journal
             default: break
             }
         }
         #endif
-        .sheet(isPresented: $settings) { Preferences(model: model) }
+        .onAppear { book.open() }
+        .onChange(of: phase) { _, phase in
+            if phase == .active { book.reload() }
+        }
+        .sheet(isPresented: $settings) { Preferences(model: model, book: book) }
+        .alert(L("测量历史"), isPresented: Binding(get: { book.problem != nil },
+                                             set: { if !$0 { book.problem = nil } })) {
+            Button(L("知道了")) { book.problem = nil }
+        } message: { Text(book.problem ?? "") }
         .confirmationDialog(L("切换输入将重置本次统计和校准"), isPresented: $sources, titleVisibility: .visible) {
             if model.mode != .live {
                 Button(L("开始麦克风实测")) { Task { await model.startLive() } }
@@ -163,11 +181,19 @@ struct Dashboard: View {
                 }.disabled(model.labRestriction != nil)
             }
         } else if model.mode == .live {
-            Button { model.stop() } label: {
-                Label(L("停止测量"), systemImage: "stop.fill").callToAction(color: Ink.orange)
+            Button {
+                let meter = model.meter
+                let offset = model.offset
+                model.stop()
+                book.save(meter: meter, calibration: offset)
+            } label: {
+                Label(L("停止并保存"), systemImage: "stop.fill").callToAction(color: Ink.orange)
             }
         } else {
-            Button { Task { await model.startLive() } } label: {
+            Button {
+                if page == .journal { page = .level }
+                Task { await model.startLive() }
+            } label: {
                 Label(model.starting ? L("正在连接麦克风") : L("开始实测"), systemImage: "mic.fill").callToAction()
             }.disabled(model.starting)
         }
@@ -176,6 +202,7 @@ struct Dashboard: View {
 
 struct Preferences: View {
     @ObservedObject var model: LabModel
+    @ObservedObject var book: HistoryBook
     @State private var reference = 74.0
     @Environment(\.dismiss) private var dismiss
 
@@ -205,6 +232,7 @@ struct Preferences: View {
                 } header: { Text(L("参考校准")) } footer: {
                     Text(L("默认 dBFS 表示相对数字满刻度的电平。实测时将参考声级计放在手机旁，使用稳定的 1 kHz 声源，输入参考仪表的未计权读数。校准只对本次测量有效，估算值不能用于合规检测。"))
                 }
+                Section(L("测量历史")) { HistoryOptions(book: book) }
                 Section(L("隐私与实验")) {
                     Text(L("音频只在本机内存中分析，不保存录音。运动传感器用于提示手持干扰，并在手机移动时中止发声。"))
                     Text(L("模拟信号不访问麦克风或扬声器。真机实验只允许内置扬声器短时发声。"))

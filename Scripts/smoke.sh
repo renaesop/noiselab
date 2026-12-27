@@ -18,13 +18,15 @@ trap 'xcrun simctl status_bar "$device" clear' EXIT
 for language in zh-Hans zh-Hant en ja; do
   test -s "$app/$language.lproj/Localizable.strings"
   test -s "$app/$language.lproj/InfoPlist.strings"
-  mkdir -p ".build/screens/$language"
-  for page in level composition experiment; do
+  mkdir -p ".build/screens/$language" ".build/preview/$language"
+  for page in level composition experiment history hotspots; do
     launch="$(xcrun simctl launch --terminate-running-process "$device" "$bundle" -AppleLanguages "($language)" -DemoPage "$page")"
     echo "$launch"
     pid="${launch##* }"
     sleep 4
     kill -0 "$pid"
     xcrun simctl io "$device" screenshot ".build/screens/$language/$page.png"
+    sips -Z 840 -s format jpeg -s formatOptions 87 ".build/screens/$language/$page.png" \
+      --out ".build/preview/$language/$page.jpg" >/dev/null
   done
 done

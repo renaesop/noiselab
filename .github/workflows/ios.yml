@@ -57,6 +57,15 @@ jobs:
             .build/NoiseLab-Simulator.zip
       - name: Launch demo on a simulated iPhone
         run: Scripts/smoke.sh
+      - name: Save a compact visual review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: NoiseLab-Preview
+          path: |
+            .build/NoiseLab-Simulator.zip
+            .build/preview/**/*.jpg
+          if-no-files-found: error
+          retention-days: 7
       - name: Save simulator app and screenshots
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

@@ -100,6 +100,9 @@ final class LabModel: ObservableObject {
                 guard let self, let stream, self.session === stream, !self.lab.active,
                       self.now > self.resumeAfter else { return }
                 self.labels = labels
+                if let best = labels?.first {
+                    self.meter.noteSource(best.id, confidence: best.confidence)
+                }
             }
         }
         stream.onMotion = { [weak self, weak stream] movement in

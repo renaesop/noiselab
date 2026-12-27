@@ -18,6 +18,7 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 <key>CFBundleExecutable</key><string>NoiseLab</string>
 <key>CFBundleName</key><string>NoiseLab</string>
 <key>CFBundlePackageType</key><string>APPL</string>
+<key>NSLocationWhenInUseUsageDescription</key><string>Optional location for saved readings, hotspots and weather.</string>
 <key>NSMicrophoneUsageDescription</key><string>实时分析环境声，不保存录音。</string>
 </dict></plist>
 PLIST

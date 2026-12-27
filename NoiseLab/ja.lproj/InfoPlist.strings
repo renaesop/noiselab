@@ -1,2 +1,3 @@
 "NSMicrophoneUsageDescription" = "音声を録音として保存せず、端末上で音量、周波数と音源の候補を分析します。";
 "NSMotionUsageDescription" = "移動や振動を検知して手ぶれの影響を知らせ、端末が動いたらスピーカー実験を停止します。";
+"NSLocationWhenInUseUsageDescription" = "測定を停止して保存するときに、おおよその位置を使って自分の騒音マップを作成し、測定時の天気を調べます。";

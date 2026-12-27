@@ -13,7 +13,7 @@ def slots(text):
     return collections.Counter(re.findall(r"%[a-zA-Z@]", text))
 
 locales = ["en", "ja", "zh-Hant", "zh-Hans"]
-for name, count in [("Localizable", 141), ("InfoPlist", 2), ("SoundSources", 314)]:
+for name, count in [("Localizable", 199), ("InfoPlist", 3), ("SoundSources", 314)]:
     reference = {}
     for locale in locales:
         file = pathlib.Path("NoiseLab", locale + ".lproj", name + ".strings")

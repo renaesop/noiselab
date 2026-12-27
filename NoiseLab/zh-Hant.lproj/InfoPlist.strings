@@ -1,2 +1,3 @@
 "NSMicrophoneUsageDescription" = "即時分析環境聲級、頻譜和聲源，在本機處理，不保存錄音。";
 "NSMotionUsageDescription" = "檢測手機移動和振動，提示測量干擾並中止發聲實驗。";
+"NSLocationWhenInUseUsageDescription" = "停止並儲存量測時，可選用大致地點顯示個人噪音熱點，並查詢當時的天氣。";

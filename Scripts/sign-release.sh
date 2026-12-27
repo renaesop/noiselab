@@ -73,6 +73,17 @@ app="$folder/ipa/Payload/NoiseLab.app"
 codesign --verify --deep --strict "$app"
 codesign -d --entitlements - "$app" > "$folder/entitlements.plist" 2>/dev/null
 [[ "$(/usr/libexec/PlistBuddy -c 'Print :application-identifier' "$folder/entitlements.plist")" == "$team.$bundle" ]]
+python3 - "$folder/entitlements.plist" <<'PY'
+import plistlib, sys
+with open(sys.argv[1], "rb") as file:
+    actual = plistlib.load(file)
+with open("NoiseLab/NoiseLab.entitlements", "rb") as file:
+    expected = plistlib.load(file)
+for key, value in expected.items():
+    if actual.get(key) != value:
+        raise SystemExit("Unexpected distribution entitlement: " + key)
+print("Verified WeatherKit and iCloud Drive entitlements in signed IPA")
+PY
 [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")" == "$bundle" ]]
 [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Info.plist")" == "$BUILD_NUMBER" ]]
 plutil -lint "$app/PrivacyInfo.xcprivacy"

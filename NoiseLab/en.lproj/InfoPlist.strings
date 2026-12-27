@@ -1,2 +1,3 @@
 "NSMicrophoneUsageDescription" = "Analyze sound levels, frequencies and likely sources on this device without saving recordings.";
 "NSMotionUsageDescription" = "Detect movement and vibration, flag handling noise and stop the speaker test if the phone moves.";
+"NSLocationWhenInUseUsageDescription" = "Optionally use an approximate area when saving a reading to map your noise hotspots and look up weather for that hour.";
