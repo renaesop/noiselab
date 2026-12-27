@@ -19,7 +19,7 @@ struct NoiseLabApp: App {
                     }
                 }
                 .onChange(of: scenePhase) { _, phase in
-                    if phase != .active { model.stopLab("应用已离开前台，已停声") }
+                    if phase != .active { model.stopLab(L("应用已离开前台，已停声")) }
                     if phase == .background { model.stop() }
                 }
                 .onDisappear { model.stop() }

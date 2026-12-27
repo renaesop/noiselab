@@ -5,7 +5,9 @@ import ImageIO
 // Preserve the simulator pixels and dimensions. Encode as RGB for App Store Connect.
 guard CommandLine.arguments.count == 2 else { fatalError("Pass the simulator screenshot directory") }
 let root = URL(fileURLWithPath: CommandLine.arguments[1])
-let output = URL(fileURLWithPath: "fastlane/screenshots/zh-Hans")
+let locales = ["zh-Hans", "zh-Hant", "en", "ja"]
+let language = locales.contains(root.lastPathComponent) ? root.lastPathComponent : "zh-Hans"
+let output = URL(fileURLWithPath: "fastlane/screenshots/" + language)
 try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
 for (index, page) in ["level", "composition", "experiment"].enumerated() {
     let file = root.appendingPathComponent(page + ".png")

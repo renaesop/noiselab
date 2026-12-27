@@ -8,8 +8,8 @@
 			isa = PBXProject;
 			attributes = { BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600; };
 			buildConfigurationList = AB0000000000000000000010;
-			developmentRegion = "zh-Hans";
-			knownRegions = ("zh-Hans", en, Base);
+			developmentRegion = en;
+			knownRegions = (en, "zh-Hans", "zh-Hant", ja, Base);
 			mainGroup = AB0000000000000000000002;
 			productRefGroup = AB0000000000000000000003;
 			preferredProjectObjectVersion = 77;

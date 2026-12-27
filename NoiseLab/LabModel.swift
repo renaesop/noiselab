@@ -15,6 +15,7 @@ final class LabModel: ObservableObject {
     @Published private(set) var offset: Double?
     @Published var weighted = false
     @Published var problem: String?
+    private(set) var permissionDenied = false
 
     private var session: LiveInput?
     private var demo = Simulation()
@@ -28,25 +29,25 @@ final class LabModel: ObservableObject {
     private var requestID = UUID()
     private var now: Double { ProcessInfo.processInfo.systemUptime }
 
-    var inputName: String { session?.sensorName ?? (mode == .demo ? "合成信号" : "测量已停止") }
+    var inputName: String { session?.sensorName ?? (mode == .demo ? L("合成信号") : L("测量已停止")) }
     var unit: String {
-        if offset != nil { return weighted ? "dB(A) 估算" : "dB SPL 估算" }
+        if offset != nil { return weighted ? L("dB(A) 估算") : L("dB SPL 估算") }
         return weighted ? "dBFS · A" : "dBFS"
     }
     var motionStatus: String {
-        if mode == .demo { return "模拟环境" }
-        if mode != .live || lastMotion == 0 || now - lastMotion > 0.6 { return "无运动数据" }
-        return now - lastDisturbance < 1 ? "手机移动中" : "手机静止"
+        if mode == .demo { return L("模拟环境") }
+        if mode != .live || lastMotion == 0 || now - lastMotion > 0.6 { return L("无运动数据") }
+        return now - lastDisturbance < 1 ? L("手机移动中") : L("手机静止")
     }
     var labRestriction: String? {
-        if mode == .held || starting { return "请先开始测量或切换到演示" }
+        if mode == .held || starting { return L("请先开始测量或切换到演示") }
         if mode == .live {
             if let restriction { return restriction }
-            if lastMotion == 0 || now - lastMotion > 0.6 { return "等待运动传感器数据" }
-            if now - lastDisturbance < 1 { return "请保持手机静止" }
+            if lastMotion == 0 || now - lastMotion > 0.6 { return L("等待运动传感器数据") }
+            if now - lastDisturbance < 1 { return L("请保持手机静止") }
         }
         guard let hz = meter.latest.lockedHz, Interference.range.contains(hz) else {
-            return "等待 100–450 Hz 的稳定主音"
+            return L("等待 100–450 Hz 的稳定主音")
         }
         return nil
     }
@@ -81,8 +82,9 @@ final class LabModel: ObservableObject {
         let allowed = await AVAudioApplication.requestRecordPermission()
         guard requestID == id else { return }
         starting = false
+        permissionDenied = !allowed
         guard allowed else {
-            problem = "需要麦克风权限。请前往系统设置，允许 NoiseLab 访问麦克风，也可以继续使用模拟信号。"
+            problem = L("需要麦克风权限。请前往系统设置，允许 NoiseLab 访问麦克风，也可以继续使用模拟信号。")
             return
         }
         stop()
@@ -107,7 +109,7 @@ final class LabModel: ObservableObject {
                 self.movement = movement
                 if movement.disturbed {
                     self.lastDisturbance = self.now
-                    self.stopLab("手机发生移动，已停声")
+                    self.stopLab(L("手机发生移动，已停声"))
                 }
             }
         }
@@ -147,15 +149,15 @@ final class LabModel: ObservableObject {
         case .live:
             if now - lastInput > 1.5 {
                 stop()
-                problem = "麦克风没有返回数据，请重新开始测量。"
+                problem = L("麦克风没有返回数据，请重新开始测量。")
                 return
             }
             if restriction != session?.outputRestriction { restriction = session?.outputRestriction }
             if lab.active {
                 if let restriction { stopLab(restriction) }
-                if now - lastMotion > 0.6 { stopLab("运动数据中断，已停声") }
-                if now - lastInput > 0.35 { stopLab("输入中断，已停声") }
-                if now - startedLab >= Interference.timeout { stopLab("计时结束，已停声") }
+                if now - lastMotion > 0.6 { stopLab(L("运动数据中断，已停声")) }
+                if now - lastInput > 0.35 { stopLab(L("输入中断，已停声")) }
+                if now - startedLab >= Interference.timeout { stopLab(L("计时结束，已停声")) }
             }
         case .held: break
         }
@@ -179,7 +181,7 @@ final class LabModel: ObservableObject {
         session?.send(lab.command)
     }
 
-    func stopLab(_ reason: String = "已手动停止") {
+    func stopLab(_ reason: String = L("已手动停止")) {
         guard lab.active else { return }
         session?.send(ToneCommand())
         lab.stop(reason)
@@ -189,7 +191,7 @@ final class LabModel: ObservableObject {
     func calibrate(reference: Double) {
         guard mode == .live, !lab.active, now - lastDisturbance > 3,
               let delta = meter.calibrationOffset(referenceDB: reference) else {
-            problem = "请保持手机静止，让参考声连续稳定至少 3 秒，电平波动需小于 2 dB。"
+            problem = L("请保持手机静止，让参考声连续稳定至少 3 秒，电平波动需小于 2 dB。")
             return
         }
         offset = delta

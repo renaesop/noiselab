@@ -7,8 +7,8 @@ enum CaptureError: LocalizedError {
     case unavailable, route
     var errorDescription: String? {
         switch self {
-        case .unavailable: return "没有可用的麦克风输入，请检查音频设备。"
-        case .route: return "请断开外接音频设备，使用 iPhone 内置麦克风。"
+        case .unavailable: return L("没有可用的麦克风输入，请检查音频设备。")
+        case .route: return L("请断开外接音频设备，使用 iPhone 内置麦克风。")
         }
     }
 }
@@ -25,7 +25,7 @@ final class LiveInput {
     private var tokens: [NSObjectProtocol] = []
     private var hasTap = false
     private(set) var rate = 0.0
-    private(set) var sensorName = "麦克风"
+    private(set) var sensorName = L("麦克风")
     #if os(iOS)
     private let session = AVAudioSession.sharedInstance()
     private let motion = CMMotionManager()
@@ -41,14 +41,14 @@ final class LiveInput {
         let route = session.currentRoute
         guard route.inputs.count == 1, route.inputs.first?.portType == .builtInMic,
               route.outputs.count == 1, route.outputs.first?.portType == .builtInSpeaker else {
-            return "仅支持内置麦克风和扬声器"
+            return L("仅支持内置麦克风和扬声器")
         }
-        if session.outputVolume == 0 { return "请用侧键打开少量媒体音量" }
-        if session.outputVolume > 0.25 { return "请将媒体音量调至 25% 以内" }
-        if !engine.isRunning { return "音频引擎已停止" }
+        if session.outputVolume == 0 { return L("请用侧键打开少量媒体音量") }
+        if session.outputVolume > 0.25 { return L("请将媒体音量调至 25% 以内") }
+        if !engine.isRunning { return L("音频引擎已停止") }
         return nil
         #else
-        return "扬声器实验需要 iPhone 真机，可切换至模拟信号"
+        return L("扬声器实验需要 iPhone 真机，可切换至模拟信号")
         #endif
     }
 
@@ -61,7 +61,7 @@ final class LiveInput {
         #if !targetEnvironment(simulator) && !targetEnvironment(macCatalyst)
         guard session.currentRoute.inputs.first?.portType == .builtInMic else { throw CaptureError.route }
         #endif
-        sensorName = session.currentRoute.inputs.first?.portName ?? "内置麦克风"
+        sensorName = session.currentRoute.inputs.first?.portName ?? L("内置麦克风")
         #endif
         let input = engine.inputNode
         let format = input.outputFormat(forBus: 0)
@@ -92,7 +92,7 @@ final class LiveInput {
         input.installTap(onBus: 0, bufferSize: 2048, format: format) { [weak self] buffer, time in
             guard let self, let channel = buffer.floatChannelData?[0], buffer.frameLength > 0 else { return }
             guard self.slots.wait(timeout: .now()) == .success else {
-                self.onStop?("音频处理超时，已停止测量")
+                self.onStop?(L("音频处理超时，已停止测量"))
                 return
             }
             let samples = Array(UnsafeBufferPointer(start: channel, count: Int(buffer.frameLength)))
@@ -101,7 +101,7 @@ final class LiveInput {
                 guard let self else { return }
                 defer { self.slots.signal() }
                 if let expected = stream.expected, expected != position {
-                    self.onStop?("输入信号中断，请重新测量")
+                    self.onStop?(L("输入信号中断，请重新测量"))
                     return
                 }
                 stream.expected = position + Int64(samples.count)
@@ -143,7 +143,7 @@ final class LiveInput {
         let token = NotificationCenter.default.addObserver(forName: name, object: object, queue: .main) {
             [weak self] _ in
             self?.send(ToneCommand())
-            self?.onStop?("音频设备或系统状态变化，已停止测量")
+            self?.onStop?(L("音频设备或系统状态变化，已停止测量"))
         }
         tokens.append(token)
     }

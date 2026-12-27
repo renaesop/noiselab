@@ -11,17 +11,17 @@ struct SoundLabel: Equatable {
     }
 
     private static let names = [
-        "speech": "说话声", "conversation": "交谈声", "shout": "喊声",
-        "laughter": "笑声", "baby_crying": "婴儿哭声", "music": "音乐", "singing": "歌声",
-        "silence": "安静", "environmental_noise": "环境底噪", "white_noise": "白噪声",
-        "traffic": "道路交通", "traffic_noise": "车流声", "vehicle": "车辆", "car": "汽车",
-        "motorcycle": "摩托车", "car_horn": "汽车鸣笛", "airplane": "飞机", "train": "火车",
-        "engine": "发动机", "engine_idling": "发动机怠速", "siren": "警笛", "alarm": "警报",
-        "mechanical_fan": "风扇", "air_conditioner": "空调", "vacuum_cleaner": "吸尘器",
-        "wind": "风声", "wind_noise": "风噪", "rain": "雨声", "water": "水声", "thunder": "雷声",
-        "bird": "鸟鸣", "dog": "狗叫", "dog_bark": "犬吠", "cat": "猫叫",
-        "footsteps": "脚步声", "typing": "打字声", "keyboard_typing": "键盘声",
-        "door_slam": "关门声", "knock": "敲击声", "drill": "电钻", "hammer": "锤击声"
+        "speech": L("说话声"), "conversation": L("交谈声"), "shout": L("喊声"),
+        "laughter": L("笑声"), "baby_crying": L("婴儿哭声"), "music": L("音乐"), "singing": L("歌声"),
+        "silence": L("安静"), "environmental_noise": L("环境底噪"), "white_noise": L("白噪声"),
+        "traffic": L("道路交通"), "traffic_noise": L("车流声"), "vehicle": L("车辆"), "car": L("汽车"),
+        "motorcycle": L("摩托车"), "car_horn": L("汽车鸣笛"), "airplane": L("飞机"), "train": L("火车"),
+        "engine": L("发动机"), "engine_idling": L("发动机怠速"), "siren": L("警笛"), "alarm": L("警报"),
+        "mechanical_fan": L("风扇"), "air_conditioner": L("空调"), "vacuum_cleaner": L("吸尘器"),
+        "wind": L("风声"), "wind_noise": L("风噪"), "rain": L("雨声"), "water": L("水声"), "thunder": L("雷声"),
+        "bird": L("鸟鸣"), "dog": L("狗叫"), "dog_bark": L("犬吠"), "cat": L("猫叫"),
+        "footsteps": L("脚步声"), "typing": L("打字声"), "keyboard_typing": L("键盘声"),
+        "door_slam": L("关门声"), "knock": L("敲击声"), "drill": L("电钻"), "hammer": L("锤击声")
     ]
 }
 

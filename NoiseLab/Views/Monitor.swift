@@ -13,16 +13,16 @@ struct Monitor: View {
                       hasInput: meter.duration > 0, clipped: meter.latest.clipped)
                 .frame(height: compact ? 202 : 245)
             HStack(spacing: 0) {
-                Readout(title: "能量平均", value: meter.duration > 0 ? decimal(model.value(meter.average)) : "—")
+                Readout(title: L("能量平均"), value: meter.duration > 0 ? decimal(model.value(meter.average)) : "—")
                 Rectangle().fill(Ink.rule).frame(width: 1, height: 34)
-                Readout(title: "最高声级", value: meter.duration > 0 ? decimal(model.value(meter.highest)) : "—")
+                Readout(title: L("最高声级"), value: meter.duration > 0 ? decimal(model.value(meter.highest)) : "—")
                 Rectangle().fill(Ink.rule).frame(width: 1, height: 34)
-                Readout(title: "主频 · Hz", value: frequencyLabel(meter.latest.dominant))
+                Readout(title: L("主频 · Hz"), value: frequencyLabel(meter.latest.dominant))
             }
             Button(action: detail) {
                 VStack(spacing: 15) {
                     HStack {
-                        Text("实时频谱").font(.headline)
+                        Text(L("实时频谱")).font(.headline)
                         Spacer()
                         Text(meter.latest.character).font(.subheadline).foregroundStyle(Ink.faint)
                         Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(Ink.faint)
@@ -30,7 +30,7 @@ struct Monitor: View {
                     TraceView(bars: meter.latest.bars).frame(height: compact ? 79 : 105)
                 }.panel()
             }
-            .accessibilityHint("查看频谱和可能的声源")
+            .accessibilityHint(L("查看频谱和可能的声源"))
             .buttonStyle(.plain)
             HStack {
                 Label(model.motionStatus, systemImage: model.mode == .demo ? "waveform" : "gyroscope")
@@ -48,30 +48,30 @@ struct Monitor: View {
 
 struct Composition: View {
     @ObservedObject var model: LabModel
-    private let names = ["低频", "中频", "高频"]
+    private let names = [L("低频"), L("中频"), L("高频")]
     private let ranges = ["20–250 Hz", "250 Hz–2 kHz", "2–20 kHz"]
     private var meter: Meter { model.meter }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack(alignment: .lastTextBaseline) {
-                Text("声音构成").font(.title.bold())
+                Text(L("声音构成")).font(.title.bold())
                 Spacer()
                 Text(meter.latest.character).font(.subheadline).foregroundStyle(Ink.lime)
             }
             VStack(alignment: .leading, spacing: 16) {
                 HStack {
-                    Text("频谱").font(.headline)
+                    Text(L("频谱")).font(.headline)
                     Spacer()
-                    Text("拖动查看频带").font(.caption).foregroundStyle(Ink.faint)
+                    Text(L("拖动查看频带")).font(.caption).foregroundStyle(Ink.faint)
                 }
                 TraceView(bars: meter.latest.bars, inspect: true).frame(height: 156)
             }.panel()
             VStack(alignment: .leading, spacing: 16) {
                 HStack {
-                    Text("频带能量").font(.headline)
+                    Text(L("频带能量")).font(.headline)
                     Spacer()
-                    Text("未计权").font(.caption).foregroundStyle(Ink.faint)
+                    Text(L("未计权")).font(.caption).foregroundStyle(Ink.faint)
                 }
                 GeometryReader { proxy in
                     HStack(spacing: 0) {
@@ -93,15 +93,15 @@ struct Composition: View {
             }.panel()
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text("可能的声源").font(.headline)
+                    Text(L("可能的声源")).font(.headline)
                     Spacer()
                     Image(systemName: "waveform.badge.magnifyingglass").foregroundStyle(Ink.lime)
                 }
                 if model.mode == .demo {
-                    Text("模拟输入由 180 Hz 基音、谐波和宽带底噪组成。开始实测后，可在本机识别环境声源。")
+                    Text(L("模拟输入由 180 Hz 基音、谐波和宽带底噪组成。开始实测后，可在本机识别环境声源。"))
                 } else if let labels = model.labels {
                     if labels.isEmpty {
-                        Text("尚未识别出明确声源。")
+                        Text(L("尚未识别出明确声源。"))
                     } else {
                         ForEach(labels, id: \.name) { item in
                             HStack {
@@ -110,35 +110,35 @@ struct Composition: View {
                                 Text(String(format: "%.0f%%", item.confidence * 100)).monospacedDigit()
                             }
                         }
-                        Text("百分比是模型置信度，与上方的声音能量占比不同。").font(.caption)
+                        Text(L("百分比是模型置信度，与上方的声音能量占比不同。")).font(.caption)
                     }
                 } else {
-                    Text("当前设备无法运行声音分类，频谱分析仍可用。")
+                    Text(L("当前设备无法运行声音分类，频谱分析仍可用。"))
                 }
             }
             .font(.subheadline).foregroundStyle(Ink.faint).frame(maxWidth: .infinity, alignment: .leading).panel()
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
-                    Text("声级变化").font(.headline)
+                    Text(L("声级变化")).font(.headline)
                     Spacer()
-                    Text("最近 \(Int(ceil(Double(meter.history.count) * meter.interval))) 秒")
+                    Text(String(format: L("最近 %d 秒"), Int(ceil(Double(meter.history.count) * meter.interval))))
                         .font(.caption).foregroundStyle(Ink.faint)
                 }
                 let values = meter.history.map { model.value($0) }
                 HistoryView(values: values)
                 if let min = values.min(), let max = values.max() {
-                    Text("\(decimal(min)) 至 \(decimal(max)) \(model.unit)").font(.caption.monospacedDigit())
+                    Text("\(decimal(min)) – \(decimal(max)) \(model.unit)").font(.caption.monospacedDigit())
                         .foregroundStyle(Ink.faint)
                 }
             }.panel()
             VStack(alignment: .leading, spacing: 12) {
-                Text("传感器").font(.headline).foregroundStyle(.white)
-                LabeledContent("输入", value: model.inputName)
-                LabeledContent("采样率", value: "\(decimal(model.rate / 1000)) kHz")
-                LabeledContent("设备状态", value: model.motionStatus)
+                Text(L("传感器")).font(.headline).foregroundStyle(.white)
+                LabeledContent(L("输入"), value: model.inputName)
+                LabeledContent(L("采样率"), value: "\(decimal(model.rate / 1000)) kHz")
+                LabeledContent(L("设备状态"), value: model.motionStatus)
                 if let motion = model.movement {
-                    LabeledContent("线性加速度", value: String(format: "%.3f g", motion.acceleration))
-                    LabeledContent("旋转速率", value: String(format: "%.2f rad/s", motion.rotation))
+                    LabeledContent(L("线性加速度"), value: String(format: "%.3f g", motion.acceleration))
+                    LabeledContent(L("旋转速率"), value: String(format: "%.2f rad/s", motion.rotation))
                 }
             }.font(.subheadline).foregroundStyle(Ink.faint).monospacedDigit().panel()
         }

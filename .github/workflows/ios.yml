@@ -56,6 +56,6 @@ jobs:
           name: NoiseLab-Simulator
           path: |
             .build/NoiseLab-Simulator.zip
-            .build/screens/*.png
+            .build/screens/**/*.png
           if-no-files-found: error
           retention-days: 14

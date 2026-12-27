@@ -38,12 +38,12 @@ struct Spectrum {
     var bars = Array(repeating: -120.0, count: bandCount)
     var clipped: Bool { peak >= 0.999 }
     var character: String {
-        if power < 1e-10 { return "接近静音" }
-        if clipped { return "输入削波" }
-        if toneFraction > 0.4 { return "窄带音调" }
-        if fractions[0] > 0.55 { return "低频为主" }
-        if fractions[2] > 0.6 { return "高频为主" }
-        return "混合频谱"
+        if power < 1e-10 { return L("接近静音") }
+        if clipped { return L("输入削波") }
+        if toneFraction > 0.4 { return L("窄带音调") }
+        if fractions[0] > 0.55 { return L("低频为主") }
+        if fractions[2] > 0.6 { return L("高频为主") }
+        return L("混合频谱")
     }
 }
 

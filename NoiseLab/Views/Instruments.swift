@@ -78,7 +78,7 @@ struct LevelDial: View {
                     }
                 }
                 VStack(spacing: 1) {
-                    Text(clipped ? "输入削波" : "当前声级")
+                    Text(clipped ? L("输入削波") : L("当前声级"))
                         .font(.system(size: 13, weight: .medium)).foregroundStyle(clipped ? Ink.orange : Ink.faint)
                     Text(hasInput ? decimal(level) : "—")
                         .font(.system(size: size * 0.205, weight: .medium, design: .rounded))
@@ -92,7 +92,7 @@ struct LevelDial: View {
             .frame(width: bounds.size.width, height: bounds.size.height, alignment: .top)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(hasInput ? "当前声级 \(decimal(level)) \(unit)" : "等待信号")
+        .accessibilityLabel(hasInput ? L("当前声级") + " \(decimal(level)) \(unit)" : L("等待信号"))
     }
 }
 
@@ -154,7 +154,7 @@ struct TraceView: View {
                 let start = Spectrum.frequency(at: Double(index) / Double(bars.count))
                 let end = Spectrum.frequency(at: Double(index + 1) / Double(bars.count))
                 HStack {
-                    Text(selection == nil ? "最强频带" : "选中频带")
+                    Text(selection == nil ? L("最强频带") : L("选中频带"))
                     Text("\(frequencyLabel(start))–\(frequencyLabel(end)) Hz").monospacedDigit()
                     Spacer()
                     Text(bars[index] <= -120 ? "—" : "\(decimal(bars[index])) dBFS").monospacedDigit()

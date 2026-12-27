@@ -38,7 +38,7 @@ struct Interference {
     mutating func begin(with spectrum: Spectrum) {
         self = Self()
         guard let hz = spectrum.lockedHz, Self.range.contains(hz), !spectrum.clipped else {
-            stop("需要 100–450 Hz 的稳定主音")
+            stop(L("需要 100–450 Hz 的稳定主音"))
             return
         }
         target = hz
@@ -57,9 +57,9 @@ struct Interference {
         guard active else { return }
         elapsed += dt
         stageTime += dt
-        if elapsed >= Self.timeout { stop("计时结束，已停声"); return }
+        if elapsed >= Self.timeout { stop(L("计时结束，已停声")); return }
         if spectrum.clipped || !amplitude.power.isFinite || spectrum.power > 4 * totalPower {
-            stop("输入过强，已停声")
+            stop(L("输入过强，已停声"))
             return
         }
         guard stageTime >= 0.32 else { return }
@@ -72,7 +72,7 @@ struct Interference {
         switch stage {
         case .baseline:
             guard observed.power > 1e-8, spread < 0.12 * observed.magnitude else {
-                stop("主音不够稳定，请保持声源和手机静止")
+                stop(L("主音不够稳定，请保持声源和手机静止"))
                 return
             }
             baseline = observed
@@ -85,13 +85,13 @@ struct Interference {
             stage = .verify
         case .verify:
             guard (observed - baseline).magnitude < baseline.magnitude * 0.20 else {
-                stop("基线漂移，无法确认干涉效果")
+                stop(L("基线漂移，无法确认干涉效果"))
                 return
             }
             let reference = (baseline + observed) * 0.5
             let difference = response - reference
             guard difference.magnitude > 0.04 * reference.magnitude else {
-                stop("未测到足够的扬声器响应")
+                stop(L("未测到足够的扬声器响应"))
                 return
             }
             path = difference * (1 / Self.probeGain)
@@ -103,9 +103,9 @@ struct Interference {
             rising = change > 0 ? rising + 1 : 0
             attempts += 1
             if change > 2 || rising >= 2 {
-                stop("目标频率变响，已停声")
+                stop(L("目标频率变响，已停声"))
             } else if attempts >= 3 && change > -0.5 {
-                stop("未观察到持续下降，已停声")
+                stop(L("未观察到持续下降，已停声"))
             } else {
                 let correction = observed / path * 0.65
                 command.vector = (command.vector - correction).limited(to: Self.maxGain)

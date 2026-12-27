@@ -22,9 +22,9 @@ struct Dashboard: View {
 
     private var sourceName: String {
         switch model.mode {
-        case .demo: return "模拟信号"
-        case .live: return "实测中"
-        case .held: return "已暂停"
+        case .demo: return L("模拟信号")
+        case .live: return L("实测中")
+        case .held: return L("已暂停")
         }
     }
 
@@ -51,12 +51,12 @@ struct Dashboard: View {
                 HStack(spacing: 0) {
                     ForEach(Page.allCases, id: \.self) { tab in
                         Button {
-                            if page != tab { model.stopLab("切换页面，已停声") }
+                            if page != tab { model.stopLab(L("切换页面，已停声")) }
                             withAnimation(reduceMotion ? nil : .snappy(duration: 0.32)) { page = tab }
                         } label: {
                             VStack(spacing: 5) {
                                 Image(systemName: tab.icon).font(.system(size: 21, weight: .medium)).frame(height: 23)
-                                Text(tab.rawValue).font(.system(size: 12, weight: .semibold))
+                                Text(L(tab.rawValue)).font(.system(size: 12, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
                             }
                             .foregroundStyle(page == tab ? Ink.lime : Ink.faint)
                             .frame(maxWidth: .infinity, minHeight: compact ? 48 : 54)
@@ -94,27 +94,27 @@ struct Dashboard: View {
         }
         #endif
         .sheet(isPresented: $settings) { Preferences(model: model) }
-        .confirmationDialog("切换输入将重置本次统计和校准", isPresented: $sources, titleVisibility: .visible) {
+        .confirmationDialog(L("切换输入将重置本次统计和校准"), isPresented: $sources, titleVisibility: .visible) {
             if model.mode != .live {
-                Button("开始麦克风实测") { Task { await model.startLive() } }
+                Button(L("开始麦克风实测")) { Task { await model.startLive() } }
             }
             if model.mode != .demo {
-                Button("使用模拟信号（不发声）") { model.startDemo() }
+                Button(L("使用模拟信号（不发声）")) { model.startDemo() }
             }
-            Button("取消", role: .cancel) {}
+            Button(L("取消"), role: .cancel) {}
         }
-        .alert("启动内置扬声器？", isPresented: $confirmSound) {
-            Button("取消", role: .cancel) {}
-            Button("开始 8 秒实验") { model.beginLab() }
+        .alert(L("启动内置扬声器？"), isPresented: $confirmSound) {
+            Button(L("取消"), role: .cancel) {}
+            Button(L("开始 8 秒实验")) { model.beginLab() }
         } message: {
-            Text("请先调低音量，把手机放远，勿贴耳。探测音和干涉音可能使声音增强。实验只评估手机麦克风处的目标频率。")
+            Text(L("请先调低音量，把手机放远，勿贴耳。探测音和干涉音可能使声音增强。实验只评估手机麦克风处的目标频率。"))
         }
-        .alert("测量提示", isPresented: Binding(get: { model.problem != nil },
+        .alert(L("测量提示"), isPresented: Binding(get: { model.problem != nil },
                                              set: { if !$0 { model.problem = nil } })) {
-            Button("知道了") { model.problem = nil }
+            Button(L("知道了")) { model.problem = nil }
             #if os(iOS)
-            if model.problem?.contains("权限") == true {
-                Button("前往设置") {
+            if model.permissionDenied {
+                Button(L("前往设置")) {
                     if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                 }
             }
@@ -124,7 +124,7 @@ struct Dashboard: View {
 
     private var header: some View {
         HStack(spacing: 12) {
-            Wordmark()
+            Wordmark().lineLimit(1).minimumScaleFactor(0.78)
             Spacer()
             Button {
                 model.stopLab()
@@ -133,17 +133,17 @@ struct Dashboard: View {
                 HStack(spacing: 6) {
                     Circle().fill(model.mode == .live ? Ink.lime : (model.mode == .demo ? Ink.orange : Ink.faint))
                         .frame(width: 7, height: 7)
-                    Text(sourceName).font(.system(size: 12, weight: .medium))
+                    Text(sourceName).font(.system(size: 12, weight: .medium)).lineLimit(1)
                     Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold)).foregroundStyle(Ink.faint)
                 }.padding(.horizontal, 11).frame(height: 37).floatingGlass(in: Capsule(), interactive: true).frame(minHeight: 44)
-            }.disabled(model.starting).accessibilityHint("切换输入")
+            }.disabled(model.starting).accessibilityHint(L("切换输入"))
             Button {
                 model.stopLab()
                 settings = true
             } label: {
                 Image(systemName: "slider.horizontal.3").font(.system(size: 19, weight: .medium))
                     .frame(width: 40, height: 40).floatingGlass(in: Circle(), interactive: true).frame(minHeight: 44)
-            }.accessibilityLabel("测量设置")
+            }.accessibilityLabel(L("测量设置"))
         }
     }
 
@@ -151,24 +151,24 @@ struct Dashboard: View {
         if page == .experiment && model.mode != .held {
             if model.lab.active {
                 Button { model.stopLab() } label: {
-                    Label(model.mode == .demo ? "停止模拟" : "立即停声", systemImage: "stop.fill")
+                    Label(model.mode == .demo ? L("停止模拟") : L("立即停声"), systemImage: "stop.fill")
                         .callToAction(color: Ink.orange)
                 }
             } else {
                 Button {
                     if model.mode == .demo { model.beginLab() } else { confirmSound = true }
                 } label: {
-                    Label(model.mode == .demo ? "运行无声模拟" : "开始干涉实验", systemImage: "play.fill")
+                    Label(model.mode == .demo ? L("运行无声模拟") : L("开始干涉实验"), systemImage: "play.fill")
                         .callToAction(color: model.labRestriction == nil ? Ink.lime : Ink.faint)
                 }.disabled(model.labRestriction != nil)
             }
         } else if model.mode == .live {
             Button { model.stop() } label: {
-                Label("停止测量", systemImage: "stop.fill").callToAction(color: Ink.orange)
+                Label(L("停止测量"), systemImage: "stop.fill").callToAction(color: Ink.orange)
             }
         } else {
             Button { Task { await model.startLive() } } label: {
-                Label(model.starting ? "正在连接麦克风" : "开始实测", systemImage: "mic.fill").callToAction()
+                Label(model.starting ? L("正在连接麦克风") : L("开始实测"), systemImage: "mic.fill").callToAction()
             }.disabled(model.starting)
         }
     }
@@ -183,40 +183,40 @@ struct Preferences: View {
         NavigationStack {
             Form {
                 Section {
-                    Picker("声级计权", selection: $model.weighted) {
-                        Text("未计权").tag(false)
-                        Text("A 计权").tag(true)
+                    Picker(L("声级计权"), selection: $model.weighted) {
+                        Text(L("未计权")).tag(false)
+                        Text(L("A 计权")).tag(true)
                     }.pickerStyle(.segmented)
-                } header: { Text("声级显示") } footer: {
-                    Text("A 计权会降低低频的权重。频谱和干涉实验始终使用未计权输入。")
+                } header: { Text(L("声级显示")) } footer: {
+                    Text(L("A 计权会降低低频的权重。频谱和干涉实验始终使用未计权输入。"))
                 }
                 Section {
-                    LabeledContent("当前单位", value: model.unit)
+                    LabeledContent(L("当前单位"), value: model.unit)
                     if model.mode == .live {
-                        Stepper("参考声级  \(decimal(reference)) dB SPL", value: $reference, in: 30...110, step: 0.5)
-                        Button("用最近 3 秒校准") {
+                        Stepper(L("参考声级") + "  \(decimal(reference)) dB SPL", value: $reference, in: 30...110, step: 0.5)
+                        Button(L("用最近 3 秒校准")) {
                             model.calibrate(reference: reference)
                             dismiss()
                         }
                         if model.offset != nil {
-                            Button("清除校准", role: .destructive) { model.clearCalibration() }
+                            Button(L("清除校准"), role: .destructive) { model.clearCalibration() }
                         }
                     }
-                } header: { Text("参考校准") } footer: {
-                    Text("默认 dBFS 表示相对数字满刻度的电平。实测时将参考声级计放在手机旁，使用稳定的 1 kHz 声源，输入参考仪表的未计权读数。校准只对本次测量有效，估算值不能用于合规检测。")
+                } header: { Text(L("参考校准")) } footer: {
+                    Text(L("默认 dBFS 表示相对数字满刻度的电平。实测时将参考声级计放在手机旁，使用稳定的 1 kHz 声源，输入参考仪表的未计权读数。校准只对本次测量有效，估算值不能用于合规检测。"))
                 }
-                Section("隐私与实验") {
-                    Text("音频只在本机内存中分析，不保存录音。运动传感器用于提示手持干扰，并在手机移动时中止发声。")
-                    Text("模拟信号不访问麦克风或扬声器。真机实验只允许内置扬声器短时发声。")
-                    Link("隐私政策", destination: URL(string: "https://renaesop.github.io/noiselab/privacy/")!)
-                    Link("帮助与支持", destination: URL(string: "https://renaesop.github.io/noiselab/")!)
+                Section(L("隐私与实验")) {
+                    Text(L("音频只在本机内存中分析，不保存录音。运动传感器用于提示手持干扰，并在手机移动时中止发声。"))
+                    Text(L("模拟信号不访问麦克风或扬声器。真机实验只允许内置扬声器短时发声。"))
+                    Link(L("隐私政策"), destination: URL(string: "https://renaesop.github.io/noiselab/privacy/")!)
+                    Link(L("帮助与支持"), destination: URL(string: "https://renaesop.github.io/noiselab/")!)
                 }
             }
             .formStyle(.grouped)
-            .navigationTitle("测量设置")
+            .navigationTitle(L("测量设置"))
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("完成") { dismiss() }
+                    Button(L("完成")) { dismiss() }
                 }
             }
         }.tint(Ink.lime).preferredColorScheme(.dark)

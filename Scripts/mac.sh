@@ -21,5 +21,8 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 <key>NSMicrophoneUsageDescription</key><string>实时分析环境声，不保存录音。</string>
 </dict></plist>
 PLIST
+mkdir -p "$app/Contents/Resources"
+cp -R NoiseLab/*.lproj "$app/Contents/Resources/"
+
 codesign -s - --force "$app"
 echo "open $app"

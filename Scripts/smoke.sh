@@ -15,11 +15,16 @@ xcrun simctl bootstatus "$device" -b
 xcrun simctl install "$device" "$app"
 xcrun simctl status_bar "$device" override --time "9:41" --batteryLevel 100
 trap 'xcrun simctl status_bar "$device" clear' EXIT
-for page in level composition experiment; do
-    launch="$(xcrun simctl launch --terminate-running-process "$device" "$bundle" -DemoPage "$page")"
+for language in zh-Hans zh-Hant en ja; do
+  test -s "$app/$language.lproj/Localizable.strings"
+  test -s "$app/$language.lproj/InfoPlist.strings"
+  mkdir -p ".build/screens/$language"
+  for page in level composition experiment; do
+    launch="$(xcrun simctl launch --terminate-running-process "$device" "$bundle" -AppleLanguages "($language)" -DemoPage "$page")"
     echo "$launch"
     pid="${launch##* }"
     sleep 4
     kill -0 "$pid"
-    xcrun simctl io "$device" screenshot ".build/screens/$page.png"
+    xcrun simctl io "$device" screenshot ".build/screens/$language/$page.png"
+  done
 done
