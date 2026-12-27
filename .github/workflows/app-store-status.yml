@@ -1,0 +1,36 @@
+name: App Store status
+
+on:
+  workflow_dispatch:
+    inputs:
+      reply_key:
+        description: One-time public reply key from Scripts/app-store-status.mjs
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    if: >-
+      github.repository == 'renaesop/noiselab' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: app-store
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the read-only report with temporary keys
+        run: node Tests/AppStoreStatus.mjs
+      - name: Read NoiseLab status
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          REPLY_KEY: ${{ inputs.reply_key }}
+        run: node Scripts/app-store-status.mjs --report
