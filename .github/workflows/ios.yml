@@ -30,7 +30,8 @@ jobs:
   build:
     name: DSP checks and iOS build
     runs-on: xcode-27
-    timeout-minutes: 20
+    # A cold simulator plus 20 localized launches can take over 20 minutes.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
