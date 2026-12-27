@@ -12,12 +12,18 @@ on:
       - '**/*.md'
   pull_request:
   workflow_dispatch:
+    inputs:
+      display:
+        description: iPhone display size for the four App Store locales
+        type: choice
+        options: [medium, large]
+        default: medium
 
 permissions:
   contents: read
 
 concurrency:
-  group: ios-${{ github.ref }}
+  group: ios-${{ github.ref }}-${{ inputs.display || 'medium' }}
   cancel-in-progress: true
 
 jobs:
@@ -58,7 +64,9 @@ jobs:
           ditto -c -k --keepParent .build/simulator/Build/Products/Debug-iphonesimulator/NoiseLab.app \
             .build/NoiseLab-Simulator.zip
       - name: Launch demo on a simulated iPhone
-        run: Scripts/smoke.sh
+        env:
+          DISPLAY_SIZE: ${{ inputs.display || 'medium' }}
+        run: Scripts/smoke.sh "$DISPLAY_SIZE"
       - name: Save a compact visual review
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

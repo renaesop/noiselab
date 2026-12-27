@@ -3,13 +3,18 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 app=".build/simulator/Build/Products/Debug-iphonesimulator/NoiseLab.app"
 bundle="$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")"
+display="${1:-medium}"
 device="$(xcrun simctl list devices available -j | python3 -c '
 import json, sys
 devices = json.load(sys.stdin)["devices"]
+suffix = {"large": " Pro Max", "medium": " Pro"}[sys.argv[1]]
 phones = [d for runtime, group in devices.items() if ".iOS-" in runtime
-          for d in group if d["name"].startswith("iPhone")]
-preferred = [d for d in phones if d["name"] == "iPhone 17 Pro"] or [d for d in phones if d["name"].endswith(" Pro")]
-print((preferred or phones)[-1]["udid"])')"
+          for d in group if d["name"].startswith("iPhone ") and d["name"].endswith(suffix)]
+if not phones:
+    sys.exit("No matching iPhone simulator for " + sys.argv[1])
+phone = max(phones, key=lambda d: int(d["name"].split()[1]))
+print("Capturing", phone["name"], file=sys.stderr)
+print(phone["udid"])' "$display")"
 mkdir -p .build/screens
 xcrun simctl bootstatus "$device" -b
 xcrun simctl install "$device" "$app"

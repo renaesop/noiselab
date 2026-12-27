@@ -15,7 +15,7 @@ for (index, page) in pages.enumerated() {
     let file = root.appendingPathComponent(page + ".png")
     guard let src = CGImageSourceCreateWithURL(file as CFURL, nil),
           let image = CGImageSourceCreateImageAtIndex(src, 0, nil),
-          [1320: 2868, 1206: 2622, 1179: 2556][image.width] == image.height,
+          [1320: 2868, 1290: 2796, 1206: 2622, 1179: 2556][image.width] == image.height,
           let context = CGContext(data: nil, width: image.width, height: image.height,
                                   bitsPerComponent: 8, bytesPerRow: 0,
                                   space: CGColorSpace(name: CGColorSpace.sRGB)!,
@@ -23,7 +23,7 @@ for (index, page) in pages.enumerated() {
         fatalError("Expected an iPhone capture at " + file.path)
     }
     context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
-    let size = image.width == 1320 ? "large" : "medium"
+    let size = image.width >= 1290 ? "large" : "medium"
     let url = output.appendingPathComponent("\(size)-0\(index+1)-\(page).png")
     let destination = CGImageDestinationCreateWithURL(url as CFURL, "public.png" as CFString, 1, nil)!
     CGImageDestinationAddImage(destination, context.makeImage()!, nil)
