@@ -15,7 +15,7 @@
 <img width="31%" src="fastlane/screenshots/zh-Hans/medium-02-composition.png" alt="频谱和频段能量">
 <img width="31%" src="fastlane/screenshots/zh-Hans/medium-03-experiment.png" alt="无声干涉实验">
 </p>
-<p align="center"><sub>1.0 版 iPhone 模拟器实拍 · 内置无声演示 · 图中变化仅代表虚拟声场</sub></p>
+<p align="center"><sub>1.1 版 iPhone 模拟器实拍 · 内置无声演示 · 图中变化仅代表虚拟声场</sub></p>
 
 ## 一分钟，找出房间里的低频声
 
@@ -26,6 +26,12 @@
 首次打开是无声模拟，不需要麦克风权限。进入「实验」就能看虚拟扬声器怎样改变一支 180 Hz 的纯音。
 
 ## 哪个位置更吵？试试 1.1 的个人噪音地图
+
+<p align="center">
+<img width="34%" src="fastlane/screenshots/zh-Hans/medium-04-history.png" alt="按测量时间查看声级和低中高频能量">
+<img width="34%" src="fastlane/screenshots/zh-Hans/medium-05-hotspots.png" alt="按网格汇总个人测量的噪音地图">
+</p>
+<p align="center"><sub>四条模拟记录，三个区域。点开地图标记可以查看该区域的历次测量。</sub></p>
 
 早高峰的路口和公园深处，哪边的低频更强？用同一台手机，在两个地方各测一分钟，再打开「历史」对照。地图按区域汇总，家里不同房间很可能落在同一格。
 
@@ -79,7 +85,13 @@ Mac 上还可以执行 `Scripts/mac.sh` 和 `open .build/NoiseLab.app` 体验界
 
 [算法自检](Tests/Checks.swift)覆盖已知信号、校准、模拟声路、异常退出和输出保护。[回路测试](Tests/AcousticLoop.swift)将扬声器渲染的 PCM 延迟 10–100 毫秒后送回分析器，检验声源变化与控制中断。[GitHub Actions](https://github.com/renaesop/noiselab/actions/workflows/ios.yml) 自动运行这些检查，编译 iPhone 和模拟器版本，并在模拟器中逐一启动四种语言的五个页面。
 
-想体验模拟器版本，可以从通过的构建中下载 **NoiseLab-Simulator**，解压内部的 ZIP，将 NoiseLab.app 拖到运行中的 iPhone 模拟器。**NoiseLab-Unsigned-Archive** 是未签名的设备归档，无法直接安装。
+[下载 1.1 模拟器预览版](https://github.com/renaesop/noiselab/releases/tag/v1.1.0-preview.1)，解压后把 NoiseLab.app 拖到运行中的 iPhone 模拟器。运行下面的命令可以直接用四条虚拟记录预览热点。结束后从主屏幕正常启动，就能回到自己的记录。
+
+```sh
+xcrun simctl launch --terminate-running-process booted io.github.renaesop.noiselab -DemoPage hotspots
+```
+
+实际天气查询、iCloud 跨设备同步和扬声器干涉需要在具备相应权限的 iPhone 上验证。GitHub Actions 中的 **NoiseLab-Unsigned-Archive** 是未签名的设备归档，无法直接安装。
 
 [帮助与支持](https://renaesop.github.io/noiselab/) · [隐私政策](https://renaesop.github.io/noiselab/privacy/) · [反馈问题](https://github.com/renaesop/noiselab/issues)
 
