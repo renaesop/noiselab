@@ -103,7 +103,7 @@ struct Composition: View {
                     if labels.isEmpty {
                         Text(L("尚未识别出明确声源。"))
                     } else {
-                        ForEach(labels, id: \.name) { item in
+                        ForEach(labels) { item in
                             HStack {
                                 Text(item.name).foregroundStyle(.white)
                                 Spacer()

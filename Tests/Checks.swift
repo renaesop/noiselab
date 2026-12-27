@@ -143,11 +143,12 @@ struct Checks {
         check(samples.allSatisfy { $0 == 0 }, "renderer rejects invalid frequencies")
     }
 
-    static func main() {
+    static func main() throws {
         spectrum()
         meter()
         interference()
         acousticTests()
+        try soundLabelTests()
         print("\n\(passed) checks passed.")
     }
 }

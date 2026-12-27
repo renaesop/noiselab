@@ -1,28 +1,17 @@
 import AVFoundation
 import SoundAnalysis
 
-struct SoundLabel: Equatable {
+struct SoundLabel: Equatable, Identifiable {
+    let id: String
     let name: String
     let confidence: Double
 
-    init(_ identifier: String, _ confidence: Double) {
+    init(_ identifier: String, _ confidence: Double, bundle: Bundle = .main) {
+        id = identifier
         self.confidence = confidence
-        name = Self.names[identifier] ?? identifier.replacingOccurrences(of: "_", with: " ")
+        let other = bundle.localizedString(forKey: "unknown", value: "Other sound", table: "SoundSources")
+        name = bundle.localizedString(forKey: identifier, value: other, table: "SoundSources")
     }
-
-    private static let names = [
-        "speech": L("说话声"), "conversation": L("交谈声"), "shout": L("喊声"),
-        "laughter": L("笑声"), "baby_crying": L("婴儿哭声"), "music": L("音乐"), "singing": L("歌声"),
-        "silence": L("安静"), "environmental_noise": L("环境底噪"), "white_noise": L("白噪声"),
-        "traffic": L("道路交通"), "traffic_noise": L("车流声"), "vehicle": L("车辆"), "car": L("汽车"),
-        "motorcycle": L("摩托车"), "car_horn": L("汽车鸣笛"), "airplane": L("飞机"), "train": L("火车"),
-        "engine": L("发动机"), "engine_idling": L("发动机怠速"), "siren": L("警笛"), "alarm": L("警报"),
-        "mechanical_fan": L("风扇"), "air_conditioner": L("空调"), "vacuum_cleaner": L("吸尘器"),
-        "wind": L("风声"), "wind_noise": L("风噪"), "rain": L("雨声"), "water": L("水声"), "thunder": L("雷声"),
-        "bird": L("鸟鸣"), "dog": L("狗叫"), "dog_bark": L("犬吠"), "cat": L("猫叫"),
-        "footsteps": L("脚步声"), "typing": L("打字声"), "keyboard_typing": L("键盘声"),
-        "door_slam": L("关门声"), "knock": L("敲击声"), "drill": L("电钻"), "hammer": L("锤击声")
-    ]
 }
 
 final class SoundLabels: NSObject, SNResultsObserving {

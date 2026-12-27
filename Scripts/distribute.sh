@@ -21,6 +21,7 @@ archive="$folder/NoiseLab.xcarchive"
 xcodebuild -project NoiseLab.xcodeproj -scheme NoiseLab -configuration Release \
   -destination 'generic/platform=iOS' -archivePath "$archive" \
   -allowProvisioningUpdates DEVELOPMENT_TEAM="$TEAM_ID" archive
+python3 Scripts/localizations.py "$archive/Products/Applications/NoiseLab.app"
 
 # Keep credentials in Xcode's keychain. This file only specifies export behavior.
 cat > "$folder/ExportOptions.plist" <<PLIST
