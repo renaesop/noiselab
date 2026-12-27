@@ -6,7 +6,7 @@ import re
 import subprocess
 
 locales = ["en", "ja", "zh-Hant", "zh-Hans"]
-for name, count in [("Localizable", 179), ("InfoPlist", 2)]:
+for name, count in [("Localizable", 182), ("InfoPlist", 2)]:
     reference = {}
     for locale in locales:
         file = pathlib.Path("NoiseLab", locale + ".lproj", name + ".strings")

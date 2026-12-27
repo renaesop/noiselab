@@ -11,7 +11,7 @@ struct ToneCommand {
 struct Interference {
     enum Stage: String {
         case idle = "等待实验", baseline = "测量基线", probe = "探测声路", verify = "复核基线"
-        case control = "调节相位", finished = "实验结束"
+        case control = "调节相位", recheck = "停声复测", finished = "实验结束"
     }
 
     static let range = 100.0...450.0
@@ -25,7 +25,10 @@ struct Interference {
     private(set) var baseDB: Double?
     private(set) var changeDB: Double?
     private(set) var command = ToneCommand()
+    private(set) var verified = false
     private var baseline = Phasor()
+    private var baselinePower = 0.0
+    private var recentPowers: [Double] = []
     private var response = Phasor()
     private var path = Phasor()
     private var totalPower = 0.0
@@ -48,6 +51,8 @@ struct Interference {
     }
 
     mutating func stop(_ reason: String) {
+        // Never present a provisional decrease as a result after interruption.
+        if !verified, let changeDB, changeDB < 0 { self.changeDB = nil }
         stage = .finished
         message = reason
         command = ToneCommand()
@@ -62,10 +67,23 @@ struct Interference {
             stop(L("输入过强，已停声"))
             return
         }
-        guard stageTime >= 0.32 else { return }
+        // A hop is half the window. Let the old frame and the acoustic delay
+        // clear before measuring. Reserve enough time to listen with output off.
+        let settle = max(0.32, 2 * dt + 0.12)
+        if stage == .control && elapsed >= Self.timeout - (settle + 5 * dt) {
+            command.vector = Phasor()
+            stage = .recheck
+            measurements.removeAll(keepingCapacity: true)
+            stageTime = 0
+            return
+        }
+        guard stageTime >= settle else { return }
         measurements.append(amplitude)
         guard measurements.count == 3 else { return }
         let observed = measurements.reduce(Phasor(), +) * (1.0 / 3)
+        // Use the coherent average for phase control only. For level, average
+        // powers so a phase change between frames cannot fake cancellation.
+        let power = measurements.reduce(0) { $0 + $1.power } / 3
         let spread = measurements.map { ($0 - observed).magnitude }.max() ?? 0
         measurements.removeAll(keepingCapacity: true)
         stageTime = 0
@@ -76,7 +94,8 @@ struct Interference {
                 return
             }
             baseline = observed
-            baseDB = decibels(observed.power / 2)
+            baselinePower = power
+            baseDB = decibels(power / 2)
             command.vector = Phasor(x: Self.probeGain)
             stage = .probe
         case .probe:
@@ -98,18 +117,35 @@ struct Interference {
             command.vector = (observed / path * -0.8).limited(to: Self.maxGain)
             stage = .control
         case .control:
-            let change = decibels(observed.power / baseline.power)
+            let change = decibels(power / baselinePower)
             changeDB = change
             rising = change > 0 ? rising + 1 : 0
             attempts += 1
             if change > 2 || rising >= 2 {
                 stop(L("目标频率变响，已停声"))
+            } else if abs((observed - path * command.vector).magnitude - baseline.magnitude) > 0.25 * baseline.magnitude
+                        || spread > 0.25 * baseline.magnitude {
+                changeDB = nil
+                stop(L("基线漂移，无法确认干涉效果"))
             } else if attempts >= 3 && change > -0.5 {
                 stop(L("未观察到持续下降，已停声"))
             } else {
+                recentPowers.append(power)
+                if recentPowers.count > 3 { recentPowers.removeFirst() }
                 let correction = observed / path * 0.65
                 command.vector = (command.vector - correction).limited(to: Self.maxGain)
             }
+        case .recheck:
+            guard recentPowers.count == 3, spread < 0.12 * baseline.magnitude,
+                  abs(decibels(power / baselinePower)) <= 1.5 else {
+                changeDB = nil
+                stop(L("基线漂移，无法确认干涉效果"))
+                return
+            }
+            let residual = recentPowers.reduce(0, +) / Double(recentPowers.count)
+            changeDB = decibels(residual / ((baselinePower + power) / 2))
+            verified = true
+            stop(L("复测完成，已停声"))
         case .idle, .finished: break
         }
     }
@@ -121,9 +157,12 @@ final class ToneRenderer: @unchecked Sendable {
     private struct Request {
         var command = ToneCommand()
         var revision: UInt64 = 0
+        var session: UInt64 = 0
     }
     private let request = OSAllocatedUnfairLock(initialState: Request())
     private var revision: UInt64 = 0
+    private var session: UInt64 = 0
+    private var remaining = 0
     private var lease = 0
     private var phase = 0.0
     private var vector = Phasor()
@@ -133,6 +172,9 @@ final class ToneRenderer: @unchecked Sendable {
     init(rate: Double) { self.rate = rate }
     func submit(_ command: ToneCommand) {
         request.withLock {
+            if $0.command.hz == 0 && Interference.range.contains(command.hz) {
+                $0.session &+= 1
+            }
             $0.command = command
             $0.revision &+= 1
         }
@@ -148,9 +190,16 @@ final class ToneRenderer: @unchecked Sendable {
             vector = Phasor()
             return
         }
+        // Count rendered samples independently of the UI timer. Once a lease
+        // expires, queued updates cannot restart sound without a stop and rearm.
+        if session != pending.session {
+            session = pending.session
+            remaining = Int(Interference.timeout * rate)
+            vector = Phasor()
+        }
         if revision != pending.revision {
             revision = pending.revision
-            lease = Int(0.4 * rate)
+            lease = min(remaining, Int(0.4 * rate))
             step = 2 * .pi * command.hz / rate
         }
         let goal = command.vector.limited(to: Interference.maxGain)
@@ -160,6 +209,8 @@ final class ToneRenderer: @unchecked Sendable {
                 vector = vector + (goal - vector) * smoothing
                 samples[i] = Float(vector.x * cos(phase) - vector.y * sin(phase))
                 lease -= 1
+                remaining -= 1
+                if lease == 0 { remaining = 0 }
             } else {
                 samples[i] = 0
                 vector = Phasor()

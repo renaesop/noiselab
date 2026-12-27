@@ -29,7 +29,7 @@ struct Experiment: View {
                         .stroke(Ink.lime, style: StrokeStyle(lineWidth: 9, lineCap: .round))
                         .rotationEffect(.degrees(-90))
                     VStack(spacing: 4) {
-                        Text(L("目标音变化")).font(.caption.weight(.medium)).foregroundStyle(Ink.faint)
+                        Text(lab.active ? L("实时变化") : L("目标音变化")).font(.caption.weight(.medium)).foregroundStyle(Ink.faint)
                         Text(change).font(.system(size: 42, weight: .semibold, design: .rounded))
                             .monospacedDigit().minimumScaleFactor(0.5).lineLimit(1).frame(width: 160)
                             .foregroundStyle((lab.changeDB ?? 0) > 0 ? Ink.orange : .white)

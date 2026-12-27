@@ -69,6 +69,10 @@ struct Checks {
         signal.power = 1
         meter.update(signal, interval: 0.1, include: false)
         check(meter.average.flat == before.flat && meter.highest.flat == 0.01, "exclude experiment from statistics")
+        check(meter.calibrationOffset(referenceDB: 74) == nil, "stale pre-experiment samples cannot calibrate")
+        for _ in 0..<29 { meter.update(signal, interval: 0.1, include: true) }
+        check(meter.calibrationOffset(referenceDB: 74) == nil, "require three fresh seconds after a test")
+        signal.power = 0.0001
         meter.update(signal, interval: 0.1, include: true)
         check(meter.calibrationOffset(referenceDB: 74) == nil, "reject unstable calibration")
         check(Movement(acceleration: 0.07, rotation: 0).disturbed &&
@@ -99,7 +103,7 @@ struct Checks {
         for angle in [0.0, 0.6, 1.7, 3.14, 4.5] {
             let lab = runRoom(Phasor(x: cos(angle), y: sin(angle)))
             let change = lab.changeDB ?? 0
-            check(change < -12 && lab.elapsed >= 8 && !lab.active && lab.command.hz == 0,
+            check(change < -12 && lab.verified && lab.elapsed <= 8 && !lab.active && lab.command.hz == 0,
                   "virtual room phase \(angle), final target delta \(String(format: "%.1f", change)) dB, auto-stop")
         }
         let noResponse = runRoom(Phasor())
@@ -121,6 +125,19 @@ struct Checks {
         let peak = samples.map(abs).max() ?? 1
         check(peak <= 0.015001 && peak > 0.014, "independent output limiter")
         check(samples.suffix(4800).allSatisfy { $0 == 0 }, "400 ms render watchdog")
+        let valid = ToneCommand(hz: 180, vector: Phasor(x: 0.004))
+        renderer.submit(valid)
+        renderer.render(&samples, count: 512)
+        check(samples.prefix(512).allSatisfy { $0 == 0 }, "late control updates cannot restart expired output")
+        renderer.submit(ToneCommand())
+        for _ in 0..<80 {
+            renderer.submit(valid)
+            renderer.render(&samples, count: 4800)
+            precondition(samples.prefix(4800).contains { $0 != 0 })
+        }
+        renderer.submit(valid)
+        renderer.render(&samples, count: 4800)
+        check(samples.prefix(4800).allSatisfy { $0 == 0 }, "independent eight-second render limit")
         renderer.submit(ToneCommand(hz: 800, vector: Phasor(x: 1)))
         renderer.render(&samples, count: 24_000)
         check(samples.allSatisfy { $0 == 0 }, "renderer rejects invalid frequencies")
@@ -130,6 +147,7 @@ struct Checks {
         spectrum()
         meter()
         interference()
+        acousticTests()
         print("\n\(passed) checks passed.")
     }
 }

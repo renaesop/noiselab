@@ -15,12 +15,17 @@ struct Meter {
     private(set) var duration = 0.0
     private(set) var interval = 0.0
     private(set) var current = Level()
+    private var uninterruptedFrames = 0
 
     mutating func update(_ spectrum: Spectrum, interval: Double, include: Bool) {
         latest = spectrum
         self.interval = interval
         current = Level(flat: spectrum.power, weighted: spectrum.weightedPower, clipped: spectrum.clipped)
-        guard include else { return }
+        guard include else {
+            uninterruptedFrames = 0
+            return
+        }
+        uninterruptedFrames += 1
         duration += interval
         let mix = interval / duration
         average.flat += (current.flat - average.flat) * mix
@@ -35,7 +40,7 @@ struct Meter {
     func calibrationOffset(referenceDB: Double) -> Double? {
         guard interval > 0, (30...110).contains(referenceDB) else { return nil }
         let count = Int(ceil(3 / interval))
-        guard history.count >= count else { return nil }
+        guard uninterruptedFrames >= count, history.count >= count else { return nil }
         let tail = history.suffix(count)
         let values = tail.map { $0.db(false) }
         guard let low = values.min(), let high = values.max(), low > -85, high - low < 2,
