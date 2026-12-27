@@ -1,0 +1,1 @@
+Save readings, compare personal noise hotspots and see weather for the hour you measured. Approximate location and iCloud Drive sync are optional.
