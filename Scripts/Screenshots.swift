@@ -6,10 +6,12 @@ import ImageIO
 guard CommandLine.arguments.count == 2 else { fatalError("Pass the simulator screenshot directory") }
 let root = URL(fileURLWithPath: CommandLine.arguments[1])
 let locales = ["zh-Hans", "zh-Hant", "en", "ja"]
-let language = locales.contains(root.lastPathComponent) ? root.lastPathComponent : "zh-Hans"
+guard locales.contains(root.lastPathComponent) else { fatalError("Unrecognized screenshot language directory") }
+let language = root.lastPathComponent == "en" ? "en-US" : root.lastPathComponent
 let output = URL(fileURLWithPath: "fastlane/screenshots/" + language)
 try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
-for (index, page) in ["level", "composition", "experiment"].enumerated() {
+let pages = ["level", "composition", "experiment", "history", "hotspots"]
+for (index, page) in pages.enumerated() {
     let file = root.appendingPathComponent(page + ".png")
     guard let src = CGImageSourceCreateWithURL(file as CFURL, nil),
           let image = CGImageSourceCreateImageAtIndex(src, 0, nil),
