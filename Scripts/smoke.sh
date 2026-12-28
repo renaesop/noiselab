@@ -15,9 +15,6 @@ if not phones:
 phone = max(phones, key=lambda d: int(d["name"].split()[1]))
 print("Capturing", phone["name"], file=sys.stderr)
 print(phone["udid"])' "$display")"
-if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
-  printf 'device=%s\n' "$device" >> "$GITHUB_OUTPUT"
-fi
 mkdir -p .build/screens
 xcrun swiftc -O Scripts/Screenshots.swift -o .build/check-capture
 xcrun simctl bootstatus "$device" -b

@@ -27,6 +27,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  ui:
+    name: Navigation, history and silent interference
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run XCUITest on a fresh simulator
+        timeout-minutes: 35
+        run: Scripts/ci-ui.sh
+      - name: Preserve failed UI test diagnostics
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: NoiseLab-UITest-Results
+          path: .build/ui-run.*/Tests.xcresult
+          if-no-files-found: warn
+          retention-days: 3
+
   build:
     name: DSP checks and iOS build
     runs-on: xcode-27
@@ -65,17 +85,9 @@ jobs:
           ditto -c -k --keepParent .build/simulator/Build/Products/Debug-iphonesimulator/NoiseLab.app \
             .build/NoiseLab-Simulator.zip
       - name: Launch demo on a simulated iPhone
-        id: smoke
         env:
           DISPLAY_SIZE: ${{ inputs.display || 'medium' }}
         run: Scripts/smoke.sh "$DISPLAY_SIZE"
-      - name: Test navigation, history and silent interference
-        env:
-          DEVICE_UDID: ${{ steps.smoke.outputs.device }}
-        run: |
-          xcodebuild -quiet -project NoiseLab.xcodeproj -scheme NoiseLab \
-            -configuration Debug -destination "platform=iOS Simulator,id=$DEVICE_UDID" \
-            -derivedDataPath .build/ui-tests -parallel-testing-enabled NO test
       - name: Save a compact visual review
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

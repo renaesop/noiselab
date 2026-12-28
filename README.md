@@ -93,7 +93,7 @@ Mac 上还可以执行 `Scripts/mac.sh` 和 `open .build/NoiseLab.app` 体验界
 - **Core Motion → 移动提示**　加速度和旋转速率辅助判断手机是否稳定。
 - **相位跟踪 → 单频控制**　根据相邻帧相位估计频率，复数解调得到目标音幅相。渲染器独立限幅，超过 400 ms 没有控制更新就静音，迟到的指令不能重新发声。另按音频采样数独立限制单次最长 8 秒。
 
-[算法自检](Tests/Checks.swift)覆盖已知信号、校准、模拟声路、异常退出和输出保护。[回路测试](Tests/AcousticLoop.swift)将扬声器渲染的 PCM 延迟 10–100 毫秒后送回分析器，检验声源变化与控制中断。[GitHub Actions](.github/workflows/ios.yml) 自动运行这些检查，编译 iPhone 和模拟器版本，在模拟器中逐一启动四种语言的五个页面，再用 [XCUITest](NoiseLabUITests/NoiseLabUITests.swift) 验证页面交互和无声实验。
+[算法自检](Tests/Checks.swift)覆盖已知信号、校准、模拟声路、异常退出和输出保护。[回路测试](Tests/AcousticLoop.swift)将扬声器渲染的 PCM 延迟 10–100 毫秒后送回分析器，检验声源变化与控制中断。[GitHub Actions](.github/workflows/ios.yml) 自动运行这些检查，编译 iPhone 和模拟器版本，在模拟器中逐一启动四种语言的五个页面，同时在独立的全新模拟器上用 [XCUITest](NoiseLabUITests/NoiseLabUITests.swift) 验证页面交互和无声实验。
 
 [下载 1.1 模拟器预览版](https://github.com/renaesop/noiselab/releases/tag/v1.1.0-preview.2)，解压后把 NoiseLab.app 拖到运行中的 iPhone 模拟器。运行下面的命令可以直接用四条虚拟记录预览热点。结束后从主屏幕正常启动，就能回到自己的记录。
 
