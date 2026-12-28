@@ -6,11 +6,6 @@ private extension PlaceCell {
     var point: CLLocationCoordinate2D { .init(latitude: latitude, longitude: longitude) }
 }
 
-private func unitName(calibrated: Bool, weighted: Bool) -> String {
-    if calibrated { return weighted ? L("dB(A) 估算") : L("dB SPL 估算") }
-    return weighted ? "dBFS · A" : "dBFS"
-}
-
 struct HistoryOptions: View {
     @ObservedObject var book: HistoryBook
     var body: some View {
@@ -29,12 +24,14 @@ struct HistoryOptions: View {
 struct Journal: View {
     @ObservedObject var book: HistoryBook
     let weighted: Bool
+    let digital: Bool
     @State private var showMap = false
     @State private var calibrated = false
     @State private var selected: StoredReading?
     @State private var expanded = false
     @State private var selectedCell: PlaceCell?
     @State private var days = 0
+    @State private var choosingPeriod = false
 
     private var filtered: [StoredReading] {
         guard days > 0 else { return book.snapshot.items }
@@ -49,19 +46,19 @@ struct Journal: View {
                 Button { book.reload() } label: {
                     Image(systemName: "arrow.clockwise").frame(width: 44, height: 44)
                 }.accessibilityLabel(L("刷新"))
-                Menu {
+                // A system dialog keeps the choices stable while the live meter updates.
+                Button { choosingPeriod = true } label: {
+                    Text(days == 0 ? L("全部时间") : (days == 7 ? L("最近 7 天") : L("最近 30 天")))
+                        .font(.subheadline).foregroundStyle(Ink.lime).frame(minHeight: 44)
+                }
+                .confirmationDialog(L("测量历史"), isPresented: $choosingPeriod, titleVisibility: .hidden) {
                     Button(L("全部时间")) { days = 0 }
                     Button(L("最近 7 天")) { days = 7 }
                     Button(L("最近 30 天")) { days = 30 }
-                } label: {
-                    Text(days == 0 ? L("全部时间") : (days == 7 ? L("最近 7 天") : L("最近 30 天")))
-                        .font(.subheadline).foregroundStyle(Ink.lime)
+                    Button(L("取消"), role: .cancel) {}
                 }
             }
-            Picker(L("视图"), selection: $showMap) {
-                Text(L("记录")).tag(false)
-                Text(L("噪音热点")).tag(true)
-            }.pickerStyle(.segmented)
+            MeasurementChoice(title: L("视图"), first: L("记录"), second: L("噪音热点"), selection: $showMap)
             DisclosureGroup(isExpanded: $expanded) {
                 HistoryOptions(book: book).padding(.top, 12)
             } label: {
@@ -99,7 +96,7 @@ struct Journal: View {
             #endif
         }
         .sheet(item: $selected) { item in
-            ReadingDetail(book: book, item: item, weighted: weighted)
+            ReadingDetail(book: book, item: item, weighted: weighted, digital: digital)
         }
         .onChange(of: book.useCloud) { _, enabled in
             if !enabled { selected = nil; selectedCell = nil }
@@ -116,6 +113,7 @@ struct Journal: View {
 
     private func row(_ item: StoredReading) -> some View {
         let r = item.reading
+        let scale = r.scale(digital: digital)
         return Button { selected = item } label: {
             VStack(alignment: .leading, spacing: 13) {
                 HStack {
@@ -126,8 +124,8 @@ struct Journal: View {
                     Image(systemName: "chevron.right").font(.caption).foregroundStyle(Ink.faint)
                 }
                 HStack(alignment: .firstTextBaseline) {
-                    Text(decimal(r.mean(weighted: weighted))).font(.title.bold()).foregroundStyle(Ink.lime)
-                    Text(unitName(calibrated: r.calibration != nil, weighted: weighted)).font(.caption)
+                    Text(scale.formatted(r.mean(weighted: weighted, digital: digital))).font(.title.bold()).foregroundStyle(Ink.lime)
+                    Text(scale.unit(weighted: weighted)).font(.caption)
                     Spacer()
                     Text(decimal(r.duration) + " s").font(.subheadline).foregroundStyle(Ink.faint)
                 }.monospacedDigit()
@@ -143,20 +141,20 @@ struct Journal: View {
                   message: L("开启「关联地点和天气」，在不同位置分别实测并保存，即可查看个人热点。"))
         } else {
             let hasBoth = Set(located.map { $0.reading.calibration != nil }).count == 2
-            let useEstimate = hasBoth ? calibrated : located[0].reading.calibration != nil
-            let ranked = NoiseSpot.ranked(located.map(\.reading), calibrated: useEstimate, weighted: weighted)
+            let useCalibration = hasBoth ? calibrated : located[0].reading.calibration != nil
+            let ranked = NoiseSpot.ranked(located.map(\.reading), calibrated: useCalibration, weighted: weighted)
+            // Calibrated spots already include the individual offsets in the energy sum.
+            let scale = LevelScale(calibration: useCalibration ? 0 : nil, digital: digital)
             if hasBoth {
-                Picker(L("校准状态"), selection: $calibrated) {
-                    Text("dBFS").tag(false)
-                    Text(L("已校准")).tag(true)
-                }.pickerStyle(.segmented)
+                MeasurementChoice(title: L("校准状态"), first: L("未校准"), second: L("已校准"),
+                                  selection: $calibrated)
             }
-            NoiseMap(spots: ranked, selected: $selectedCell)
+            NoiseMap(spots: ranked, scale: scale, selected: $selectedCell)
                 .frame(height: 244).clipShape(RoundedRectangle(cornerRadius: 24))
                 .id(ranked.map(\.id))
             Text(L("仅显示个人记录。按时长合并声能，标记为保存时的大致地点。不同设备或移动中的读数不宜直接比较。"))
                 .font(.footnote).foregroundStyle(Ink.faint)
-            Text(unitName(calibrated: useEstimate, weighted: weighted)).font(.caption.bold()).foregroundStyle(Ink.lime)
+            Text(scale.unit(weighted: weighted)).font(.caption.bold()).foregroundStyle(Ink.lime)
             ForEach(ranked) { spot in
                 Button {
                     selectedCell = selectedCell == spot.place ? nil : spot.place
@@ -168,7 +166,7 @@ struct Journal: View {
                                 Text(String(format: L("%d 次测量"), spot.records.count)).font(.caption).foregroundStyle(Ink.faint)
                             }
                             Spacer()
-                            Text(decimal(spot.meanDB)).font(.title2.bold()).foregroundStyle(Ink.lime)
+                            Text(scale.formatted(scale.value(spot.meanDB))).font(.title2.bold()).foregroundStyle(Ink.lime)
                             Image(systemName: selectedCell == spot.place ? "chevron.up" : "chevron.down").font(.caption)
                         }
                         BandBreakdown(shares: spot.bandShare)
@@ -176,7 +174,7 @@ struct Journal: View {
                     }.panel()
                 }.buttonStyle(.plain)
                 if selectedCell == spot.place {
-                    ForEach(located.filter { $0.reading.place == spot.place && ($0.reading.calibration != nil) == useEstimate }) {
+                    ForEach(located.filter { $0.reading.place == spot.place && ($0.reading.calibration != nil) == useCalibration }) {
                         row($0).padding(.leading, 14)
                     }
                 }
@@ -187,6 +185,7 @@ struct Journal: View {
 
 private struct NoiseMap: View {
     let spots: [NoiseSpot]
+    let scale: LevelScale
     @Binding var selected: PlaceCell?
     var body: some View {
         Map(interactionModes: [.pan, .zoom]) {
@@ -198,7 +197,7 @@ private struct NoiseMap: View {
                     Button {
                         selected = spot.place
                     } label: {
-                        Text(decimal(spot.meanDB)).font(.caption.bold().monospacedDigit())
+                        Text(scale.formatted(scale.value(spot.meanDB))).font(.caption.bold().monospacedDigit())
                             .foregroundStyle(Ink.background).padding(8)
                             .background(selected == spot.place ? Ink.lime : color, in: Capsule())
                             .overlay(Capsule().stroke(.white.opacity(0.75), lineWidth: 1))
@@ -250,18 +249,20 @@ private struct ReadingDetail: View {
     @ObservedObject var book: HistoryBook
     let item: StoredReading
     let weighted: Bool
+    let digital: Bool
     @Environment(\.dismiss) private var dismiss
     @State private var deleting = false
     var body: some View {
         let r = item.reading
-        let unit = unitName(calibrated: r.calibration != nil, weighted: weighted)
+        let scale = r.scale(digital: digital)
+        let unit = scale.unit(weighted: weighted)
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text(r.date.formatted(date: .long, time: .standard)).font(.headline)
                     VStack(spacing: 12) {
-                        LabeledContent(L("能量平均"), value: decimal(r.mean(weighted: weighted)) + " " + unit)
-                        LabeledContent(L("最高声级"), value: decimal(r.peak(weighted: weighted)) + " " + unit)
+                        LabeledContent(L("能量平均"), value: scale.formatted(r.mean(weighted: weighted, digital: digital)) + " " + unit)
+                        LabeledContent(L("最高声级"), value: scale.formatted(r.peak(weighted: weighted, digital: digital)) + " " + unit)
                         LabeledContent(L("有效时长"), value: decimal(r.duration) + " s")
                         LabeledContent(L("未计权峰值时的主频"), value: frequencyLabel(r.dominantAtPeak) + " Hz")
                         if r.clipped { Text(L("输入削波")).foregroundStyle(Ink.orange) }

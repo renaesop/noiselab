@@ -18,6 +18,38 @@ func frequencyLabel(_ hz: Double) -> String {
     return hz < 1000 ? String(format: "%.0f", hz) : String(format: "%.2fk", hz / 1000)
 }
 
+/// Commit each choice with a direct button action, even while the meter redraws.
+struct MeasurementChoice: View {
+    let title: String
+    let first: String
+    let second: String
+    @Binding var selection: Bool
+
+    var body: some View {
+        HStack(spacing: 0) {
+            choice(first, value: false)
+            choice(second, value: true)
+        }
+        .padding(.horizontal, 3)
+        .floatingGlass(in: Capsule())
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(title)
+    }
+
+    private func choice(_ label: String, value: Bool) -> some View {
+        Button { selection = value } label: {
+            Text(label).font(.subheadline.weight(.semibold))
+                .foregroundStyle(selection == value ? Ink.lime : .white)
+                .padding(.horizontal, 6)
+                .frame(maxWidth: .infinity, minHeight: 38)
+                .background(selection == value ? Ink.lime.opacity(0.13) : .clear, in: Capsule())
+                .frame(minHeight: 44).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selection == value ? .isSelected : [])
+    }
+}
+
 struct Wordmark: View {
     var body: some View {
         HStack(spacing: 8) {
@@ -33,15 +65,41 @@ struct Wordmark: View {
 
 struct LevelDial: View {
     let level: Double
-    let offset: Double
+    let scale: LevelScale
     let unit: String
+    let weighted: Bool
     let hasInput: Bool
     let clipped: Bool
+    let demo: Bool
+    let rise: LevelRise?
+
+    private var title: String {
+        if clipped { return L("输入削波") }
+        if demo { return L("模拟电平") }
+        if scale == .digital { return L("实时电平") }
+        return scale == .estimated ? L("环境声级 · 粗估") : L("当前声级")
+    }
+
+    private var hint: String {
+        if clipped { return "" }
+        if let rise { return String(format: L("刚才升高 %@ dB"), decimal(rise.increaseDB)) }
+        if scale == .digital { return L("越接近 0，声音越响") }
+        if demo { return L("模拟信号 · 麦克风关闭") }
+        return weighted ? scale.description(for: level) : ""
+    }
+
+    private var range: ClosedRange<Double> {
+        scale == .digital ? -120...0 : 0...120
+    }
+
+    private func position(_ value: Double) -> Double {
+        max(0, min(1, (value - range.lowerBound) / (range.upperBound - range.lowerBound)))
+    }
 
     var body: some View {
         GeometryReader { bounds in
             let size = min(bounds.size.width, bounds.size.height / 0.775)
-            let fraction = max(0.0, min(1, (level - offset + 100) / 100))
+            let fraction = position(level)
             ZStack(alignment: .top) {
                 Circle()
                     .fill(RadialGradient(colors: [Ink.lime.opacity(0.075), .clear],
@@ -56,21 +114,29 @@ struct LevelDial: View {
                     }
                     for i in 0...120 {
                         let value = Double(i) / 120
-                        let major = i.isMultiple(of: 12)
+                        let major = i.isMultiple(of: 10)
                         let color = (value <= fraction && hasInput) ? (clipped ? Ink.orange : Ink.lime) :
                             Color.white.opacity(major ? 0.36 : 0.15)
                         var tick = Path()
                         tick.move(to: point(value, radius))
                         tick.addLine(to: point(value, radius - (major ? 21 : 12)))
                         context.stroke(tick, with: .color(color), style: StrokeStyle(lineWidth: major ? 2.6 : 2, lineCap: .round))
-                        if i.isMultiple(of: 24) {
-                            let db = Int((value * 100 - 100 + offset).rounded())
+                        if i.isMultiple(of: 20) {
+                            let db = Int((range.lowerBound + value * (range.upperBound - range.lowerBound)).rounded())
                             let label = Text(String(db)).font(.system(size: 11, weight: .medium, design: .monospaced))
                                 .foregroundStyle(Ink.faint)
                             context.draw(label, at: point(value, radius - 37))
                         }
                     }
                     if hasInput {
+                        if let rise {
+                            let held = position(scale.value(rise.peakDBFS))
+                            var marker = Path()
+                            marker.move(to: point(held, radius + 3))
+                            marker.addLine(to: point(held, radius - 18))
+                            context.stroke(marker, with: .color(Ink.cyan),
+                                           style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                        }
                         let p = point(fraction, radius - 6)
                         let dot = Path(ellipseIn: CGRect(x: p.x - 5, y: p.y - 5, width: 10, height: 10))
                         context.fill(dot, with: .color(.white))
@@ -78,21 +144,32 @@ struct LevelDial: View {
                     }
                 }
                 VStack(spacing: 1) {
-                    Text(clipped ? L("输入削波") : L("当前声级"))
+                    Text(title)
                         .font(.system(size: 13, weight: .medium)).foregroundStyle(clipped ? Ink.orange : Ink.faint)
-                    Text(hasInput ? decimal(level) : "—")
+                    Text(hasInput ? scale.formatted(level) : "—")
                         .font(.system(size: size * 0.205, weight: .medium, design: .rounded))
                         .monospacedDigit().tracking(-2.5).lineLimit(1).minimumScaleFactor(0.65)
                         .frame(width: size * 0.64)
                     Text(unit).font(.system(size: 14, weight: .semibold, design: .rounded))
                         .foregroundStyle(Ink.lime)
+                    if hasInput && !hint.isEmpty {
+                        HStack(spacing: 4) {
+                            if rise != nil { Image(systemName: "arrow.up.right") }
+                            Text(hint)
+                        }
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(rise == nil ? Ink.faint : Ink.cyan)
+                        .lineLimit(1).minimumScaleFactor(0.75)
+                        .frame(width: size * 0.68)
+                        .padding(.top, 3)
+                    }
                 }
-                .offset(y: size * 0.315)
+                .offset(y: size * 0.30)
             }
             .frame(width: bounds.size.width, height: bounds.size.height, alignment: .top)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(hasInput ? L("当前声级") + " \(decimal(level)) \(unit)" : L("等待信号"))
+        .accessibilityLabel(hasInput ? title + " \(scale.formatted(level)) \(unit) " + hint : L("等待信号"))
     }
 }
 

@@ -15,16 +15,16 @@
 			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
 			projectRoot = "";
-			targets = (AB0000000000000000000006,);
+			targets = (AB0000000000000000000006, AC0000000000000000000002,);
 		};
 		AB0000000000000000000002 = {
 			isa = PBXGroup;
-			children = (AB0000000000000000000004, AB0000000000000000000003,);
+			children = (AB0000000000000000000004, AC0000000000000000000001, AB0000000000000000000003,);
 			sourceTree = "<group>";
 		};
 		AB0000000000000000000003 = {
 			isa = PBXGroup;
-			children = (AB0000000000000000000005,);
+			children = (AB0000000000000000000005, AC0000000000000000000003,);
 			name = Products;
 			sourceTree = "<group>";
 		};
@@ -113,6 +113,42 @@
 			PRODUCT_NAME = "$(TARGET_NAME)";
 			SWIFT_VERSION = 5.0;
 			TARGETED_DEVICE_FAMILY = 1;
+		};};
+		AC0000000000000000000001 = {isa = PBXFileSystemSynchronizedRootGroup; path = NoiseLabUITests; sourceTree = "<group>";};
+		AC0000000000000000000002 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AC0000000000000000000007;
+			buildPhases = (AC0000000000000000000004,);
+			buildRules = ();
+			dependencies = (AC0000000000000000000005,);
+			fileSystemSynchronizedGroups = (AC0000000000000000000001,);
+			name = NoiseLabUITests;
+			productName = NoiseLabUITests;
+			productReference = AC0000000000000000000003;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		AC0000000000000000000003 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NoiseLabUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR;};
+		AC0000000000000000000004 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+		AC0000000000000000000005 = {isa = PBXTargetDependency; target = AB0000000000000000000006; targetProxy = AC0000000000000000000006;};
+		AC0000000000000000000006 = {isa = PBXContainerItemProxy; containerPortal = AB0000000000000000000001; proxyType = 1; remoteGlobalIDString = AB0000000000000000000006; remoteInfo = NoiseLab;};
+		AC0000000000000000000007 = {isa = XCConfigurationList; buildConfigurations = (AC0000000000000000000008, AC0000000000000000000009,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		AC0000000000000000000008 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+			CODE_SIGN_STYLE = Automatic;
+			GENERATE_INFOPLIST_FILE = YES;
+			PRODUCT_BUNDLE_IDENTIFIER = io.github.renaesop.noiselab.uitests;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			SWIFT_VERSION = 5.0;
+			TARGETED_DEVICE_FAMILY = 1;
+			TEST_TARGET_NAME = NoiseLab;
+		};};
+		AC0000000000000000000009 = {isa = XCBuildConfiguration; name = Release; buildSettings = {
+			CODE_SIGN_STYLE = Automatic;
+			GENERATE_INFOPLIST_FILE = YES;
+			PRODUCT_BUNDLE_IDENTIFIER = io.github.renaesop.noiselab.uitests;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			SWIFT_VERSION = 5.0;
+			TARGETED_DEVICE_FAMILY = 1;
+			TEST_TARGET_NAME = NoiseLab;
 		};};
 	};
 	rootObject = AB0000000000000000000001;

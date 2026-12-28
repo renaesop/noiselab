@@ -8,14 +8,20 @@ struct Monitor: View {
     private var meter: Meter { model.meter }
 
     var body: some View {
+        let scale = model.scale
+        let hasInput = meter.duration > 0 && meter.current.db(model.weighted) > -120
+        let current = scale.value(meter.current.db(model.weighted))
+        let highest = scale.value(meter.highest.db(model.weighted))
+        let average = scale.value(meter.average.db(model.weighted))
         VStack(spacing: compact ? 12 : 20) {
-            LevelDial(level: model.value(meter.current), offset: model.offset ?? 0, unit: model.unit,
-                      hasInput: meter.duration > 0, clipped: meter.latest.clipped)
+            LevelDial(level: current, scale: scale, unit: model.unit, weighted: model.weighted,
+                      hasInput: hasInput, clipped: meter.latest.clipped, demo: model.mode == .demo,
+                      rise: model.mode == .live ? meter.recentRise(weighted: model.weighted) : nil)
                 .frame(height: compact ? 202 : 245)
             HStack(spacing: 0) {
-                Readout(title: L("能量平均"), value: meter.duration > 0 ? decimal(model.value(meter.average)) : "—")
+                Readout(title: L("能量平均"), value: meter.average.db(model.weighted) > -120 ? scale.formatted(average) : "—")
                 Rectangle().fill(Ink.rule).frame(width: 1, height: 34)
-                Readout(title: L("最高声级"), value: meter.duration > 0 ? decimal(model.value(meter.highest)) : "—")
+                Readout(title: L("最高声级"), value: meter.highest.db(model.weighted) > -120 ? scale.formatted(highest) : "—")
                 Rectangle().fill(Ink.rule).frame(width: 1, height: 34)
                 Readout(title: L("主频 · Hz"), value: frequencyLabel(meter.latest.dominant))
             }
@@ -124,10 +130,11 @@ struct Composition: View {
                     Text(String(format: L("最近 %d 秒"), Int(ceil(Double(meter.history.count) * meter.interval))))
                         .font(.caption).foregroundStyle(Ink.faint)
                 }
-                let values = meter.history.map { model.value($0) }
+                let scale = model.scale
+                let values = meter.history.map { $0.db(model.weighted) }.filter { $0 > -120 }.map(scale.value)
                 HistoryView(values: values)
                 if let min = values.min(), let max = values.max() {
-                    Text("\(decimal(min)) – \(decimal(max)) \(model.unit)").font(.caption.monospacedDigit())
+                    Text("\(scale.formatted(min)) – \(scale.formatted(max)) \(model.unit)").font(.caption.monospacedDigit())
                         .foregroundStyle(Ink.faint)
                 }
             }.panel()

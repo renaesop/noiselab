@@ -7,7 +7,8 @@ extension Checks {
 
     // Pass the actual render callback's PCM through a sample delay and into the
     // real FFT analyzer. No AVAudioSession, microphone or speaker is opened.
-    static func acousticLoop(rate: Double, delayMS: Int, event: SourceEvent) -> Interference {
+    static func acousticLoop(rate: Double, delayMS: Int, event: SourceEvent,
+                             frequency: Double = 183.23) -> Interference {
         let analyzer = SpectrumAnalyzer(rate: rate)
         let renderer = ToneRenderer(rate: rate)
         var lab = Interference()
@@ -35,7 +36,7 @@ extension Checks {
             if event == .vanishAtEnd && lab.stage == .recheck { gain = 0 }
             for index in input.indices {
                 let t = Double(position + index) / rate
-                let phase = 2 * Double.pi * 183.23 * t
+                let phase = 2 * Double.pi * frequency * t
                 let ambient = gain * cos(phase + 0.28) + 0.0005 * sin(phase * 2)
                 let noise = 0.00003 * sin(phase * 1.031) + 0.00008 * sin(phase * 11)
                 input[index] = 0.85 * input[index] + Float(ambient + noise)
@@ -62,6 +63,9 @@ extension Checks {
 
     static func acousticTests() {
         for rate in [44_100.0, 48_000.0] {
+            let reference = acousticLoop(rate: rate, delayMS: 50, event: .steady, frequency: 180)
+            check(reference.verified && abs(reference.target - 180) < 0.01 && (reference.changeDB ?? 0) < -12,
+                  "180 Hz virtual reference at \(Int(rate)) Hz locks, controls and rechecks")
             for delay in [10, 35, 75, 100] {
                 let result = acousticLoop(rate: rate, delayMS: delay, event: .steady)
                 check(result.verified && (result.changeDB ?? 0) < -12 && result.elapsed <= 8,

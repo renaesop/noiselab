@@ -67,11 +67,15 @@ struct MeasurementRecord: Codable, Identifiable, Equatable {
         (calibration.map { (-200...300).contains($0) } ?? true) && (place?.valid ?? true)
     }
 
-    func mean(weighted: Bool) -> Double {
-        decibels(weighted ? weightedMeanPower : meanPower) + (calibration ?? 0)
+    func scale(digital: Bool) -> LevelScale {
+        LevelScale(calibration: calibration, digital: digital)
     }
-    func peak(weighted: Bool) -> Double {
-        decibels(weighted ? weightedMaxPower : maxPower) + (calibration ?? 0)
+
+    func mean(weighted: Bool, digital: Bool) -> Double {
+        scale(digital: digital).value(decibels(weighted ? weightedMeanPower : meanPower))
+    }
+    func peak(weighted: Bool, digital: Bool) -> Double {
+        scale(digital: digital).value(decibels(weighted ? weightedMaxPower : maxPower))
     }
 }
 

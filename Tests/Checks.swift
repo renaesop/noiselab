@@ -79,7 +79,8 @@ struct Checks {
               Movement(acceleration: 0, rotation: 0.3).disturbed, "acceleration or rotation trips motion gate")
     }
 
-    static func runRoom(_ path: Phasor, flip: Bool = false, drift: Bool = false) -> Interference {
+    static func runRoom(_ path: Phasor, flip: Bool = false, drift: Bool = false,
+                        interruptAt: Interference.Stage? = nil) -> Interference {
         let analyzer = SpectrumAnalyzer(rate: Simulation.rate)
         var room = Simulation()
         room.room = path
@@ -93,6 +94,7 @@ struct Checks {
             analyzer.consume(room.chunk(lab.command)) {
                 let amplitude = analyzer.amplitude(at: lab.target)
                 lab.tick(amplitude, spectrum: $0, dt: analyzer.interval)
+                if lab.stage == interruptAt { lab.stop("Interrupted") }
             }
             if lab.command.vector.magnitude > Interference.maxGain + 1e-9 { fatalError("uncapped gain") }
         }
@@ -111,7 +113,24 @@ struct Checks {
         let reverse = runRoom(Phasor(x: 1), flip: true)
         check(reverse.message.contains("变响") && reverse.command.vector.power == 0, "abort on constructive interference")
         check(runRoom(Phasor(x: 1), drift: true).message.contains("漂移"), "abort on source drift")
+        for stage in [Interference.Stage.baseline, .probe, .verify, .control, .recheck] {
+            var trial = runRoom(Phasor(x: 1), interruptAt: stage)
+            let signal = analyze(tone(180))
+            trial.tick(Phasor(x: 0.01), spectrum: signal, dt: 0.1)
+            check(trial.message == "Interrupted" && !trial.active && !trial.verified &&
+                  trial.changeDB == nil && trial.command.hz == 0 && trial.command.vector.power == 0,
+                  "interrupt \(stage) disarms, discards provisional results and ignores late frames")
+        }
         var lab = Interference()
+        lab.begin(with: Spectrum())
+        check(!lab.active && lab.command.hz == 0, "missing frequency lock cannot arm speaker")
+        let reference = analyze(tone(180))
+        lab.begin(with: reference)
+        lab.tick(Phasor(x: 0.2), spectrum: reference, dt: Interference.timeout)
+        check(!lab.active && !lab.verified && lab.command.hz == 0, "timeout stops a stalled baseline")
+        lab.begin(with: reference)
+        lab.tick(Phasor(x: .nan), spectrum: reference, dt: 0.1)
+        check(!lab.active && lab.command.hz == 0, "reject invalid phase measurements")
         lab.begin(with: analyze(tone(800)))
         check(!lab.active, "reject out-of-range tone")
         lab.begin(with: analyze(tone(180)))
@@ -146,6 +165,7 @@ struct Checks {
     static func main() async throws {
         spectrum()
         meter()
+        levelDisplayTests()
         interference()
         acousticTests()
         try soundLabelTests()

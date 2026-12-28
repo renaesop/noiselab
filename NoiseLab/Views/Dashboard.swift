@@ -20,6 +20,7 @@ struct Dashboard: View {
     @State private var settings = false
     @State private var sources = false
     @State private var confirmSound = false
+    @State private var showRequirements = false
     @Namespace private var tabs
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -46,7 +47,7 @@ struct Dashboard: View {
                         case .experiment:
                             Experiment(model: model)
                         case .journal:
-                            Journal(book: book, weighted: model.weighted)
+                            Journal(book: book, weighted: model.weighted, digital: model.digital)
                         }
                     }
                     .padding(.horizontal, 22).padding(.top, compact ? 5 : 10).padding(.bottom, 14)
@@ -121,9 +122,20 @@ struct Dashboard: View {
             }
             Button(L("取消"), role: .cancel) {}
         }
+        .alert(L("实验准备"), isPresented: $showRequirements) {
+            Button(L("切换输入")) { sources = true }
+            Button(L("知道了"), role: .cancel) {}
+        } message: {
+            Text([model.labRestriction ?? L("已锁定稳定主音"),
+                  L("请把手机放稳，用另一台设备低音量持续播放 180 Hz 纯音，等待约 2 秒。说话声和普通环境噪声通常无法锁定。也可切换到无声模拟。")].joined(separator: "\n\n"))
+        }
         .alert(L("启动内置扬声器？"), isPresented: $confirmSound) {
             Button(L("取消"), role: .cancel) {}
-            Button(L("开始 8 秒实验")) { model.beginLab() }
+            Button(L("开始 8 秒实验")) {
+                guard model.mode == .live else { return }
+                model.beginLab()
+                if !model.lab.active { showRequirements = true }
+            }
         } message: {
             Text(L("请先调低音量，把手机放远，勿贴耳。探测音和干涉音可能使声音增强。实验只评估手机麦克风处的目标频率。"))
         }
@@ -172,6 +184,10 @@ struct Dashboard: View {
                     Label(model.mode == .demo ? L("停止模拟") : L("立即停声"), systemImage: "stop.fill")
                         .callToAction(color: Ink.orange)
                 }
+            } else if model.mode == .live && model.labRestriction != nil {
+                Button { showRequirements = true } label: {
+                    Label(L("查看启动条件"), systemImage: "checklist").callToAction(color: Ink.cyan)
+                }
             } else {
                 Button {
                     if model.mode == .demo { model.beginLab() } else { confirmSound = true }
@@ -203,34 +219,50 @@ struct Dashboard: View {
 struct Preferences: View {
     @ObservedObject var model: LabModel
     @ObservedObject var book: HistoryBook
-    @State private var reference = 74.0
+    @State private var reference = ""
     @Environment(\.dismiss) private var dismiss
+    private var referenceDB: Double? {
+        guard let value = Double(reference.replacingOccurrences(of: ",", with: ".")),
+              (30...110).contains(value) else { return nil }
+        return value
+    }
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
-                    Picker(L("声级计权"), selection: $model.weighted) {
-                        Text(L("未计权")).tag(false)
-                        Text(L("A 计权")).tag(true)
-                    }.pickerStyle(.segmented)
+                    MeasurementChoice(title: L("声级计权"), first: L("未计权"), second: L("A 计权"),
+                                      selection: $model.weighted)
+                    if model.offset == nil {
+                        MeasurementChoice(title: L("声级显示"), first: L("环境分贝"), second: L("原始 dBFS"),
+                                          selection: $model.digital)
+                    }
                 } header: { Text(L("声级显示")) } footer: {
+                    Text(L("默认显示 A 计权环境声级。约 20 dB(A) 很安静，约 60 dB(A) 接近日常交谈。手机底噪会影响安静环境的读数。"))
+                    Text(L("未校准时按通用偏移量 +120 dB 粗估，可能与实际声级相差较大。实测时声音突增至少 6 dB，青色刻度会保留最近 2 秒的最大升幅。"))
                     Text(L("A 计权会降低低频的权重。频谱和干涉实验始终使用未计权输入。"))
                 }
                 Section {
                     LabeledContent(L("当前单位"), value: model.unit)
                     if model.mode == .live {
-                        Stepper(L("参考声级") + "  \(decimal(reference)) dB SPL", value: $reference, in: 30...110, step: 0.5)
-                        Button(L("用最近 3 秒校准")) {
-                            model.calibrate(reference: reference)
-                            dismiss()
+                        HStack {
+                            TextField(L("参考声级") + " (30–110)", text: $reference)
+                                #if os(iOS)
+                                .keyboardType(.decimalPad)
+                                #endif
+                            Text("dB SPL").foregroundStyle(Ink.faint)
                         }
+                        Button(L("用最近 3 秒校准")) {
+                            guard let referenceDB else { return }
+                            model.calibrate(reference: referenceDB)
+                            dismiss()
+                        }.disabled(referenceDB == nil)
                         if model.offset != nil {
                             Button(L("清除校准"), role: .destructive) { model.clearCalibration() }
                         }
                     }
                 } header: { Text(L("参考校准")) } footer: {
-                    Text(L("默认 dBFS 表示相对数字满刻度的电平。实测时将参考声级计放在手机旁，使用稳定的 1 kHz 声源，输入参考仪表的未计权读数。校准只对本次测量有效，估算值不能用于合规检测。"))
+                    Text(L("要估算环境声压级，实测时将参考声级计放在手机旁，使用稳定的 1 kHz 声源，输入参考仪表的未计权读数。校准只对本次测量有效，估算值不能用于合规检测。"))
                 }
                 Section(L("测量历史")) { HistoryOptions(book: book) }
                 Section(L("隐私与实验")) {

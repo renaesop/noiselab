@@ -29,6 +29,7 @@ final class LiveInput {
     #if os(iOS)
     private let session = AVAudioSession.sharedInstance()
     private let motion = CMMotionManager()
+    private var startedRoute: AVAudioSessionRouteDescription?
     #endif
 
     var onFrame: ((Spectrum, Double, Phasor) -> Void)?
@@ -116,6 +117,9 @@ final class LiveInput {
         hasTap = true
         engine.prepare()
         try engine.start()
+        #if os(iOS)
+        startedRoute = session.currentRoute
+        #endif
         listen(.AVAudioEngineConfigurationChange, object: engine)
         #if os(iOS)
         listen(AVAudioSession.interruptionNotification, object: session)
@@ -142,12 +146,35 @@ final class LiveInput {
 
     private func listen(_ name: Notification.Name, object: AnyObject?) {
         let token = NotificationCenter.default.addObserver(forName: name, object: object, queue: .main) {
-            [weak self] _ in
+            [weak self] note in
+            #if os(iOS)
+            if self?.isStartupNotification(note) == true { return }
+            #endif
             self?.send(ToneCommand())
             self?.onStop?(L("音频设备或系统状态变化，已停止测量"))
         }
         tokens.append(token)
     }
+
+    #if os(iOS)
+    // iOS can deliver setCategory's notification after start() returns.
+    // Accept only the initial transition from no input to our active route.
+    private func isStartupNotification(_ note: Notification) -> Bool {
+        guard note.name == AVAudioSession.routeChangeNotification,
+              let reason = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? NSNumber,
+              reason.uintValue == AVAudioSession.RouteChangeReason.categoryChange.rawValue,
+              let previous = note.userInfo?[AVAudioSessionRouteChangePreviousRouteKey] as? AVAudioSessionRouteDescription,
+              previous.inputs.isEmpty, let startedRoute,
+              engine.isRunning, session.category == .playAndRecord,
+              session.mode == .measurement, session.sampleRate == rate,
+              frequency.withLock({ $0 == 0 }) else { return false }
+        let current = session.currentRoute
+        guard !current.inputs.isEmpty, current.inputs.map(\.uid) == startedRoute.inputs.map(\.uid),
+              current.outputs.map(\.uid) == startedRoute.outputs.map(\.uid) else { return false }
+        self.startedRoute = nil
+        return true
+    }
+    #endif
 
     func stop() {
         send(ToneCommand())

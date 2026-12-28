@@ -1,7 +1,7 @@
 NoiseLab supports English, Simplified Chinese, Traditional Chinese and Japanese. It follows the app language set in iOS. Core measurements require no account or network service. There are no ads, purchases or tracking.
 
 1. On launch, the orange Demo indicator identifies synthetic input. Without granting permissions, open Spectrum to inspect the frequency bands or choose Lab > Run silent demo. The simulated speaker does not play audio.
-2. Choose Meter > Start measuring to grant microphone access. Sound Analysis and motion processing run on device. The app does not save recordings or transmit audio or motion data. Reference calibration applies only to the current session.
+2. Choose Meter > Start measuring to grant microphone access. Sound Analysis and motion processing run on device. The app does not save recordings or transmit audio or motion data. The default A-weighted display uses a generic +120 dB offset and marks uncalibrated values with ≈. Settings offers raw dBFS and reference calibration for the current session.
 3. The optional speaker test requires a physical iPhone, the built-in mic and speaker, motion data and a steady 100–450 Hz tone. Put the iPhone on a desk away from ears, disconnect accessories and use the lowest nonzero media volume (maximum allowed is 25%). A quiet, stable 180 Hz external source can be used. In Lab, tap Start speaker test and confirm the warning. Tap Stop sound now to stop at any time.
 4. Output ends within eight seconds. The app rechecks the ambient tone with the speaker off before confirming a decrease. The test evaluates one frequency at the microphone only. Other positions can get louder. The app makes no claim of room-wide cancellation or hearing protection.
 

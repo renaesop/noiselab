@@ -13,7 +13,8 @@ final class LabModel: ObservableObject {
     @Published private(set) var starting = false
     @Published private(set) var restriction: String?
     @Published private(set) var offset: Double?
-    @Published var weighted = false
+    @Published var weighted = true
+    @Published var digital = false
     @Published var problem: String?
     private(set) var permissionDenied = false
 
@@ -30,10 +31,8 @@ final class LabModel: ObservableObject {
     private var now: Double { ProcessInfo.processInfo.systemUptime }
 
     var inputName: String { session?.sensorName ?? (mode == .demo ? L("合成信号") : L("测量已停止")) }
-    var unit: String {
-        if offset != nil { return weighted ? L("dB(A) 估算") : L("dB SPL 估算") }
-        return weighted ? "dBFS · A" : "dBFS"
-    }
+    var scale: LevelScale { LevelScale(calibration: offset, digital: digital) }
+    var unit: String { scale.unit(weighted: weighted) }
     var motionStatus: String {
         if mode == .demo { return L("模拟环境") }
         if mode != .live || lastMotion == 0 || now - lastMotion > 0.6 { return L("无运动数据") }
@@ -41,6 +40,7 @@ final class LabModel: ObservableObject {
     }
     var labRestriction: String? {
         if mode == .held || starting { return L("请先开始测量或切换到演示") }
+        if mode == .demo { return nil }
         if mode == .live {
             if let restriction { return restriction }
             if lastMotion == 0 || now - lastMotion > 0.6 { return L("等待运动传感器数据") }
@@ -51,8 +51,6 @@ final class LabModel: ObservableObject {
         }
         return nil
     }
-
-    func value(_ level: Level) -> Double { level.db(weighted) + (offset ?? 0) }
 
     func startDemo() {
         stop()
@@ -178,6 +176,10 @@ final class LabModel: ObservableObject {
     }
 
     func beginLab() {
+        guard !starting, !lab.active else { return }
+        // A completed trial temporarily removes the synthetic peak. Rebuild
+        // the virtual room for a repeat without touching any live audio.
+        if mode == .demo && meter.latest.lockedHz == nil { startDemo() }
         guard labRestriction == nil, session?.outputRestriction == nil else { return }
         lab.begin(with: meter.latest)
         startedLab = now
@@ -197,6 +199,7 @@ final class LabModel: ObservableObject {
             problem = L("请保持手机静止，让参考声连续稳定至少 3 秒，电平波动需小于 2 dB。")
             return
         }
+        digital = false
         offset = delta
     }
 

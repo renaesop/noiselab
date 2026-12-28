@@ -20,9 +20,10 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 25
     environment: app-store
-    env:
-      BUILD_NUMBER: ${{ github.run_number }}
     steps:
+      # Builds 7 and 8 were reserved for on-device testing after upload 6.
+      - name: Set distribution build number
+        run: echo "BUILD_NUMBER=$((GITHUB_RUN_NUMBER + 2))" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
