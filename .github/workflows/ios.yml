@@ -85,6 +85,7 @@ jobs:
           ditto -c -k --keepParent .build/simulator/Build/Products/Debug-iphonesimulator/NoiseLab.app \
             .build/NoiseLab-Simulator.zip
       - name: Launch demo on a simulated iPhone
+        timeout-minutes: 35
         env:
           DISPLAY_SIZE: ${{ inputs.display || 'medium' }}
         run: Scripts/smoke.sh "$DISPLAY_SIZE"
