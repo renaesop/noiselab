@@ -14,7 +14,7 @@ xcodebuild -project NoiseLab.xcodeproj -scheme NoiseLab -configuration Debug \
 - 拒绝权限回归仅在临时模拟器运行。先安装 App，执行 `xcrun simctl privacy "$DEVICE_UDID" revoke microphone io.github.renaesop.noiselab`，再为测试命令加上 `'SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) NOISELAB_DENIED_MIC'`。检查拒绝后仍能模拟、不新增历史。
 - 真机采集回归需要设备已授权麦克风和 UI 自动化。在真机测试中启用 `NOISELAB_DEVICE_MIC`，连续两轮验证计时、实验启动条件和切回模拟。不会确认扬声器发声或保存测量。各阶段的物理声路仍按下方清单单独验证。
 
-GitHub Actions 另起一个任务运行 `Scripts/ci-ui.sh`。本机也可执行该脚本，在新建的 iPhone 15 模拟器上运行整套常规界面测试。脚本退出时只删除该临时模拟器。截图流程与界面测试相互独立。
+GitHub Actions 另起一个任务运行 `Scripts/ci-ui.sh`。本机也可执行该脚本，按 Xcode 已安装的设备与运行时组合新建 iPhone Pro 模拟器，运行整套常规界面测试。脚本退出时只删除该临时模拟器。截图流程与界面测试相互独立。
 
 ## 商店截图
 

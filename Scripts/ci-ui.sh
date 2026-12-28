@@ -4,18 +4,27 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p .build
-runtime="$(xcrun simctl list runtimes -j | python3 -c '
-import json,sys
-ios = [r for r in json.load(sys.stdin)["runtimes"]
-       if r["isAvailable"] and ".iOS-" in r["identifier"]]
-print(max(ios, key=lambda r: tuple(map(int, r["version"].split("."))))["identifier"])')"
-device="$(xcrun simctl create 'NoiseLab UI' com.apple.CoreSimulator.SimDeviceType.iPhone-15 "$runtime")"
+# A runtime can be specific to one device family (e.g. iPhone Duo).
+# Match a known compatible iPhone Pro model and runtime before creating a
+# temporary device. Never reset, shut down or delete an existing simulator.
+pair="$(xcrun simctl list devices available -j | python3 -c '
+import json, re, sys
+phones = [(int(match[1]), tuple(map(int, runtime.split(".iOS-")[-1].split("-"))),
+           d["deviceTypeIdentifier"], runtime)
+          for runtime, group in json.load(sys.stdin)["devices"].items()
+          if re.search(r"[.]iOS-\d+(?:-\d+)*$", runtime)
+          for d in group if (match := re.fullmatch(r"iPhone (\d+) Pro", d["name"]))]
+if not phones:
+    sys.exit("No compatible iPhone Pro simulator is installed")
+print(*max(phones)[2:])')"
+read -r model runtime <<< "$pair"
+device="$(xcrun simctl create 'NoiseLab UI' "$model" "$runtime")"
 cleanup_simulator() {
   xcrun simctl shutdown "$device" >/dev/null 2>&1 || true
   xcrun simctl delete "$device"
 }
 trap cleanup_simulator EXIT
-echo "Booting iPhone 15 on $runtime"
+echo "Booting $model on $runtime"
 xcrun simctl bootstatus "$device" -b
 output="$(mktemp -d "$PWD/.build/ui-run.XXXXXX")"
 echo "Testing navigation, history and silent interference"
