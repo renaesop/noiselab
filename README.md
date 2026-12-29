@@ -8,6 +8,7 @@
 <img src="https://img.shields.io/badge/SwiftUI-Liquid%20Glass-c2fb57?labelColor=191d1c" alt="SwiftUI">
 </p>
 <p align="center"><b>免费 · 无广告 · 无内购 · 不留录音</b></p>
+<p align="center"><a href="https://apps.apple.com/app/id6852619992"><strong>在 App Store 查看 NoiseLab 1.1</strong></a> · <a href="docs/launch/hum-zh.png">中文演示图</a> · <a href="docs/launch/hum-en.png">English preview</a><br><sub>iPhone · iOS 17 及以上 · 中国大陆区暂未提供</sub></p>
 <p align="center"><a href="https://renaesop.github.io/noiselab/?lang=zh-Hans">简体中文</a> · <a href="https://renaesop.github.io/noiselab/zh-Hant/">繁體中文</a> · <a href="https://renaesop.github.io/noiselab/en/">English</a> · <a href="https://renaesop.github.io/noiselab/ja/">日本語</a></p>
 
 <p align="center">

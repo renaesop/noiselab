@@ -10,3 +10,7 @@ h2 {font-size:21px;margin-top:32px;margin-bottom:4px}
 p {color:#bcc7c5;margin:4px 0 18px}
 footer {border-top:1px solid #29302e;padding-top:24px;margin-top:48px}
 .langs {display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;font-size:14px}.langs a {color:#a6b6b4}nav {flex-wrap:wrap}
+
+.store {display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;margin:20px 0 8px}
+.download {padding:9px 20px;border-radius:28px;background:#c2fb57;color:#0c1010;font-weight:650}
+.store + small {color:#a6b6b4;display:block;font-size:14px}
