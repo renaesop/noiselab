@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>周波数スペクトルと低域の割合の読み方 | NoiseLab</title>
+<meta name="description" content="ピークを見ると、どの周波数が目立つかが分かります。帯域の割合を見ると、その範囲にどれだけのエネルギーがあるかが分かります。">
+<link rel="canonical" href="https://renaesop.github.io/noiselab/ja/guides/read-a-spectrum/">
+<link rel="alternate" hreflang="zh-Hans" href="https://renaesop.github.io/noiselab/guides/read-a-spectrum/">
+<link rel="alternate" hreflang="zh-Hant" href="https://renaesop.github.io/noiselab/zh-Hant/guides/read-a-spectrum/">
+<link rel="alternate" hreflang="en" href="https://renaesop.github.io/noiselab/en/guides/read-a-spectrum/">
+<link rel="alternate" hreflang="ja" href="https://renaesop.github.io/noiselab/ja/guides/read-a-spectrum/">
+<link rel="alternate" hreflang="x-default" href="https://renaesop.github.io/noiselab/en/guides/read-a-spectrum/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="周波数スペクトルと低域の割合の読み方 | NoiseLab">
+<meta property="og:description" content="ピークを見ると、どの周波数が目立つかが分かります。帯域の割合を見ると、その範囲にどれだけのエネルギーがあるかが分かります。">
+<meta property="og:url" content="https://renaesop.github.io/noiselab/ja/guides/read-a-spectrum/">
+<meta property="og:image" content="https://renaesop.github.io/noiselab/launch/hum-ja.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/noiselab/style.css">
+<link rel="icon" href="/noiselab/icon.png">
+</head>
+<body>
+<nav><a href="/noiselab/ja/"><img width="42" height="42" src="/noiselab/icon.png" alt="">NoiseLab</a><a href="/noiselab/ja/guides/">音のガイド</a></nav>
+<div class="langs"><a lang="zh-Hans" hreflang="zh-Hans" href="/noiselab/guides/read-a-spectrum/">简体中文</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/noiselab/zh-Hant/guides/read-a-spectrum/">繁體中文</a> · <a lang="en" hreflang="en" href="/noiselab/en/guides/read-a-spectrum/">English</a> · <a lang="ja" hreflang="ja" href="/noiselab/ja/guides/read-a-spectrum/">日本語</a></div>
+<main>
+<p class="edition">NOISELAB &nbsp; / &nbsp; 音のガイド &nbsp; · &nbsp; 06 / 08</p>
+<h1>周波数スペクトルと低域の割合の読み方</h1>
+<p class="lead">ピークを見ると、どの周波数が目立つかが分かります。帯域の割合を見ると、その範囲にどれだけのエネルギーがあるかが分かります。</p>
+<h2>左から右へ読む</h2><p>左が低音、右が高音です。「分析」のグラフを指でなぞると、棒が表す周波数の範囲を確認できます。170〜184 Hz の棒なら、デモの基本音 180 Hz が含まれます。</p>
+
+<h2>三つの帯域に分ける</h2><p>周波数補正をかけずに、低域、中域、高域のエネルギーを集計します。デモでは低域の割合が高くなっています。これを「扇風機である確率」と読むことはできません。音源の推定には別の指標を使います。</p>
+<figure class="plot"><div class="bands"><span style="width:89.0%"></span><span style="width:6.4%"></span><span style="width:4.6%"></span></div><div class="levels"><div class="sample"><b>89.0%</b><span>低域 · 20–250 Hz</span></div><div class="sample"><b>6.4%</b><span>中域 · 250 Hz–2 kHz</span></div><div class="sample"><b>4.6%</b><span>高域 · 2–20 kHz</span></div></div><figcaption>デモ画面 · 180 Hz</figcaption></figure>
+<h2>割合だけを見たときの落とし穴</h2><p>モーターの低音が一定でも、通気口の高い音が弱くなると低域の割合は上がります。前後の違いを調べるときは、全体のレベルやピークの位置も一緒に見ましょう。</p>
+<figure class="evidence"><a href="/noiselab/launch/hum-ja.png"><img width="1640" height="1024" class="demo" src="/noiselab/launch/hum-ja.png" alt="デモ画面 · 180 Hz" loading="lazy"></a><figcaption>デモ画面 · 180 Hz</figcaption></figure><aside><h2>次に読む</h2><ol class="guide-list"><li><a href="/noiselab/ja/guides/find-a-hum/"><span>03</span>部屋の「ブーン」という低い音を探すには？</a></li><li><a href="/noiselab/ja/guides/noise-map/"><span>08</span>自分だけの騒音マップを作るには？</a></li></ol></aside>
+<div class="store"><a class="download" href="https://apps.apple.com/app/id6852619992">App Store で見る</a><a href="/noiselab/ja/">NoiseLab ↗</a></div>
+</main>
+<footer><a href="/noiselab/ja/privacy/">プライバシーポリシー</a><a href="/noiselab/ja/guides/">音のガイド</a></footer>
+</body>
+</html>

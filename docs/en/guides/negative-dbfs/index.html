@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why did a tap take the meter from −60 to −30 dBFS? | NoiseLab</title>
+<meta name="description" content="The reading rose by 30 dB. On a digital scale with full scale at zero, the value closer to zero represents the stronger signal.">
+<link rel="canonical" href="https://renaesop.github.io/noiselab/en/guides/negative-dbfs/">
+<link rel="alternate" hreflang="zh-Hans" href="https://renaesop.github.io/noiselab/guides/negative-dbfs/">
+<link rel="alternate" hreflang="zh-Hant" href="https://renaesop.github.io/noiselab/zh-Hant/guides/negative-dbfs/">
+<link rel="alternate" hreflang="en" href="https://renaesop.github.io/noiselab/en/guides/negative-dbfs/">
+<link rel="alternate" hreflang="ja" href="https://renaesop.github.io/noiselab/ja/guides/negative-dbfs/">
+<link rel="alternate" hreflang="x-default" href="https://renaesop.github.io/noiselab/en/guides/negative-dbfs/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why did a tap take the meter from −60 to −30 dBFS? | NoiseLab">
+<meta property="og:description" content="The reading rose by 30 dB. On a digital scale with full scale at zero, the value closer to zero represents the stronger signal.">
+<meta property="og:url" content="https://renaesop.github.io/noiselab/en/guides/negative-dbfs/">
+<meta property="og:image" content="https://renaesop.github.io/noiselab/launch/hum-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/noiselab/style.css">
+<link rel="icon" href="/noiselab/icon.png">
+</head>
+<body>
+<nav><a href="/noiselab/en/"><img width="42" height="42" src="/noiselab/icon.png" alt="">NoiseLab</a><a href="/noiselab/en/guides/">Sound guides</a></nav>
+<div class="langs"><a lang="zh-Hans" hreflang="zh-Hans" href="/noiselab/guides/negative-dbfs/">简体中文</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/noiselab/zh-Hant/guides/negative-dbfs/">繁體中文</a> · <a lang="en" hreflang="en" href="/noiselab/en/guides/negative-dbfs/">English</a> · <a lang="ja" hreflang="ja" href="/noiselab/ja/guides/negative-dbfs/">日本語</a></div>
+<main>
+<p class="edition">NOISELAB &nbsp; / &nbsp; Sound guides &nbsp; · &nbsp; 05 / 08</p>
+<h1>Why did a tap take the meter from −60 to −30 dBFS?</h1>
+<p class="lead">The reading rose by 30 dB. On a digital scale with full scale at zero, the value closer to zero represents the stronger signal.</p>
+<h2>Check the unit first</h2><p>dBFS describes a signal relative to digital full scale. A room sound level in dB(A) uses a different reference and A-weighting. A digital level alone cannot tell you the room’s sound pressure level.</p>
+
+<h2>Try one light tap</h2><p>Start measuring and wait a second for a background level. Tap the desk beside the phone, leaving the phone untouched. For a sudden rise of at least 6 dB, a cyan marker indicates the reading at the largest rise in the last two seconds.</p>
+<figure class="plot"><div class="delta" data-base="-60">
+<div><span>Before the tap</span><b>-60 dBFS</b></div>
+<div><label for="reading">During the tap</label><b><span id="value">-30</span> dBFS</b></div>
+<input id="reading" type="range" min="-80" max="0" value="-30" step="1" disabled>
+<div><span>Change in level</span><output for="reading">+30 dB</output></div></div>
+<script src="/noiselab/difference.js" defer></script><figcaption>Illustration</figcaption></figure>
+<h2>Why did it drop again?</h2><p>The middle of the dial follows the sound as it happens. A tap can be over before you look down. Try changing the second value below. The result describes a change in level on the same scale, not an absolute room reading.</p>
+<aside><h2>Read next</h2><ol class="guide-list"><li><a href="/noiselab/en/guides/decibel-examples/"><span>01</span>How loud are 20, 40, 60 and 80 decibels?</a></li><li><a href="/noiselab/en/guides/measure-noise-iphone/"><span>02</span>How to measure room noise with an iPhone</a></li></ol></aside>
+<div class="store"><a class="download" href="https://apps.apple.com/app/id6852619992">View on the App Store</a><a href="/noiselab/en/">NoiseLab ↗</a></div>
+</main>
+<footer><a href="/noiselab/en/privacy/">Privacy policy</a><a href="/noiselab/en/guides/">Sound guides</a></footer>
+</body>
+</html>

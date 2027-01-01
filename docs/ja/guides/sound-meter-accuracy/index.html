@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone の騒音計の精度と校正方法 | NoiseLab</title>
+<meta name="description" content="同じ机の上で 2 台の端末が違う値を示したら、まずマイクの位置と周波数補正が同じかを確認します。">
+<link rel="canonical" href="https://renaesop.github.io/noiselab/ja/guides/sound-meter-accuracy/">
+<link rel="alternate" hreflang="zh-Hans" href="https://renaesop.github.io/noiselab/guides/sound-meter-accuracy/">
+<link rel="alternate" hreflang="zh-Hant" href="https://renaesop.github.io/noiselab/zh-Hant/guides/sound-meter-accuracy/">
+<link rel="alternate" hreflang="en" href="https://renaesop.github.io/noiselab/en/guides/sound-meter-accuracy/">
+<link rel="alternate" hreflang="ja" href="https://renaesop.github.io/noiselab/ja/guides/sound-meter-accuracy/">
+<link rel="alternate" hreflang="x-default" href="https://renaesop.github.io/noiselab/en/guides/sound-meter-accuracy/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="iPhone の騒音計の精度と校正方法 | NoiseLab">
+<meta property="og:description" content="同じ机の上で 2 台の端末が違う値を示したら、まずマイクの位置と周波数補正が同じかを確認します。">
+<meta property="og:url" content="https://renaesop.github.io/noiselab/ja/guides/sound-meter-accuracy/">
+<meta property="og:image" content="https://renaesop.github.io/noiselab/launch/hum-ja.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/noiselab/style.css">
+<link rel="icon" href="/noiselab/icon.png">
+</head>
+<body>
+<nav><a href="/noiselab/ja/"><img width="42" height="42" src="/noiselab/icon.png" alt="">NoiseLab</a><a href="/noiselab/ja/guides/">音のガイド</a></nav>
+<div class="langs"><a lang="zh-Hans" hreflang="zh-Hans" href="/noiselab/guides/sound-meter-accuracy/">简体中文</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/noiselab/zh-Hant/guides/sound-meter-accuracy/">繁體中文</a> · <a lang="en" hreflang="en" href="/noiselab/en/guides/sound-meter-accuracy/">English</a> · <a lang="ja" hreflang="ja" href="/noiselab/ja/guides/sound-meter-accuracy/">日本語</a></div>
+<main>
+<p class="edition">NOISELAB &nbsp; / &nbsp; 音のガイド &nbsp; · &nbsp; 04 / 08</p>
+<h1>iPhone の騒音計の精度と校正方法</h1>
+<p class="lead">同じ机の上で 2 台の端末が違う値を示したら、まずマイクの位置と周波数補正が同じかを確認します。</p>
+<h2>≈ が付く理由</h2><p>NoiseLab は初期設定で A 特性の推定値を表示します。校正するまでは、デジタルレベルに一律 120 dB を加えて概算します。全機種で検証した値ではありません。静かな部屋ほどマイク自体の雑音が影響します。</p>
+<figure class="plot"><div class="levels"><div class="sample"><b>−60 dBFS</b><span>デジタルレベル</span></div><div class="sample"><b>+120 dB</b><span>初期補正値</span></div><div class="sample"><b>≈ 60 dB</b><span>周波数補正なしの例</span></div></div><figcaption>模式図</figcaption></figure>
+<h2>基準の騒音計があるとき</h2><p>端末と騒音計を横に並べ、安定した 1 kHz の基準音を使います。実測中に測定設定を開き、騒音計の周波数補正なしの値を入力します。直近 3 秒間のエネルギー平均から、今回の測定用の補正値が決まります。</p>
+
+<h2>一つの基準点で補正できる範囲</h2><p>この方法で合わせられるのは基準点での値です。他の周波数や入力経路で誤差が残ることがあります。基準器がないときは同じ端末、同じ位置、同じ設定で変化を見ましょう。安全性や法令への適合性の判定には使えません。</p>
+<aside><h2>次に読む</h2><ol class="guide-list"><li><a href="/noiselab/ja/guides/measure-noise-iphone/"><span>02</span>iPhone で部屋の騒音を測るには？</a></li><li><a href="/noiselab/ja/guides/negative-dbfs/"><span>05</span>机をたたくと −60 から −30 dBFS になるのはなぜ？</a></li></ol></aside>
+<div class="store"><a class="download" href="https://apps.apple.com/app/id6852619992">App Store で見る</a><a href="/noiselab/ja/">NoiseLab ↗</a></div>
+</main>
+<footer><a href="/noiselab/ja/privacy/">プライバシーポリシー</a><a href="/noiselab/ja/guides/">音のガイド</a></footer>
+</body>
+</html>

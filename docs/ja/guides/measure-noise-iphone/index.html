@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone で部屋の騒音を測るには？ | NoiseLab</title>
+<meta name="description" content="窓を閉めると、どれくらい静かになるでしょうか。iPhone の位置を変えずに、開いた状態と閉めた状態で 1 分ずつ測ります。">
+<link rel="canonical" href="https://renaesop.github.io/noiselab/ja/guides/measure-noise-iphone/">
+<link rel="alternate" hreflang="zh-Hans" href="https://renaesop.github.io/noiselab/guides/measure-noise-iphone/">
+<link rel="alternate" hreflang="zh-Hant" href="https://renaesop.github.io/noiselab/zh-Hant/guides/measure-noise-iphone/">
+<link rel="alternate" hreflang="en" href="https://renaesop.github.io/noiselab/en/guides/measure-noise-iphone/">
+<link rel="alternate" hreflang="ja" href="https://renaesop.github.io/noiselab/ja/guides/measure-noise-iphone/">
+<link rel="alternate" hreflang="x-default" href="https://renaesop.github.io/noiselab/en/guides/measure-noise-iphone/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="iPhone で部屋の騒音を測るには？ | NoiseLab">
+<meta property="og:description" content="窓を閉めると、どれくらい静かになるでしょうか。iPhone の位置を変えずに、開いた状態と閉めた状態で 1 分ずつ測ります。">
+<meta property="og:url" content="https://renaesop.github.io/noiselab/ja/guides/measure-noise-iphone/">
+<meta property="og:image" content="https://renaesop.github.io/noiselab/launch/hum-ja.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/noiselab/style.css">
+<link rel="icon" href="/noiselab/icon.png">
+</head>
+<body>
+<nav><a href="/noiselab/ja/"><img width="42" height="42" src="/noiselab/icon.png" alt="">NoiseLab</a><a href="/noiselab/ja/guides/">音のガイド</a></nav>
+<div class="langs"><a lang="zh-Hans" hreflang="zh-Hans" href="/noiselab/guides/measure-noise-iphone/">简体中文</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/noiselab/zh-Hant/guides/measure-noise-iphone/">繁體中文</a> · <a lang="en" hreflang="en" href="/noiselab/en/guides/measure-noise-iphone/">English</a> · <a lang="ja" hreflang="ja" href="/noiselab/ja/guides/measure-noise-iphone/">日本語</a></div>
+<main>
+<p class="edition">NOISELAB &nbsp; / &nbsp; 音のガイド &nbsp; · &nbsp; 02 / 08</p>
+<h1>iPhone で部屋の騒音を測るには？</h1>
+<p class="lead">窓を閉めると、どれくらい静かになるでしょうか。iPhone の位置を変えずに、開いた状態と閉めた状態で 1 分ずつ測ります。</p>
+<h2>入力を確認する</h2><p>初回起動時に見える 180 Hz のピークは無音デモの信号です。マイクをふさがないように端末を置き、「測定を開始」をタップします。マイクの使用を許可し、デモから切り替わったことを確認しましょう。</p>
+
+<h2>条件をそろえて 2 回測る</h2><p>窓を閉めて、鍵を掛ける音や足音が消えてから測定します。1 分後に停止して保存します。窓を開け、端末の向き、測定時間、周波数補正をそろえてもう一度測ります。風がマイクに直接当たると低音が増えることがあります。</p>
+<figure class="plot"><div class="delta" data-base="40">
+<div><span>窓を閉めたとき</span><b>40 dB(A)</b></div>
+<div><label for="reading">窓を開けたとき</label><b><span id="value">54</span> dB(A)</b></div>
+<input id="reading" type="range" min="20" max="90" value="54" step="1" disabled>
+<div><span>レベル差</span><output for="reading">+14 dB</output></div></div>
+<script src="/noiselab/difference.js" defer></script><figcaption>模式図</figcaption></figure>
+<h2>差を読む</h2><p>2 回のエネルギー平均を比べます。下の例では 2 回目の値を動かせます。途中でクラクションが鳴ったときは測り直しましょう。履歴の帯域別の割合を比べると、音の違いをさらに調べられます。</p>
+<aside><h2>次に読む</h2><ol class="guide-list"><li><a href="/noiselab/ja/guides/find-a-hum/"><span>03</span>部屋の「ブーン」という低い音を探すには？</a></li><li><a href="/noiselab/ja/guides/noise-map/"><span>08</span>自分だけの騒音マップを作るには？</a></li></ol></aside>
+<div class="store"><a class="download" href="https://apps.apple.com/app/id6852619992">App Store で見る</a><a href="/noiselab/ja/">NoiseLab ↗</a></div>
+</main>
+<footer><a href="/noiselab/ja/privacy/">プライバシーポリシー</a><a href="/noiselab/ja/guides/">音のガイド</a></footer>
+</body>
+</html>

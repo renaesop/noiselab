@@ -18,6 +18,12 @@
 </p>
 <p align="center"><sub>1.1 版 iPhone 模拟器实拍 · 内置无声演示 · 图中变化仅代表虚拟声场</sub></p>
 
+## 声音指南 · Field guides
+
+[简体中文](https://renaesop.github.io/noiselab/guides/) · [繁體中文](https://renaesop.github.io/noiselab/zh-Hant/guides/) · [English](https://renaesop.github.io/noiselab/en/guides/) · [日本語](https://renaesop.github.io/noiselab/ja/guides/)
+
+[20 到 80 分贝的区别](https://renaesop.github.io/noiselab/guides/decibel-examples/) · [敲击前后 dBFS 算例](https://renaesop.github.io/noiselab/guides/negative-dbfs/) · [手机分贝仪的精度](https://renaesop.github.io/noiselab/guides/sound-meter-accuracy/) · [单点干涉实验](https://renaesop.github.io/noiselab/guides/speaker-interference/)
+
 ## 一分钟，找出房间里的低频声
 
 1. **放稳手机，点「开始实测」。** 看一眼主频。比如，房间里一直有一根 180 Hz 的尖峰。

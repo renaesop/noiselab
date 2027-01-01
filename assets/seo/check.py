@@ -1,0 +1,99 @@
+"""Check GitHub Pages without network access. Run from the project root."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree
+
+SITE = "https://renaesop.github.io/noiselab/"
+ROOT = Path("docs")
+STORE = "https://apps.apple.com/app/id6852619992"
+LANGS = {"en", "zh-Hans", "zh-Hant", "ja"}
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.tags = []
+        self.source = path.read_text(encoding="utf-8")
+        self.feed(self.source)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+
+    def select(self, tag, **attrs):
+        return [a for name, a in self.tags if name == tag and
+                all(a.get(k) == v for k, v in attrs.items())]
+
+    def one(self, tag, **attrs):
+        hits = self.select(tag, **attrs)
+        assert len(hits) == 1, (tag, attrs, len(hits))
+        return hits[0]
+
+
+def check_site():
+    entries = ElementTree.parse(ROOT / "sitemap.xml").findall(".//{*}loc")
+    urls = {n.text for n in entries}
+    pages = {}
+    titles = set()
+    for path in sorted(ROOT.rglob("index.html")):
+        page = Page(path)
+        url = page.one("link", rel="canonical")["href"]
+        assert url.startswith(SITE) and url in urls, (path, url)
+        assert url not in pages, url
+        assert ROOT / urlsplit(url).path.removeprefix("/noiselab/") / "index.html" == path
+        assert page.one("html")["lang"] in LANGS
+        page.one("h1")
+        page.one("title")
+        title = page.source.split("<title>")[1].split("</title>")[0]
+        assert title and title not in titles, title
+        titles.add(title)
+        if "location.replace" in page.source:
+            assert url.endswith("?lang=zh-Hans") and "if (!location.search)" in page.source, url
+        if "/privacy/" not in url:
+            assert page.one("meta", name="description")["content"], url
+            assert page.one("meta", property="og:url")["content"] == url
+            image = page.one("meta", property="og:image")["content"]
+            assert image.startswith(SITE) and (ROOT / image[len(SITE):]).is_file(), url
+            assert page.select("a", href=STORE), url
+        pages[url] = page
+    assert set(pages) == urls and len(pages) == len(entries)
+    graph = {}
+    for url, page in pages.items():
+        alts = page.select("link", rel="alternate")
+        links = {a["hreflang"]: a["href"] for a in alts}
+        assert len(alts) == 5 and set(links) == LANGS | {"x-default"}, url
+        assert links["x-default"] == links["en"]
+        language = page.one("html")["lang"]
+        assert links[language] == url
+        for lang in LANGS:
+            other = pages[links[lang]]
+            assert other.one("html")["lang"] == lang
+            assert other.one("link", rel="alternate", hreflang=language)["href"] == url
+            assert urljoin(url, page.one("a", hreflang=lang)["href"]) == links[lang]
+        graph[url] = set()
+        for tag, attrs in page.tags:
+            target = attrs.get("href") or attrs.get("src")
+            if not target:
+                continue
+            href = urljoin(url, target)
+            if urlsplit(href).netloc != urlsplit(SITE).netloc:
+                continue
+            assert href.startswith(SITE), href
+            if href in urls:
+                if tag == "a":
+                    graph[url].add(href)
+            else:
+                assert (ROOT / urlsplit(href).path.removeprefix("/noiselab/")).is_file(), (url, href)
+    seen, pending = set(), [SITE+"en/"]
+    while pending:
+        url = pending.pop()
+        if url not in seen:
+            seen.add(url)
+            pending.extend(graph[url] - seen)
+    assert seen == urls, urls - seen
+    print(f"{len(seen)} pages, 4 languages, reciprocal alternates and internal links verified")
+
+
+if __name__ == "__main__":
+    check_site()

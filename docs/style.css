@@ -14,3 +14,36 @@ footer {border-top:1px solid #29302e;padding-top:24px;margin-top:48px}
 .store {display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;margin:20px 0 8px}
 .download {padding:9px 20px;border-radius:28px;background:#c2fb57;color:#0c1010;font-weight:650}
 .store + small {color:#a6b6b4;display:block;font-size:14px}
+
+/* Sound guides */
+.edition {margin:44px 0 10px;letter-spacing:.06em;font-size:13px;font-weight:650;color:#59ddd5}
+.edition+h1 {margin-top:10px;text-wrap:balance}
+.lead {font-size:1.12rem;line-height:1.6;color:#e5ece9;margin-bottom:30px}
+.guide-panel,aside {border-top:1px solid #35403f;margin:30px 0;padding-top:18px}
+.guide-panel h2,aside h2 {margin-top:0}
+.guide-list {list-style:none;margin:12px 0 18px;padding:0}
+.guide-list a {display:grid;grid-template-columns:2em 1fr;gap:10px;padding:14px 0;align-items:baseline;border-bottom:1px solid #2b3937;line-height:1.55;color:#eef4ec;font-weight:500}
+.guide-list span {font:14px ui-monospace,monospace;color:#c2fb57}
+.guide-list a:hover,.guide-list a:focus-visible {color:#c2fb57}
+.plot {margin:26px 0;padding:clamp(16px,4vw,28px);border-radius:22px;background:linear-gradient(135deg,#1c2a24,#131b1c);border:1px solid #33443d;font-variant-numeric:tabular-nums}
+.plot svg {display:block;width:100%;height:auto}
+.plot figcaption,.evidence figcaption {font-size:14px;color:#aec5bd;text-align:center;line-height:1.5;margin-top:16px}
+.sample,.split,.delta>div {display:flex;flex-wrap:wrap;gap:5px 16px;align-items:baseline;justify-content:space-between;padding:.35em 0}
+.sample b {color:#c2fb57;min-width:5.25em}
+.sample+.sample {border-top:1px solid #324239}
+.labels {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:9px;font-size:clamp(13px,3vw,16px);line-height:1.45}
+.wave span:first-child {color:#c2fb57}
+.wave span:nth-child(2) {color:#59ddd5}
+.delta b {font-size:1.1em}
+.delta input {width:100%;margin:8px 0 4px;accent-color:#c2fb57;height:34px}
+.delta output {color:#c2fb57;font-size:1.65rem;font-weight:650}
+.bands {display:flex;border-radius:8px;overflow:hidden;height:14px;background:#394946;margin:.45em 0 1em}
+.bands span {background:#c2fb57}
+.bands span:nth-child(2) {background:#59ddd5}
+.bands span:nth-child(3) {background:#b6a1fd}
+.evidence {margin:28px 0}
+.demo {width:100%;height:auto;display:block;margin:20px 0}
+a:focus-visible,input:focus-visible {outline:2px solid #59ddd5;outline-offset:4px}
+h1,nav,main,footer {overflow-wrap:anywhere}
+footer {flex-wrap:wrap}
+@media(max-width:480px){body{padding:24px 19px 42px} .langs{gap:6px 13px}.sample{font-size:16px} h1{letter-spacing:-.5px}}
