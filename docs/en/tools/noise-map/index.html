@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="apple-itunes-app" content="app-id=6852619992">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Noise Map Demo – Compare Places and Times · NoiseLab</title>
+<meta name="description" content="Explore a personal noise map with sample morning and evening readings for four places. Compare dB(A), weather and frequency bands without sharing your location.">
+<link rel="canonical" href="https://renaesop.github.io/noiselab/en/tools/noise-map/">
+<link rel="alternate" hreflang="zh-Hans" href="https://renaesop.github.io/noiselab/tools/noise-map/">
+<link rel="alternate" hreflang="zh-Hant" href="https://renaesop.github.io/noiselab/zh-Hant/tools/noise-map/">
+<link rel="alternate" hreflang="en" href="https://renaesop.github.io/noiselab/en/tools/noise-map/">
+<link rel="alternate" hreflang="ja" href="https://renaesop.github.io/noiselab/ja/tools/noise-map/">
+<link rel="alternate" hreflang="x-default" href="https://renaesop.github.io/noiselab/en/tools/noise-map/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Personal Noise Map Demo – Compare Places and Times · NoiseLab">
+<meta property="og:description" content="Explore a personal noise map with sample morning and evening readings for four places. Compare dB(A), weather and frequency bands without sharing your location.">
+<meta property="og:url" content="https://renaesop.github.io/noiselab/en/tools/noise-map/">
+<meta property="og:image" content="https://renaesop.github.io/noiselab/launch/en-US/hotspots.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/noiselab/style.css">
+<link rel="icon" href="/noiselab/icon.svg">
+<link rel="stylesheet" href="/noiselab/spectrum.css">
+<link rel="stylesheet" href="/noiselab/field.css">
+<script defer src="/noiselab/noise-map.js"></script>
+</head>
+<body>
+<nav><a href="/noiselab/en/"><img width="42" height="42" src="/noiselab/icon.svg" alt="">NoiseLab</a><a href="/noiselab/en/guides/">Sound guides</a></nav>
+<div class="langs"><a lang="zh-Hans" hreflang="zh-Hans" href="/noiselab/tools/noise-map/">简体中文</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/noiselab/zh-Hant/tools/noise-map/">繁體中文</a> · <a lang="en" hreflang="en" href="/noiselab/en/tools/noise-map/">English</a> · <a lang="ja" hreflang="ja" href="/noiselab/ja/tools/noise-map/">日本語</a></div>
+<main class="spectrum field">
+<ol class="edition crumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/noiselab/en/"><span itemprop="name">NoiseLab</span></a><meta itemprop="position" content="1"></li>
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/noiselab/en/guides/"><span itemprop="name">Sound guides</span></a><meta itemprop="position" content="2"></li>
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">Personal noise map</span><meta itemprop="position" content="3"></li>
+</ol>
+<h1>Personal noise map</h1>
+<p class="lead">The street is loudest in the morning. Does it stay that way? Pick a place and switch times to compare levels, weather and frequency bands.</p>
+<noscript><p>Enable JavaScript to use the interactive controls.</p></noscript>
+<figure class="plot scope">
+  <div class="scope-head"><h2>Fictional neighborhood · dB(A)</h2>
+    <div class="choice">
+      <button type="button" id="morning" aria-pressed="false" data-weather="Clear · 18 °C" data-compare="vs morning" disabled>Morning</button>
+      <button type="button" id="evening" aria-pressed="true" data-weather="Light rain · 15 °C" data-compare="vs evening" disabled>Evening</button>
+    </div>
+  </div>
+  <div class="district">
+    <button type="button" id="bedroom" aria-pressed="false" disabled><span id="bedroom-name">Bedroom</span> <b id="bedroom-db">29</b></button>
+    <button type="button" id="office" aria-pressed="false" disabled><span id="office-name">Office</span> <b id="office-db">41</b></button>
+    <button type="button" id="cafe" aria-pressed="true" disabled><span id="cafe-name">Café</span> <b id="cafe-db">67</b></button>
+    <button type="button" id="street" aria-pressed="false" disabled><span id="street-name">Street</span> <b id="street-db">61</b></button>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="scope-head"><b id="place">Café</b><span id="weather">Light rain · 15 °C</span></div>
+    <div class="scope-head"><b id="reading">67 dB(A)</b><div class="compare"><span id="comparison">vs morning</span> <b id="change">+9 dB</b></div></div>
+    <svg class="stripes" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true">
+      <rect id="low-bar" x="0" width="19" height="1" fill="#c2fb57"/>
+      <rect id="mid-bar" x="19" width="56" height="1" fill="#59ddd5"/>
+      <rect id="high-bar" x="75" width="25" height="1" fill="#c9b9ff"/>
+    </svg>
+    <dl>
+      <div><dt>Low</dt><dd id="low-share">19%</dd></div>
+      <div><dt>Mid</dt><dd id="mid-share">56%</dd></div>
+      <div><dt>High</dt><dd id="high-share">25%</dd></div>
+    </dl>
+  </div>
+  <div class="log">
+    <div id="morning-row" data-active="false">08:00 · Clear · 18 °C<b id="morning-value">58 dB(A)</b></div>
+    <div id="evening-row" data-active="true">20:00 · Light rain · 15 °C<b id="evening-value">67 dB(A)</b></div>
+  </div>
+  <figcaption>All places, weather and measurements are fictional. This page uses no location, microphone or real map tiles.</figcaption>
+</figure>
+<h2>What changed at the café?</h2>
+<p>In this example the street falls from 73 to 61 dB(A), while the café rises from 58 to 67 dB(A). Mid frequencies account for 56% of its evening energy. Could that be conversation? Try another reading when fewer people are there. Weather and band shares alone can’t tell you the cause. <a href="/noiselab/en/tools/decibel-meter/">Online decibel meter →</a></p>
+<h2>How do I make my own noise map on iPhone?</h2>
+<p>In NoiseLab, turn on optional location and weather. At each spot, hold the phone the same way for a minute, then stop and save. Come back at a different time and compare your history and hotspots. The app saves a grid cell for each location. Only your readings appear on the map. Weather is fetched on demand. Personal iCloud Drive sync is optional. <a href="/noiselab/en/guides/noise-map/">Read the noise map guide →</a></p>
+<p>Save readings on iPhone and compare places and spectra. Free, with no ads or saved audio.</p>
+<div class="store"><a class="download" href="https://apps.apple.com/app/id6852619992">View on the App Store</a><a href="/noiselab/en/">NoiseLab ↗</a></div>
+</main>
+<footer><a href="/noiselab/en/privacy/">Privacy policy</a><a href="/noiselab/en/guides/">Sound guides</a></footer>
+</body>
+</html>

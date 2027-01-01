@@ -2,8 +2,10 @@ import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import assert from 'node:assert/strict'
 
+import { harness } from './browser.mjs'
+
 const program = readFileSync('docs/spectrum.js', 'utf8')
-const measure = runInNewContext(program.split('const byId =')[0] + '\n;analyze')
+const measure = runInNewContext(program.split('const tone = byId')[0] + '\n;analyze')
 function spectrum(rate, peaks) {
   const bins = new Float32Array(4096).fill(-Infinity)
   for (const [frequency, db] of peaks) {
@@ -52,77 +54,10 @@ for (const [hz, expected] of [[20,0],[245,0],[250,1],[1995,1],[2000,2],[20000,2]
   assert.equal(frame.bands[frame.bars.indexOf(1)],expected)
 }
 
-function element() {
-  const attrs = {}
-  return {
-    disabled: true, hidden: false, value: '',
-    get valueAsNumber() { return Number(this.value) },
-    setAttribute(name, value) { attrs[name] = value },
-    getAttribute(name) { return attrs[name] },
-    addEventListener(name, listener) { this[name] = listener }
-  }
-}
-function harness(html) {
-  const nodes = Object.fromEntries([...html.matchAll(/ id="([^"]+)"/g)].map(m => [m[1], element()]))
-  const msg = Object.fromEntries([...html.matchAll(/data-([a-z]+)="([^"]+)"/g)].map(m => [m[1],m[2]]))
-  assert.equal(Object.keys(msg).length, 14)
-  nodes.scope.dataset = msg
-  nodes.tone.value = html.match(/id="tone".*? value="(\d+)"/)[1]
-  nodes.fan.setAttribute('aria-pressed', html.match(/id="fan" aria-pressed="(\w+)"/)[1])
-  const timers = new Map()
-  let next = 0
-  function schedule(callback, time) { timers.set(++next, {callback, time}); return next }
-  function tick(ms) {
-    const timer = [...timers.values()].find(t => t.time === ms)
-    assert.ok(timer, 'Expected timer ' + ms)
-    timer.callback()
-  }
-  const requests = [], contexts = []
-  const state = { data: spectrum(44100, [[441,-25]]) }
-  class AudioContext {
-    constructor() {
-      contexts.push(this)
-      this.sampleRate = 44100
-      this.state = 'running'
-    }
-    async resume() {}
-    async close() { this.state = 'closed' }
-    createAnalyser() {
-      return { frequencyBinCount:4096, getFloatFrequencyData: values => values.set(state.data) }
-    }
-    createMediaStreamSource(stream) {
-      assert.ok(stream.getTracks().length)
-      return { connect: node => assert.equal(node.fftSize,8192) }
-    }
-  }
-  function getUserMedia(options) {
-    assert.equal(options.video, false)
-    assert.equal(options.audio.echoCancellation, false)
-    const track = {...element(), stopped:false, stop() {this.stopped = true}}
-    return new Promise((resolve,reject) => {
-      requests.push({track, grant:()=>resolve({getTracks:()=>[track]}), deny:()=>reject({name:'NotAllowedError'})})
-    })
-  }
-  const window = {...element(), AudioContext, isSecureContext:true}
-  const document = {...element(), getElementById:id=>nodes[id]}
-  runInNewContext(program, {
-    document, window, navigator:{mediaDevices:{getUserMedia}}, performance:{now:()=>0},
-    setInterval:schedule, clearInterval:id=>timers.delete(id),
-    setTimeout:schedule, clearTimeout:id=>timers.delete(id)
-  })
-  const clean = () => {
-    assert.equal(timers.size, 0)
-    assert.ok(contexts.every(c => c.state === 'closed'))
-    assert.equal(nodes.mode.textContent, msg.demo)
-    assert.equal(nodes.example.hidden, false)
-    assert.equal(nodes.microphone.textContent, msg.start)
-  }
-  return {nodes,window,document,msg,tick,requests,contexts,state,clean}
-}
-
 for (const folder of ['', 'en/', 'zh-Hant/', 'ja/']) {
   const html = readFileSync('docs/' + folder + 'tools/spectrum-analyzer/index.html', 'utf8')
-  const {nodes,document,window,msg,tick,requests,contexts,state,clean} = harness(html)
+  const {nodes,document,window,msg,tick,requests,contexts,state,clean} = harness(html, program)
+  state.data = spectrum(44100, [[441,-25]])
   const {fan,tone,peak,microphone,status} = nodes
   assert.equal(peak.textContent,'≈ 180 Hz')
   assert.equal(fan.disabled || tone.disabled || microphone.disabled,false)

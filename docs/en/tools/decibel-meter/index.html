@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="apple-itunes-app" content="app-id=6852619992">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Decibel Meter – Check Room Noise in Your Browser · NoiseLab</title>
+<meta name="description" content="Try a free sound meter online. See how a tap changes the peak or compare an open and closed window. View estimated dB and raw dBFS. Audio stays on your device.">
+<link rel="canonical" href="https://renaesop.github.io/noiselab/en/tools/decibel-meter/">
+<link rel="alternate" hreflang="zh-Hans" href="https://renaesop.github.io/noiselab/tools/decibel-meter/">
+<link rel="alternate" hreflang="zh-Hant" href="https://renaesop.github.io/noiselab/zh-Hant/tools/decibel-meter/">
+<link rel="alternate" hreflang="en" href="https://renaesop.github.io/noiselab/en/tools/decibel-meter/">
+<link rel="alternate" hreflang="ja" href="https://renaesop.github.io/noiselab/ja/tools/decibel-meter/">
+<link rel="alternate" hreflang="x-default" href="https://renaesop.github.io/noiselab/en/tools/decibel-meter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Online Decibel Meter – Check Room Noise in Your Browser · NoiseLab">
+<meta property="og:description" content="Try a free sound meter online. See how a tap changes the peak or compare an open and closed window. View estimated dB and raw dBFS. Audio stays on your device.">
+<meta property="og:url" content="https://renaesop.github.io/noiselab/en/tools/decibel-meter/">
+<meta property="og:image" content="https://renaesop.github.io/noiselab/launch/en-US/level.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/noiselab/style.css">
+<link rel="icon" href="/noiselab/icon.svg">
+<link rel="stylesheet" href="/noiselab/spectrum.css">
+<link rel="stylesheet" href="/noiselab/field.css">
+<script defer src="/noiselab/microphone.js"></script>
+<script defer src="/noiselab/meter.js"></script>
+</head>
+<body>
+<nav><a href="/noiselab/en/"><img width="42" height="42" src="/noiselab/icon.svg" alt="">NoiseLab</a><a href="/noiselab/en/guides/">Sound guides</a></nav>
+<div class="langs"><a lang="zh-Hans" hreflang="zh-Hans" href="/noiselab/tools/decibel-meter/">简体中文</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/noiselab/zh-Hant/tools/decibel-meter/">繁體中文</a> · <a lang="en" hreflang="en" href="/noiselab/en/tools/decibel-meter/">English</a> · <a lang="ja" hreflang="ja" href="/noiselab/ja/tools/decibel-meter/">日本語</a></div>
+<main class="spectrum field">
+<ol class="edition crumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/noiselab/en/"><span itemprop="name">NoiseLab</span></a><meta itemprop="position" content="1"></li>
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/noiselab/en/guides/"><span itemprop="name">Sound guides</span></a><meta itemprop="position" content="2"></li>
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">Online decibel meter</span><meta itemprop="position" content="3"></li>
+</ol>
+<h1>Online decibel meter</h1>
+<p class="lead">How much quieter is the room with the window shut? Try the silent demo, then use your microphone to compare. Higher numbers mean louder sound.</p>
+<noscript><p>Enable JavaScript to use the interactive controls.</p></noscript>
+<figure class="plot scope" id="scope"
+  data-demo="Silent demo"
+  data-live="Live microphone"
+  data-waiting="Waiting"
+  data-start="Use microphone · 60 s"
+  data-stop="Stop"
+  data-permission="Allow microphone access in your browser, or tap Stop to cancel."
+  data-listening="Keep the microphone still. Open the window, then close it."
+  data-quiet="Signal too weak. Check your microphone."
+  data-stopped="Stopped. Back to the silent demo."
+  data-finished="One minute complete. Back to the silent demo."
+  data-denied="Microphone access denied. Allow it in your browser’s site settings to try again."
+  data-unavailable="Microphone unavailable. Check the input and open this HTTPS page in Safari or another supported browser."
+  data-interrupted="Audio input interrupted. Check the microphone and try again."
+  data-timeout="Microphone request timed out. Check your permissions and try again."
+  data-estimate="Unweighted estimate"
+  data-adjusted="Reference adjusted · unweighted"
+  data-applied="Adjusted all readings in this session. The setting resets on stop."
+  data-unstable="Try again after about two seconds of steady sound."
+  data-invalid="Enter a reference reading between 20 and 110."
+  data-clipped="Input near full scale. This reading was skipped. Move farther from the source."
+  data-closed="With the window shut, this example stays near 34 dB."
+  data-open="Opening the window raises the example from about 34 to 50 dB."
+  data-knock="See the spike on the right? The reading falls after the tap, but the maximum stays visible.">
+  <div class="scope-head"><h2 id="basis">Unweighted estimate</h2><span id="mode">Silent demo</span></div>
+  <div class="readout"><b id="value">—</b> dB <small>Last ~15 seconds · 0–120 dB</small></div>
+  <svg class="trace" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 20H600M0 40H600M0 60H600M0 80H600M0 100H600" stroke="#31443e" stroke-dasharray="4 6"/>
+    <path d="" id="trace" fill="none" stroke="#c2fb57" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <dl>
+    <div><dt>Average dB</dt><dd id="average">—</dd></div>
+    <div><dt>Max dB</dt><dd id="highest">—</dd></div>
+    <div><dt>Raw dBFS</dt><dd id="signal">—</dd></div>
+  </dl>
+  <div id="example"><div class="choice">
+    <button type="button" id="closed" aria-pressed="true" disabled>Closed</button>
+    <button type="button" id="open" aria-pressed="false" disabled>Open</button>
+    <button type="button" id="knock" aria-pressed="false" disabled>Tap</button>
+  </div></div>
+  <button type="button" id="microphone" aria-describedby="privacy" disabled>Use microphone · 60 s</button>
+  <p id="status" role="status">With the window shut, this example stays near 34 dB.</p>
+  <figcaption id="privacy">Audio is analyzed on this device. Nothing is recorded or uploaded. Capture ends when you stop, leave the page or reach 60 seconds.</figcaption>
+  <details id="calibration" hidden>
+    <summary>Have a reference meter?</summary>
+    <p>Place both microphones side by side, select unweighted mode on the reference meter and wait for steady sound.</p>
+    <label for="reference">Reference level (dB)</label>
+    <input id="reference" type="number" min="20" max="110" step="any" inputmode="decimal" autocomplete="off">
+    <button type="button" id="adjust">Apply once</button>
+    <p id="feedback" role="status"></p>
+  </details>
+  <p id="previous" hidden>Last estimate · average / max <b id="summary"></b></p>
+</figure>
+<h2>How accurate is an online sound meter?</h2>
+<p>This page calculates the root mean square of microphone samples in dBFS and adds a nominal 120 dB. That offset is a guess. Microphone sensitivity, browser gain and background hiss can cause large errors, even after a single reference adjustment. The readings have no A-weighting. Avoid direct comparisons with the app’s dB(A) or using these estimates for hearing safety or compliance. <a href="/noiselab/en/guides/measure-noise-iphone/">Measure room noise on iPhone →</a></p>
+<h2>Why does a tap make the minus number look smaller?</h2>
+<p>A change from −60 to −30 dBFS is a rise of 30 dB. For a brief tap, check the maximum. About ten times a second, the page takes a short reading. It shows the energy average and highest valid reading. Brief peaks may be missed. Very weak and near full-scale signals are skipped. <a href="/noiselab/en/guides/negative-dbfs/">Read negative dBFS values →</a></p>
+<p><a href="/noiselab/en/tools/spectrum-analyzer/">Online spectrum analyzer ↗</a> · <a href="/noiselab/en/tools/noise-map/">Personal noise map ↗</a></p>
+<p>Save readings on iPhone and compare places and spectra. Free, with no ads or saved audio.</p>
+<div class="store"><a class="download" href="https://apps.apple.com/app/id6852619992">View on the App Store</a><a href="/noiselab/en/">NoiseLab ↗</a></div>
+</main>
+<footer><a href="/noiselab/en/privacy/">Privacy policy</a><a href="/noiselab/en/guides/">Sound guides</a></footer>
+</body>
+</html>

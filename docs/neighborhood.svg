@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" preserveAspectRatio="none">
+  <defs>
+    <pattern id="blocks" width="134" height="96" patternUnits="userSpaceOnUse">
+      <rect width="134" height="96" fill="#263735"/>
+      <rect width="126" height="88" rx="9" fill="#172724"/>
+      <path fill="#20332e" d="M10 10h40v14H27v18H10zM8 56h42v20H8zM63 9h51v30H63zM68 49h14v28H68zM92 51h22v26H92z"/>
+      <path fill="none" stroke="#334940" d="M54 0v90M0 48h55"/>
+    </pattern>
+    <pattern id="park" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="28" height="28" fill="#1e372e"/>
+      <g fill="#2d4d37"><circle cx="10" cy="10" r="7"/><circle cx="23" cy="24" r="4"/></g>
+    </pattern>
+    <linearGradient id="river" x2="0.5" y2="1">
+      <stop stop-color="#194445"/><stop offset="1" stop-color="#236162"/>
+    </linearGradient>
+    <path id="water" d="M210 -40C185 95 381 112 342 242S156 329 186 450"/>
+    <path id="avenue" d="M-30 267L700 45M-65 328L700 191M397 470L556 -36M60 -40L153 424"/>
+  </defs>
+  <g transform="rotate(-10 320 195)">
+    <rect x="-100" y="-100" width="850" height="600" fill="url(#blocks)"/>
+    <rect width="230" height="88" x="275" y="-4" rx="15" fill="url(#park)"/>
+    <rect width="128" height="170" x="4" y="201" rx="11" fill="url(#park)"/>
+    <rect width="130" height="80" x="536" y="294" rx="13" fill="url(#park)"/>
+    <path d="M126 252q-90 44-46 97m249-265q40-81 116-78" fill="none" stroke="#546444" stroke-width="3"/>
+  </g>
+  <g fill="none">
+    <use href="#water" stroke="#2c4a42" stroke-width="82"/>
+    <use href="#water" stroke="#447066" stroke-width="62"/>
+    <use href="#water" stroke="url(#river)" stroke-width="58"/>
+    <path d="M273 90q56 33 67 69m-33 114q-12 16-58 39" stroke="#428684" stroke-width="2" stroke-linecap="round"/>
+    <use href="#avenue" stroke="#172420" stroke-width="23"/>
+    <use href="#avenue" stroke="#41534d" stroke-width="17"/>
+    <use href="#avenue" stroke="#718078" stroke-dasharray="9 6" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(600 26)">
+    <circle r="19" fill="#10201e"/><path fill="#59ddd5" d="M0-13l-8 22 8-5z"/><path fill="#f4f6ee" d="M0-13l8 22-8-5z"/>
+  </g>
+</svg>

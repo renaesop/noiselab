@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="apple-itunes-app" content="app-id=6852619992">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>オンライン騒音計で部屋の音を測る・デシベル測定｜NoiseLab</title>
+<meta name="description" content="ブラウザで音の大きさを測定。窓の開け閉めで何デシベル変わるか、机を軽くたたくとグラフがどう動くか試せます。未校正の推定値と dBFS を表示。音声は端末内で処理します。">
+<link rel="canonical" href="https://renaesop.github.io/noiselab/ja/tools/decibel-meter/">
+<link rel="alternate" hreflang="zh-Hans" href="https://renaesop.github.io/noiselab/tools/decibel-meter/">
+<link rel="alternate" hreflang="zh-Hant" href="https://renaesop.github.io/noiselab/zh-Hant/tools/decibel-meter/">
+<link rel="alternate" hreflang="en" href="https://renaesop.github.io/noiselab/en/tools/decibel-meter/">
+<link rel="alternate" hreflang="ja" href="https://renaesop.github.io/noiselab/ja/tools/decibel-meter/">
+<link rel="alternate" hreflang="x-default" href="https://renaesop.github.io/noiselab/en/tools/decibel-meter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="オンライン騒音計で部屋の音を測る・デシベル測定｜NoiseLab">
+<meta property="og:description" content="ブラウザで音の大きさを測定。窓の開け閉めで何デシベル変わるか、机を軽くたたくとグラフがどう動くか試せます。未校正の推定値と dBFS を表示。音声は端末内で処理します。">
+<meta property="og:url" content="https://renaesop.github.io/noiselab/ja/tools/decibel-meter/">
+<meta property="og:image" content="https://renaesop.github.io/noiselab/launch/ja/level.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/noiselab/style.css">
+<link rel="icon" href="/noiselab/icon.svg">
+<link rel="stylesheet" href="/noiselab/spectrum.css">
+<link rel="stylesheet" href="/noiselab/field.css">
+<script defer src="/noiselab/microphone.js"></script>
+<script defer src="/noiselab/meter.js"></script>
+</head>
+<body>
+<nav><a href="/noiselab/ja/"><img width="42" height="42" src="/noiselab/icon.svg" alt="">NoiseLab</a><a href="/noiselab/ja/guides/">音のガイド</a></nav>
+<div class="langs"><a lang="zh-Hans" hreflang="zh-Hans" href="/noiselab/tools/decibel-meter/">简体中文</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/noiselab/zh-Hant/tools/decibel-meter/">繁體中文</a> · <a lang="en" hreflang="en" href="/noiselab/en/tools/decibel-meter/">English</a> · <a lang="ja" hreflang="ja" href="/noiselab/ja/tools/decibel-meter/">日本語</a></div>
+<main class="spectrum field">
+<ol class="edition crumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/noiselab/ja/"><span itemprop="name">NoiseLab</span></a><meta itemprop="position" content="1"></li>
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/noiselab/ja/guides/"><span itemprop="name">音のガイド</span></a><meta itemprop="position" content="2"></li>
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">オンライン騒音計</span><meta itemprop="position" content="3"></li>
+</ol>
+<h1>オンライン騒音計</h1>
+<p class="lead">窓を閉めると、どれくらい静かになる？ まずは音の出ないデモで試してから、マイクで測ってみましょう。数字が大きいほど強い音です。</p>
+<noscript><p>操作するには JavaScript を有効にしてください。</p></noscript>
+<figure class="plot scope" id="scope"
+  data-demo="無音デモ"
+  data-live="マイク測定中"
+  data-waiting="許可待ち"
+  data-start="マイクで測る · 60 秒"
+  data-stop="停止"
+  data-permission="ブラウザでマイクの使用を許可してください。停止ボタンでキャンセルできます。"
+  data-listening="マイクを動かさずに、窓を開け閉めしてみてください。"
+  data-quiet="信号が弱すぎます。マイクを確認してください。"
+  data-stopped="停止しました。無音デモに戻りました。"
+  data-finished="1 分間の測定が終わり、無音デモに戻りました。"
+  data-denied="マイクが許可されていません。ブラウザのサイト設定で許可してから、もう一度お試しください。"
+  data-unavailable="マイクが使えません。入力を確認し、Safari などの対応ブラウザで HTTPS ページを開いてください。"
+  data-interrupted="音声入力が中断されました。マイクを確認してから、もう一度お試しください。"
+  data-timeout="マイクの応答がありません。権限を確認してから、もう一度お試しください。"
+  data-estimate="推定値・重み付けなし"
+  data-adjusted="基準値で補正済み・重み付けなし"
+  data-applied="今回の全測定値に適用しました。停止すると設定はリセットされます。"
+  data-unstable="音が約 2 秒間安定してからもう一度お試しください。"
+  data-invalid="20 から 110 までの基準値を入力してください。"
+  data-clipped="入力が大きすぎるため、今回の値を除外しました。音源から離れてください。"
+  data-closed="この例では窓を閉めると約 34 dB です。"
+  data-open="この例では窓を開けると約 34 dB から 50 dB に上がります。"
+  data-knock="右の山が机をたたいた瞬間です。音が収まっても最大値は残ります。">
+  <div class="scope-head"><h2 id="basis">推定値・重み付けなし</h2><span id="mode">無音デモ</span></div>
+  <div class="readout"><b id="value">—</b> dB <small>直近の約 15 秒・0〜120 dB</small></div>
+  <svg class="trace" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 20H600M0 40H600M0 60H600M0 80H600M0 100H600" stroke="#31443e" stroke-dasharray="4 6"/>
+    <path d="" id="trace" fill="none" stroke="#c2fb57" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <dl>
+    <div><dt>平均 dB</dt><dd id="average">—</dd></div>
+    <div><dt>最大 dB</dt><dd id="highest">—</dd></div>
+    <div><dt>元の dBFS</dt><dd id="signal">—</dd></div>
+  </dl>
+  <div id="example"><div class="choice">
+    <button type="button" id="closed" aria-pressed="true" disabled>窓を閉める</button>
+    <button type="button" id="open" aria-pressed="false" disabled>窓を開ける</button>
+    <button type="button" id="knock" aria-pressed="false" disabled>机をたたく</button>
+  </div></div>
+  <button type="button" id="microphone" aria-describedby="privacy" disabled>マイクで測る · 60 秒</button>
+  <p id="status" role="status">この例では窓を閉めると約 34 dB です。</p>
+  <figcaption id="privacy">解析は端末内で行い、音声の保存や送信はしません。停止、ページを離れたとき、または 60 秒経過で終了します。</figcaption>
+  <details id="calibration" hidden>
+    <summary>基準にできる騒音計をお持ちですか？</summary>
+    <p>マイクを並べ、基準器を周波数重み付けなしに設定し、音が安定してから値を入力します。</p>
+    <label for="reference">基準値（dB）</label>
+    <input id="reference" type="number" min="20" max="110" step="any" inputmode="decimal" autocomplete="off">
+    <button type="button" id="adjust">今回のみ補正</button>
+    <p id="feedback" role="status"></p>
+  </details>
+  <p id="previous" hidden>前回の推定値・平均 / 最大 <b id="summary"></b></p>
+</figure>
+<h2>オンラインで測った値はどれくらい正確？</h2>
+<p>マイクの波形から実効値を求め、dBFS に一律 120 dB を足して推定します。マイクの感度、ブラウザのゲインやノイズで大きな誤差が出ます。基準器と 1 点で合わせても誤差は残ります。A 特性ではないため、アプリの dB(A) と直接比較したり、聴覚の安全性や規制の判断に使ったりしないでください。 <a href="/noiselab/ja/guides/measure-noise-iphone/">iPhone で部屋の音を測る →</a></p>
+<h2>机をたたくとマイナスの数字が小さくなるのはなぜ？</h2>
+<p>−60 から −30 dBFS への変化は 30 dB の上昇です。短い音は最大値を見るとわかります。毎秒約 10 回、短い区間を測り、有効な値のエネルギー平均と最大値を表示します。瞬間的な音を見逃すことがあります。微弱な信号や上限に近い信号は除外します。 <a href="/noiselab/ja/guides/negative-dbfs/">マイナスの dBFS を読み解く →</a></p>
+<p><a href="/noiselab/ja/tools/spectrum-analyzer/">オンライン周波数分析 ↗</a> · <a href="/noiselab/ja/tools/noise-map/">自分だけの騒音マップ ↗</a></p>
+<p>iPhone に測定記録を保存して、場所やスペクトルを比較。無料で広告なし。録音は保存しません。</p>
+<div class="store"><a class="download" href="https://apps.apple.com/app/id6852619992">App Store で見る</a><a href="/noiselab/ja/">NoiseLab ↗</a></div>
+</main>
+<footer><a href="/noiselab/ja/privacy/">プライバシーポリシー</a><a href="/noiselab/ja/guides/">音のガイド</a></footer>
+</body>
+</html>

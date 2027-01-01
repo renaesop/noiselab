@@ -1,0 +1,48 @@
+/* The two field tools use the same controls and palette as the spectrum view. */
+.field .lead {margin-bottom:14px}
+.field .scope {margin-top:14px}
+.field button:disabled {opacity:.72;cursor:default}
+.field .choice {display:flex;flex-wrap:wrap;gap:6px}
+.field .choice button,.field #adjust {background:#15201d;color:#dcebe4;border:1px solid #476259;padding:8px 13px;flex:1 0 auto}
+.field .choice button[aria-pressed=true],.field #adjust {background:#c2fb57;border-color:#c2fb57;color:#101710}
+.field #example {padding:14px 0;border-top:0}
+.field #microphone {background:#59ddd5}
+.field #example[hidden]+#microphone {background:#f9d0a5}
+.field .readout {display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;color:#c2fb57}
+.field .readout b {font-size:clamp(42px,10vw,70px);letter-spacing:-.04em;line-height:1.22}
+.field .readout small,.field #basis,.field #weather {color:#b9cfc5;font-size:14px}
+.field .readout small {margin-left:auto}
+.field .trace {height:clamp(86px,22vw,144px);background:#101b19;border-radius:10px}
+.field .scope dl {gap:8px;margin:10px 0 0}
+.field .scope dt {line-height:1.35;font-size:clamp(12px,2.8vw,14px)}
+.field .scope dd {font-size:clamp(19px,5vw,25px)}
+.field .scope #calibration,.field #previous {margin:14px 0 0;border-top:1px solid #334c41;padding-top:14px;font-size:15px}
+.field #calibration label {display:block;margin:12px 0 5px}
+.field #feedback {font-size:14px;margin:8px 0 0;color:#59ddd5}
+#reference {width:6em;border:1px solid #668174;border-radius:10px;font:inherit;font-size:17px;padding:8px;color:#fff;background:#101918}
+#reference:focus-visible {outline:2px solid #59ddd5}
+.field #previous b {display:block;color:#59ddd5}
+.field .district {position:relative;margin:14px 0 16px;aspect-ratio:640/390;min-height:246px;border-radius:16px;background:#182825 url(neighborhood.svg) center/100% 100%;box-shadow:inset 0 0 0 1px #425c54}
+.district button {display:flex;flex-direction:column;align-items:center;position:absolute;transform:translate(-50%,-50%);font-size:13px;line-height:1.28;color:#f4f6ee;background:#101c1b;box-shadow:0 4px 10px #0006;border:1px solid #78aba1;padding:6px 10px;min-width:66px;border-radius:14px}
+.district button:after {content:'';position:absolute;bottom:-8px;height:10px;width:10px;border-radius:50%;background:#59ddd5;border:2px solid #10201c;box-shadow:0 0 0 5px #59ddd53a}
+.district button[aria-pressed=true] {color:#101710;background:#c2fb57;border-color:#c2fb57;box-shadow:0 0 0 8px #c2fb571c,0 6px 16px #0c1010}
+.district button[aria-pressed=true]:after {background:#c2fb57;box-shadow:0 0 0 6px #c2fb572a}
+.district b {font-size:21px;font-weight:700}
+#bedroom {left:22%;top:23%}
+#office {left:70%;top:21%}
+#cafe {left:34%;top:67%}
+#street {left:79%;top:71%}
+.field #place {font-size:23px;font-weight:650}
+.field #reading {font-size:clamp(27px,6vw,38px);color:#c2fb57;line-height:1.22}
+.field .compare {font-size:15px;color:#b9cfc5}
+.field #change {color:#f4f6ee}
+.field .stripes {height:10px;border-radius:10px;margin:18px 0 12px}
+.field .log {display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.field .log div {flex:1 1 100px;background:#111b18;color:#bcc7c5;font-size:14px;padding:10px 12px;border-radius:12px}
+.field .log div[data-active=true] {color:#59ddd5;box-shadow:inset 0 0 0 1px #487a72}
+.field .log b {display:block;font-size:16px}
+@media(max-width:420px) {
+  .field .choice button {padding:7px 9px;font-size:14px}
+  .field .district button {padding:5px 7px;min-width:60px;max-width:39%}
+  .field .scope-head {gap:6px}
+}

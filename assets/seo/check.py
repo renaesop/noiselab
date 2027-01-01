@@ -116,11 +116,26 @@ def check_site(sync_text=False):
         for referrer in (home, guides, tool, guides + "find-a-hum/", guides + "read-a-spectrum/"):
             assert scope in graph[referrer], referrer
         assert {guides + "find-a-hum/", guides + "read-a-spectrum/"} <= graph[scope]
-        page = pages[scope]
-        assert page.one("script")["src"] == "/noiselab/spectrum.js"
-        policy = page.one("meta", **{"http-equiv": "Content-Security-Policy"})["content"]
-        assert "connect-src 'none'" in policy and "media-src 'none'" in policy
-        assert "disabled" in page.one("button", id="microphone")
+        meter = SITE + prefix + "tools/decibel-meter/"
+        demo = SITE + prefix + "tools/noise-map/"
+        for referrer in (home, guides):
+            assert {meter, demo} <= graph[referrer], referrer
+        for referrer in (scope, guides + "negative-dbfs/", guides + "measure-noise-iphone/"):
+            assert meter in graph[referrer] and referrer in graph[meter], referrer
+        assert demo in graph[guides + "noise-map/"] and guides + "noise-map/" in graph[demo]
+        assert demo in graph[meter] and meter in graph[demo]
+        for url, scripts in [(scope, ["microphone", "spectrum"]), (meter, ["microphone", "meter"]),
+                             (demo, ["noise-map"])]:
+            page = pages[url]
+            assert [s["src"] for s in page.select("script")] == [f"/noiselab/{s}.js" for s in scripts]
+            assert all("defer" in s for s in page.select("script"))
+            policy = page.one("meta", **{"http-equiv": "Content-Security-Policy"})["content"]
+            assert "connect-src 'none'" in policy and "media-src 'none'" in policy
+            if url != demo:
+                assert "disabled" in page.one("button", id="microphone")
+            else:
+                assert not page.select("button", id="microphone")
+    ElementTree.parse(ROOT / "neighborhood.svg")
     seen, pending = set(), [SITE+"en/"]
     while pending:
         url = pending.pop()

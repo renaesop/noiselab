@@ -2,6 +2,8 @@ https://renaesop.github.io/noiselab/?lang=zh-Hans
 https://renaesop.github.io/noiselab/privacy/?lang=zh-Hans
 https://renaesop.github.io/noiselab/guides/
 https://renaesop.github.io/noiselab/tools/spectrum-analyzer/
+https://renaesop.github.io/noiselab/tools/decibel-meter/
+https://renaesop.github.io/noiselab/tools/noise-map/
 https://renaesop.github.io/noiselab/tools/decibel-calculator/
 https://renaesop.github.io/noiselab/guides/decibel-examples/
 https://renaesop.github.io/noiselab/guides/measure-noise-iphone/
@@ -15,6 +17,8 @@ https://renaesop.github.io/noiselab/zh-Hant/
 https://renaesop.github.io/noiselab/zh-Hant/privacy/
 https://renaesop.github.io/noiselab/zh-Hant/guides/
 https://renaesop.github.io/noiselab/zh-Hant/tools/spectrum-analyzer/
+https://renaesop.github.io/noiselab/zh-Hant/tools/decibel-meter/
+https://renaesop.github.io/noiselab/zh-Hant/tools/noise-map/
 https://renaesop.github.io/noiselab/zh-Hant/tools/decibel-calculator/
 https://renaesop.github.io/noiselab/zh-Hant/guides/decibel-examples/
 https://renaesop.github.io/noiselab/zh-Hant/guides/measure-noise-iphone/
@@ -28,6 +32,8 @@ https://renaesop.github.io/noiselab/en/
 https://renaesop.github.io/noiselab/en/privacy/
 https://renaesop.github.io/noiselab/en/guides/
 https://renaesop.github.io/noiselab/en/tools/spectrum-analyzer/
+https://renaesop.github.io/noiselab/en/tools/decibel-meter/
+https://renaesop.github.io/noiselab/en/tools/noise-map/
 https://renaesop.github.io/noiselab/en/tools/decibel-calculator/
 https://renaesop.github.io/noiselab/en/guides/decibel-examples/
 https://renaesop.github.io/noiselab/en/guides/measure-noise-iphone/
@@ -41,6 +47,8 @@ https://renaesop.github.io/noiselab/ja/
 https://renaesop.github.io/noiselab/ja/privacy/
 https://renaesop.github.io/noiselab/ja/guides/
 https://renaesop.github.io/noiselab/ja/tools/spectrum-analyzer/
+https://renaesop.github.io/noiselab/ja/tools/decibel-meter/
+https://renaesop.github.io/noiselab/ja/tools/noise-map/
 https://renaesop.github.io/noiselab/ja/tools/decibel-calculator/
 https://renaesop.github.io/noiselab/ja/guides/decibel-examples/
 https://renaesop.github.io/noiselab/ja/guides/measure-noise-iphone/

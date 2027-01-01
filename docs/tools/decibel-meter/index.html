@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="apple-itunes-app" content="app-id=6852619992">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在线分贝仪，测房间噪音和声音变化｜NoiseLab</title>
+<meta name="description" content="用浏览器在线测分贝。开窗、关窗，比较噪音变化，看看短促敲击在曲线上有多高。显示未经校准的分贝估值与原始 dBFS。免安装，音频留在本机。">
+<link rel="canonical" href="https://renaesop.github.io/noiselab/tools/decibel-meter/">
+<link rel="alternate" hreflang="zh-Hans" href="https://renaesop.github.io/noiselab/tools/decibel-meter/">
+<link rel="alternate" hreflang="zh-Hant" href="https://renaesop.github.io/noiselab/zh-Hant/tools/decibel-meter/">
+<link rel="alternate" hreflang="en" href="https://renaesop.github.io/noiselab/en/tools/decibel-meter/">
+<link rel="alternate" hreflang="ja" href="https://renaesop.github.io/noiselab/ja/tools/decibel-meter/">
+<link rel="alternate" hreflang="x-default" href="https://renaesop.github.io/noiselab/en/tools/decibel-meter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="在线分贝仪，测房间噪音和声音变化｜NoiseLab">
+<meta property="og:description" content="用浏览器在线测分贝。开窗、关窗，比较噪音变化，看看短促敲击在曲线上有多高。显示未经校准的分贝估值与原始 dBFS。免安装，音频留在本机。">
+<meta property="og:url" content="https://renaesop.github.io/noiselab/tools/decibel-meter/">
+<meta property="og:image" content="https://renaesop.github.io/noiselab/launch/zh-Hans/level.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/noiselab/style.css">
+<link rel="icon" href="/noiselab/icon.svg">
+<link rel="stylesheet" href="/noiselab/spectrum.css">
+<link rel="stylesheet" href="/noiselab/field.css">
+<script defer src="/noiselab/microphone.js"></script>
+<script defer src="/noiselab/meter.js"></script>
+</head>
+<body>
+<nav><a href="/noiselab/?lang=zh-Hans"><img width="42" height="42" src="/noiselab/icon.svg" alt="">NoiseLab</a><a href="/noiselab/guides/">声音指南</a></nav>
+<div class="langs"><a lang="zh-Hans" hreflang="zh-Hans" href="/noiselab/tools/decibel-meter/">简体中文</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/noiselab/zh-Hant/tools/decibel-meter/">繁體中文</a> · <a lang="en" hreflang="en" href="/noiselab/en/tools/decibel-meter/">English</a> · <a lang="ja" hreflang="ja" href="/noiselab/ja/tools/decibel-meter/">日本語</a></div>
+<main class="spectrum field">
+<ol class="edition crumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/noiselab/?lang=zh-Hans"><span itemprop="name">NoiseLab</span></a><meta itemprop="position" content="1"></li>
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/noiselab/guides/"><span itemprop="name">声音指南</span></a><meta itemprop="position" content="2"></li>
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">在线分贝仪</span><meta itemprop="position" content="3"></li>
+</ol>
+<h1>在线分贝仪</h1>
+<p class="lead">关上窗，房间能安静多少？先试试下面的无声演示，再用麦克风测一次。数字越大，声音越强。</p>
+<noscript><p>请启用 JavaScript 使用交互功能。</p></noscript>
+<figure class="plot scope" id="scope"
+  data-demo="无声演示"
+  data-live="麦克风实测"
+  data-waiting="等待授权"
+  data-start="开启麦克风 · 60 秒"
+  data-stop="停止"
+  data-permission="请在浏览器中允许访问麦克风，也可点停止取消。"
+  data-listening="保持麦克风位置不变，试着开窗再关窗。"
+  data-quiet="暂时没有检测到足够强的信号。请检查麦克风。"
+  data-stopped="已停止，已回到无声演示。"
+  data-finished="一分钟实测结束，已回到无声演示。"
+  data-denied="未获麦克风权限。可在浏览器网站设置中允许访问，再试一次。"
+  data-unavailable="无法使用麦克风。请确认设备可用，并用 Safari 或其他支持的浏览器打开 HTTPS 页面。"
+  data-interrupted="音频输入已中断。检查设备后可重新开启。"
+  data-timeout="等待麦克风超时。请检查权限后重试。"
+  data-estimate="粗略估计 · 未加权"
+  data-adjusted="参考值已对齐 · 未加权"
+  data-applied="已对齐本次所有读数。停止后将清除设置。"
+  data-unstable="等声音稳定约 2 秒后再试。"
+  data-invalid="请输入 20 到 110 之间的参考读数。"
+  data-clipped="信号接近满幅，已跳过这次读数。请远离声源。"
+  data-closed="示例中，关窗后的读数在 34 dB 附近。"
+  data-open="示例中，开窗后从约 34 升到 50 dB。"
+  data-knock="看右侧的尖峰。敲击结束后读数回落，最高值仍保留。">
+  <div class="scope-head"><h2 id="basis">粗略估计 · 未加权</h2><span id="mode">无声演示</span></div>
+  <div class="readout"><b id="value">—</b> dB <small>最近约 15 秒 · 0 至 120 dB</small></div>
+  <svg class="trace" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 20H600M0 40H600M0 60H600M0 80H600M0 100H600" stroke="#31443e" stroke-dasharray="4 6"/>
+    <path d="" id="trace" fill="none" stroke="#c2fb57" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <dl>
+    <div><dt>平均 dB</dt><dd id="average">—</dd></div>
+    <div><dt>最高 dB</dt><dd id="highest">—</dd></div>
+    <div><dt>原始 dBFS</dt><dd id="signal">—</dd></div>
+  </dl>
+  <div id="example"><div class="choice">
+    <button type="button" id="closed" aria-pressed="true" disabled>关窗</button>
+    <button type="button" id="open" aria-pressed="false" disabled>开窗</button>
+    <button type="button" id="knock" aria-pressed="false" disabled>敲一下</button>
+  </div></div>
+  <button type="button" id="microphone" aria-describedby="privacy" disabled>开启麦克风 · 60 秒</button>
+  <p id="status" role="status">示例中，关窗后的读数在 34 dB 附近。</p>
+  <figcaption id="privacy">网页只在本机分析，音频不保存、不上传。点停止、离开页面或满 60 秒即结束。</figcaption>
+  <details id="calibration" hidden>
+    <summary>手边有参考声级计？</summary>
+    <p>并排放好两台设备，选择未加权模式，等声音稳定后输入参考值。</p>
+    <label for="reference">参考读数（dB）</label>
+    <input id="reference" type="number" min="20" max="110" step="any" inputmode="decimal" autocomplete="off">
+    <button type="button" id="adjust">本次对齐</button>
+    <p id="feedback" role="status"></p>
+  </details>
+  <p id="previous" hidden>上次测量估值 · 平均 / 最高 <b id="summary"></b></p>
+</figure>
+<h2>在线测分贝，能有多准？</h2>
+<p>网页从麦克风波形计算均方根，用原始 dBFS 加 120 粗估环境分贝。这个偏移量是通用假设。不同麦克风、浏览器增益和底噪都可能让读数偏差很大。用参考声级计对齐一个读数也无法消除这些差异。网页没有做 A 计权，不能与 App 的 dB(A) 直接比较，也不能用于听力安全或合规判断。 <a href="/noiselab/guides/measure-noise-iphone/">用 iPhone 测房间噪音 →</a></p>
+<h2>敲了一下，为什么负数变小了？</h2>
+<p>从 −60 到 −30 dBFS，读数其实增加了 30 dB。敲击很短，可以看最高值。网页约每秒取 10 次短时读数，显示有效读数的能量平均值和最高值。短促的峰可能漏掉，过弱或接近满幅的片段会跳过。 <a href="/noiselab/guides/negative-dbfs/">读懂负分贝 →</a></p>
+<p><a href="/noiselab/tools/spectrum-analyzer/">在线频谱分析仪 ↗</a> · <a href="/noiselab/tools/noise-map/">个人噪音地图 ↗</a></p>
+<p>在 iPhone 上保存测量历史，比较地点和频谱。免费，无广告，不保存录音。</p>
+<div class="store"><a class="download" href="https://apps.apple.com/app/id6852619992">在 App Store 查看</a><a href="/noiselab/?lang=zh-Hans">NoiseLab ↗</a></div>
+</main>
+<footer><a href="/noiselab/privacy/?lang=zh-Hans">隐私政策</a><a href="/noiselab/guides/">声音指南</a></footer>
+</body>
+</html>

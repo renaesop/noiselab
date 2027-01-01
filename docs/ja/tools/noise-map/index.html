@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="apple-itunes-app" content="app-id=6852619992">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>騒音マップ体験｜場所と時間で音の大きさを比較｜NoiseLab</title>
+<meta name="description" content="寝室、オフィス、カフェ、通りの朝と夜の騒音、天気、周波数帯の違いを地図で比較できます。すべて架空の記録です。位置情報は不要です。">
+<link rel="canonical" href="https://renaesop.github.io/noiselab/ja/tools/noise-map/">
+<link rel="alternate" hreflang="zh-Hans" href="https://renaesop.github.io/noiselab/tools/noise-map/">
+<link rel="alternate" hreflang="zh-Hant" href="https://renaesop.github.io/noiselab/zh-Hant/tools/noise-map/">
+<link rel="alternate" hreflang="en" href="https://renaesop.github.io/noiselab/en/tools/noise-map/">
+<link rel="alternate" hreflang="ja" href="https://renaesop.github.io/noiselab/ja/tools/noise-map/">
+<link rel="alternate" hreflang="x-default" href="https://renaesop.github.io/noiselab/en/tools/noise-map/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="騒音マップ体験｜場所と時間で音の大きさを比較｜NoiseLab">
+<meta property="og:description" content="寝室、オフィス、カフェ、通りの朝と夜の騒音、天気、周波数帯の違いを地図で比較できます。すべて架空の記録です。位置情報は不要です。">
+<meta property="og:url" content="https://renaesop.github.io/noiselab/ja/tools/noise-map/">
+<meta property="og:image" content="https://renaesop.github.io/noiselab/launch/ja/hotspots.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/noiselab/style.css">
+<link rel="icon" href="/noiselab/icon.svg">
+<link rel="stylesheet" href="/noiselab/spectrum.css">
+<link rel="stylesheet" href="/noiselab/field.css">
+<script defer src="/noiselab/noise-map.js"></script>
+</head>
+<body>
+<nav><a href="/noiselab/ja/"><img width="42" height="42" src="/noiselab/icon.svg" alt="">NoiseLab</a><a href="/noiselab/ja/guides/">音のガイド</a></nav>
+<div class="langs"><a lang="zh-Hans" hreflang="zh-Hans" href="/noiselab/tools/noise-map/">简体中文</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/noiselab/zh-Hant/tools/noise-map/">繁體中文</a> · <a lang="en" hreflang="en" href="/noiselab/en/tools/noise-map/">English</a> · <a lang="ja" hreflang="ja" href="/noiselab/ja/tools/noise-map/">日本語</a></div>
+<main class="spectrum field">
+<ol class="edition crumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/noiselab/ja/"><span itemprop="name">NoiseLab</span></a><meta itemprop="position" content="1"></li>
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/noiselab/ja/guides/"><span itemprop="name">音のガイド</span></a><meta itemprop="position" content="2"></li>
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">自分だけの騒音マップ</span><meta itemprop="position" content="3"></li>
+</ol>
+<h1>自分だけの騒音マップ</h1>
+<p class="lead">朝、いちばん騒がしいのは通りです。夜はどうでしょう？ 場所を選び、朝と夜で音の大きさ、天気、周波数帯を比べてみましょう。</p>
+<noscript><p>操作するには JavaScript を有効にしてください。</p></noscript>
+<figure class="plot scope">
+  <div class="scope-head"><h2>架空の街・サンプル · dB(A)</h2>
+    <div class="choice">
+      <button type="button" id="morning" aria-pressed="false" data-weather="晴れ · 18 °C" data-compare="朝と比べて" disabled>朝</button>
+      <button type="button" id="evening" aria-pressed="true" data-weather="小雨 · 15 °C" data-compare="夜と比べて" disabled>夜</button>
+    </div>
+  </div>
+  <div class="district">
+    <button type="button" id="bedroom" aria-pressed="false" disabled><span id="bedroom-name">寝室</span> <b id="bedroom-db">29</b></button>
+    <button type="button" id="office" aria-pressed="false" disabled><span id="office-name">オフィス</span> <b id="office-db">41</b></button>
+    <button type="button" id="cafe" aria-pressed="true" disabled><span id="cafe-name">カフェ</span> <b id="cafe-db">67</b></button>
+    <button type="button" id="street" aria-pressed="false" disabled><span id="street-name">通り</span> <b id="street-db">61</b></button>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="scope-head"><b id="place">カフェ</b><span id="weather">小雨 · 15 °C</span></div>
+    <div class="scope-head"><b id="reading">67 dB(A)</b><div class="compare"><span id="comparison">朝と比べて</span> <b id="change">+9 dB</b></div></div>
+    <svg class="stripes" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true">
+      <rect id="low-bar" x="0" width="19" height="1" fill="#c2fb57"/>
+      <rect id="mid-bar" x="19" width="56" height="1" fill="#59ddd5"/>
+      <rect id="high-bar" x="75" width="25" height="1" fill="#c9b9ff"/>
+    </svg>
+    <dl>
+      <div><dt>低音域</dt><dd id="low-share">19%</dd></div>
+      <div><dt>中音域</dt><dd id="mid-share">56%</dd></div>
+      <div><dt>高音域</dt><dd id="high-share">25%</dd></div>
+    </dl>
+  </div>
+  <div class="log">
+    <div id="morning-row" data-active="false">08:00 · 晴れ · 18 °C<b id="morning-value">58 dB(A)</b></div>
+    <div id="evening-row" data-active="true">20:00 · 小雨 · 15 °C<b id="evening-value">67 dB(A)</b></div>
+  </div>
+  <figcaption>場所、天気、数値はすべて架空です。マイクや位置情報は使わず、実際の地図も読み込みません。</figcaption>
+</figure>
+<h2>夜のカフェで何が変わった？</h2>
+<p>この例では通りが 73 から 61 dB(A) に下がり、カフェは 58 から 67 dB(A) に上がりました。夜のカフェでは中音域がエネルギーの 56% を占めます。話し声でしょうか。お客さんが少ない時間にもう一度測ってみましょう。天気や周波数の割合だけでは原因はわかりません。 <a href="/noiselab/ja/tools/decibel-meter/">オンライン騒音計 →</a></p>
+<h2>iPhone で自分の騒音マップを作るには？</h2>
+<p>NoiseLab で位置情報と天気の連携をオンにします。各地点でスマホの向きをそろえて 1 分間測り、停止して保存します。別の時間帯にも測って、履歴とホットスポットを比べてください。位置はグリッド単位で保存され、表示されるのは自分の記録だけです。天気は必要に応じて取得でき、iCloud Drive の同期は任意です。 <a href="/noiselab/ja/guides/noise-map/">騒音マップの使い方 →</a></p>
+<p>iPhone に測定記録を保存して、場所やスペクトルを比較。無料で広告なし。録音は保存しません。</p>
+<div class="store"><a class="download" href="https://apps.apple.com/app/id6852619992">App Store で見る</a><a href="/noiselab/ja/">NoiseLab ↗</a></div>
+</main>
+<footer><a href="/noiselab/ja/privacy/">プライバシーポリシー</a><a href="/noiselab/ja/guides/">音のガイド</a></footer>
+</body>
+</html>

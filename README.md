@@ -24,6 +24,14 @@
 
 [20 到 80 分贝的区别](https://renaesop.github.io/noiselab/guides/decibel-examples/) · [敲击前后 dBFS 算例](https://renaesop.github.io/noiselab/guides/negative-dbfs/) · [手机分贝仪的精度](https://renaesop.github.io/noiselab/guides/sound-meter-accuracy/) · [单点干涉实验](https://renaesop.github.io/noiselab/guides/speaker-interference/)
 
+**关上窗，能安静多少？** [在线测分贝](https://renaesop.github.io/noiselab/tools/decibel-meter/) · [Online decibel meter](https://renaesop.github.io/noiselab/en/tools/decibel-meter/)
+
+先试试关窗、开窗和敲击的无声演示，再用麦克风比较。网页用未加权的 dBFS 粗估分贝，和 App 默认的 dB(A) 读数不能直接比较。
+
+**晚上，咖啡馆和街边哪里更吵？** [试用个人噪音地图](https://renaesop.github.io/noiselab/tools/noise-map/) · [Explore the noise map](https://renaesop.github.io/noiselab/en/tools/noise-map/)
+
+在四个虚拟地点之间切换，查看早晚的声级、天气和低中高频占比。演示无需定位或麦克风。
+
 **房间里一直嗡嗡响？** [打开在线频谱分析仪](https://renaesop.github.io/noiselab/tools/spectrum-analyzer/) · [Try the audio spectrum analyzer](https://renaesop.github.io/noiselab/en/tools/spectrum-analyzer/)
 
 先关掉网页上的模拟风扇，观察 180 Hz 的峰。也可以主动打开麦克风，测一分钟身边的声音。分析只在浏览器内进行，不保存、不上传音频。
