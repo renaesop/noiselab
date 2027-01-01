@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="apple-itunes-app" content="app-id=6852619992">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>線上頻譜分析儀 | 用麥克風找出嗡嗡聲的頻率 | NoiseLab</title>
+<meta name="description" content="用瀏覽器查看聲音的主頻和低、中、高頻能量占比。先試無聲示範，也可以開啟麥克風實測 60 秒。免註冊，不儲存或上傳音訊。">
+<link rel="canonical" href="https://renaesop.github.io/noiselab/zh-Hant/tools/spectrum-analyzer/">
+<link rel="alternate" hreflang="zh-Hans" href="https://renaesop.github.io/noiselab/tools/spectrum-analyzer/">
+<link rel="alternate" hreflang="zh-Hant" href="https://renaesop.github.io/noiselab/zh-Hant/tools/spectrum-analyzer/">
+<link rel="alternate" hreflang="en" href="https://renaesop.github.io/noiselab/en/tools/spectrum-analyzer/">
+<link rel="alternate" hreflang="ja" href="https://renaesop.github.io/noiselab/ja/tools/spectrum-analyzer/">
+<link rel="alternate" hreflang="x-default" href="https://renaesop.github.io/noiselab/en/tools/spectrum-analyzer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="線上頻譜分析儀 | 用麥克風找出嗡嗡聲的頻率 | NoiseLab">
+<meta property="og:description" content="用瀏覽器查看聲音的主頻和低、中、高頻能量占比。先試無聲示範，也可以開啟麥克風實測 60 秒。免註冊，不儲存或上傳音訊。">
+<meta property="og:url" content="https://renaesop.github.io/noiselab/zh-Hant/tools/spectrum-analyzer/">
+<meta property="og:image" content="https://renaesop.github.io/noiselab/launch/hum-tw.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/noiselab/style.css">
+<link rel="icon" href="/noiselab/icon.svg">
+<link rel="stylesheet" href="/noiselab/spectrum.css">
+<script defer src="/noiselab/spectrum.js"></script>
+</head>
+<body>
+<nav><a href="/noiselab/zh-Hant/"><img width="42" height="42" src="/noiselab/icon.svg" alt="">NoiseLab</a><a href="/noiselab/zh-Hant/guides/">聲音指南</a></nav>
+<div class="langs"><a lang="zh-Hans" hreflang="zh-Hans" href="/noiselab/tools/spectrum-analyzer/">简体中文</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/noiselab/zh-Hant/tools/spectrum-analyzer/">繁體中文</a> · <a lang="en" hreflang="en" href="/noiselab/en/tools/spectrum-analyzer/">English</a> · <a lang="ja" hreflang="ja" href="/noiselab/ja/tools/spectrum-analyzer/">日本語</a></div>
+<main class="spectrum">
+<ol class="edition crumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/noiselab/zh-Hant/"><span itemprop="name">NoiseLab</span></a><meta itemprop="position" content="1"></li>
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/noiselab/zh-Hant/guides/"><span itemprop="name">聲音指南</span></a><meta itemprop="position" content="2"></li>
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">線上頻譜分析儀</span><meta itemprop="position" content="3"></li>
+</ol>
+<h1>房裡的嗡嗡聲，是多少 Hz？</h1>
+<p class="lead">試著關掉模擬電扇，看看 180 Hz 附近的尖峰有什麼變化。也可以開啟麥克風，測測周遭的聲音。</p>
+<noscript><p>示範中，電扇開啟時最強的尖峰是 180 Hz，關掉後背景的 1,050 Hz 尖峰最強。 請啟用 JavaScript 來操作示範和使用麥克風。</p></noscript>
+<figure class="plot scope" id="scope"
+  data-demo="無聲示範"
+  data-live="麥克風實測"
+  data-waiting="等待授權"
+  data-start="開啟麥克風 · 60 秒"
+  data-stop="停止"
+  data-permission="請允許瀏覽器使用麥克風，也可以點停止取消。"
+  data-listening="正在量測。觀察電器開關前後持續出現的尖峰。"
+  data-quiet="目前偵測不到足夠強的訊號。請檢查麥克風。"
+  data-stopped="已停止，已回到無聲示範。"
+  data-finished="一分鐘量測結束，已回到無聲示範。"
+  data-denied="未取得麥克風權限。請在瀏覽器的網站設定中允許存取後再試。"
+  data-unavailable="無法使用麥克風。請確認裝置可用，並用 Safari 或其他支援的瀏覽器開啟 HTTPS 網頁。"
+  data-interrupted="音訊輸入中斷，檢查裝置後可重新開啟。"
+  data-timeout="等待麥克風逾時。請檢查權限後再試。">
+  <div class="scope-head"><h2>主頻</h2><span id="mode">無聲示範</span></div>
+  <b id="peak">—</b>
+  <svg viewBox="0 0 600 184" preserveAspectRatio="none" aria-hidden="true" fill="none">
+    <path stroke="#394b43" stroke-width="1" d="M0 6H600M0 64H600M0 122H600M0 180H600M200 0V184M400 0V184"/>
+    <g stroke-width="5.5" stroke-linecap="round">
+      <path id="low-bars" stroke="#c2fb57"/>
+      <path id="mid-bars" stroke="#59ddd5"/>
+      <path id="high-bars" stroke="#b6a1fd"/>
+    </g>
+  </svg>
+  <div class="ticks" aria-hidden="true"><span>20 Hz</span><span>200</span><span>2k</span><span>20k</span></div>
+  <dl>
+    <div><dt>低頻</dt><dd id="low-share">—</dd></div>
+    <div><dt>中頻</dt><dd id="mid-share">—</dd></div>
+    <div><dt>高頻</dt><dd id="high-share">—</dd></div>
+  </dl>
+  <div id="example">
+    <div class="split"><button type="button" id="fan" aria-pressed="true" disabled>模擬電扇</button>
+      <label for="tone">頻率 <b id="tone-value">180 Hz</b></label></div>
+    <input type="range" id="tone" min="60" max="500" value="180" step="1" disabled>
+  </div>
+  <button type="button" id="microphone" aria-describedby="privacy" disabled>開啟麥克風 · 60 秒</button>
+  <p id="status" role="status">拖曳滑桿改變模擬主頻。點「模擬電扇」即可關閉或重新開啟電扇。</p>
+  <figcaption id="privacy">網頁只在裝置上分析，不儲存或上傳音訊。點停止、離開頁面或滿 60 秒就會結束。</figcaption>
+</figure>
+<p>橫軸是頻率，縱軸是相對於目前最高峰的強度。下方顯示三個頻段的能量占比。</p>
+<h2>如何找出嗡嗡聲的來源？</h2>
+<p>把手機放在聽到嗡嗡聲的位置，點「開啟麥克風」並允許存取。記下持續幾秒的尖峰，手機留在原位，關掉一台可能發出聲音的電器。等它完全停下來，再開一次。那個尖峰也跟著消失又出現了嗎？ <a href="/noiselab/zh-Hant/guides/find-a-hum/">看圖找聲源 →</a></p>
+<h2>怎麼看這張圖？</h2>
+<p>由左到右是低頻（20–250 Hz）、中頻（250 Hz–2 kHz）和高頻（2–20 kHz）。圖表會隨最高峰自動縮放，無法用長條的高度比較兩次量測的音量。瀏覽器和麥克風可能濾掉部分低頻，取樣率也會影響高頻上限。光看主頻無法確定是哪台電器在響。 <a href="/noiselab/zh-Hant/guides/read-a-spectrum/">讀懂頻譜與能量占比 →</a></p>
+<h2>想比較白天和夜裡的聲音？</h2>
+<p>用 iPhone 上的 NoiseLab 儲存兩次量測的平均聲級、主頻與頻段分布。免費、無廣告，不保留錄音。</p>
+<div class="store"><a class="download" href="https://apps.apple.com/app/id6852619992">在 App Store 查看</a><a href="/noiselab/zh-Hant/">NoiseLab ↗</a></div>
+</main>
+<footer><a href="/noiselab/zh-Hant/privacy/">隱私政策</a><a href="/noiselab/zh-Hant/guides/">聲音指南</a></footer>
+</body>
+</html>

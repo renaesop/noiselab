@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="apple-itunes-app" content="app-id=6852619992">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online audio spectrum analyzer | Find the frequency of a hum | NoiseLab</title>
+<meta name="description" content="Find a hum in Hz and compare bass, mid and high frequencies. Try a silent example or use your microphone for 60 seconds. No audio is saved or uploaded.">
+<link rel="canonical" href="https://renaesop.github.io/noiselab/en/tools/spectrum-analyzer/">
+<link rel="alternate" hreflang="zh-Hans" href="https://renaesop.github.io/noiselab/tools/spectrum-analyzer/">
+<link rel="alternate" hreflang="zh-Hant" href="https://renaesop.github.io/noiselab/zh-Hant/tools/spectrum-analyzer/">
+<link rel="alternate" hreflang="en" href="https://renaesop.github.io/noiselab/en/tools/spectrum-analyzer/">
+<link rel="alternate" hreflang="ja" href="https://renaesop.github.io/noiselab/ja/tools/spectrum-analyzer/">
+<link rel="alternate" hreflang="x-default" href="https://renaesop.github.io/noiselab/en/tools/spectrum-analyzer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Online audio spectrum analyzer | Find the frequency of a hum | NoiseLab">
+<meta property="og:description" content="Find a hum in Hz and compare bass, mid and high frequencies. Try a silent example or use your microphone for 60 seconds. No audio is saved or uploaded.">
+<meta property="og:url" content="https://renaesop.github.io/noiselab/en/tools/spectrum-analyzer/">
+<meta property="og:image" content="https://renaesop.github.io/noiselab/launch/hum-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/noiselab/style.css">
+<link rel="icon" href="/noiselab/icon.svg">
+<link rel="stylesheet" href="/noiselab/spectrum.css">
+<script defer src="/noiselab/spectrum.js"></script>
+</head>
+<body>
+<nav><a href="/noiselab/en/"><img width="42" height="42" src="/noiselab/icon.svg" alt="">NoiseLab</a><a href="/noiselab/en/guides/">Sound guides</a></nav>
+<div class="langs"><a lang="zh-Hans" hreflang="zh-Hans" href="/noiselab/tools/spectrum-analyzer/">简体中文</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/noiselab/zh-Hant/tools/spectrum-analyzer/">繁體中文</a> · <a lang="en" hreflang="en" href="/noiselab/en/tools/spectrum-analyzer/">English</a> · <a lang="ja" hreflang="ja" href="/noiselab/ja/tools/spectrum-analyzer/">日本語</a></div>
+<main class="spectrum">
+<ol class="edition crumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/noiselab/en/"><span itemprop="name">NoiseLab</span></a><meta itemprop="position" content="1"></li>
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/noiselab/en/guides/"><span itemprop="name">Sound guides</span></a><meta itemprop="position" content="2"></li>
+  <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">Online spectrum analyzer</span><meta itemprop="position" content="3"></li>
+</ol>
+<h1>What frequency is that hum?</h1>
+<p class="lead">Switch off the simulated fan and watch the peak near 180 Hz. Or turn on your microphone to check the sound in your room.</p>
+<noscript><p>The demo peaks at 180 Hz with the fan on. When it stops, a background peak at 1,050 Hz stands out. Enable JavaScript to try the demo or use the microphone.</p></noscript>
+<figure class="plot scope" id="scope"
+  data-demo="Silent demo"
+  data-live="Live microphone"
+  data-waiting="Waiting"
+  data-start="Use microphone · 60 s"
+  data-stop="Stop"
+  data-permission="Allow microphone access in your browser, or tap Stop to cancel."
+  data-listening="Listening. Watch for a steady peak while you switch an appliance off and on."
+  data-quiet="Signal too weak. Check your microphone."
+  data-stopped="Stopped. Back to the silent demo."
+  data-finished="One minute complete. Back to the silent demo."
+  data-denied="Microphone access denied. Allow it in your browser’s site settings to try again."
+  data-unavailable="Microphone unavailable. Check the input and open this HTTPS page in Safari or another supported browser."
+  data-interrupted="Audio input interrupted. Check the microphone and try again."
+  data-timeout="Microphone request timed out. Check your permissions and try again.">
+  <div class="scope-head"><h2>Peak frequency</h2><span id="mode">Silent demo</span></div>
+  <b id="peak">—</b>
+  <svg viewBox="0 0 600 184" preserveAspectRatio="none" aria-hidden="true" fill="none">
+    <path stroke="#394b43" stroke-width="1" d="M0 6H600M0 64H600M0 122H600M0 180H600M200 0V184M400 0V184"/>
+    <g stroke-width="5.5" stroke-linecap="round">
+      <path id="low-bars" stroke="#c2fb57"/>
+      <path id="mid-bars" stroke="#59ddd5"/>
+      <path id="high-bars" stroke="#b6a1fd"/>
+    </g>
+  </svg>
+  <div class="ticks" aria-hidden="true"><span>20 Hz</span><span>200</span><span>2k</span><span>20k</span></div>
+  <dl>
+    <div><dt>Low</dt><dd id="low-share">—</dd></div>
+    <div><dt>Mid</dt><dd id="mid-share">—</dd></div>
+    <div><dt>High</dt><dd id="high-share">—</dd></div>
+  </dl>
+  <div id="example">
+    <div class="split"><button type="button" id="fan" aria-pressed="true" disabled>Simulated fan</button>
+      <label for="tone">Frequency <b id="tone-value">180 Hz</b></label></div>
+    <input type="range" id="tone" min="60" max="500" value="180" step="1" disabled>
+  </div>
+  <button type="button" id="microphone" aria-describedby="privacy" disabled>Use microphone · 60 s</button>
+  <p id="status" role="status">Drag the slider to shift the peak. Tap Simulated fan to switch it off or back on.</p>
+  <figcaption id="privacy">Audio is analyzed on this device. Nothing is recorded or uploaded. Capture ends when you stop, leave the page or reach 60 seconds.</figcaption>
+</figure>
+<p>Frequency runs left to right. Height is relative to the strongest peak in this frame. Percentages show the share of energy in each band.</p>
+<h2>How do I find the source?</h2>
+<p>Put your phone where you hear the hum. Tap Use microphone and allow access. Find a peak that stays put for a few seconds. Leave the phone still and switch off one suspected appliance. Wait for it to stop, then turn it back on. Does that peak disappear and come back? <a href="/noiselab/en/guides/find-a-hum/">Follow the illustrated hum test →</a></p>
+<h2>How to read the spectrum</h2>
+<p>The bands cover lows (20–250 Hz), mids (250 Hz–2 kHz) and highs (2–20 kHz). The chart rescales to the strongest peak, so bar heights across two frames cannot tell you which was louder. Your browser or microphone may filter bass, and the sample rate limits the highest frequency shown. A peak alone cannot identify an appliance. <a href="/noiselab/en/guides/read-a-spectrum/">Read a spectrum and compare bands →</a></p>
+<h2>Compare the same room at night</h2>
+<p>Save a daytime reading and a nighttime reading in NoiseLab for iPhone. Compare average levels, peak frequencies and energy by band. Free, with no ads or saved audio.</p>
+<div class="store"><a class="download" href="https://apps.apple.com/app/id6852619992">View on the App Store</a><a href="/noiselab/en/">NoiseLab ↗</a></div>
+</main>
+<footer><a href="/noiselab/en/privacy/">Privacy policy</a><a href="/noiselab/en/guides/">Sound guides</a></footer>
+</body>
+</html>

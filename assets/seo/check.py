@@ -1,4 +1,5 @@
-"""Check GitHub Pages without network access. Run from the project root."""
+"""Check GitHub Pages offline. Use --sync-text to update the alternate sitemap."""
+import argparse
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -31,7 +32,7 @@ class Page(HTMLParser):
         return hits[0]
 
 
-def check_site():
+def check_site(sync_text=False):
     entries = ElementTree.parse(ROOT / "sitemap.xml").findall(".//{*}loc")
     urls = {n.text for n in entries}
     pages = {}
@@ -45,6 +46,17 @@ def check_site():
         assert page.one("html")["lang"] in LANGS
         page.one("h1")
         page.one("title")
+        if "/guides/" in url or "/tools/" in url:
+            page.one("ol", itemtype="https://schema.org/BreadcrumbList")
+            prefix = url.split("/tools/")[0].split("/guides/")[0] + "/"
+            path = [prefix if prefix != SITE else SITE + "?lang=zh-Hans"]
+            if not url.endswith("/guides/"):
+                path.append(prefix + "guides/")
+            assert [urljoin(url, a["href"]) for a in page.select("a", itemprop="item")] == path, url
+            count = len(path) + 1
+            assert len(page.select("li", itemprop="itemListElement", itemtype="https://schema.org/ListItem")) == count
+            assert len(page.select("span", itemprop="name")) == count
+            assert [int(a["content"]) for a in page.select("meta", itemprop="position")] == list(range(1, count+1))
         title = page.source.split("<title>")[1].split("</title>")[0]
         assert title and title not in titles, title
         titles.add(title)
@@ -95,6 +107,15 @@ def check_site():
         assert tool in graph[home] and tool in graph[guides], home
         for topic in ("measure-noise-iphone/", "speaker-interference/"):
             assert guides + topic in graph[tool] and tool in graph[guides + topic], tool
+        scope = SITE + prefix + "tools/spectrum-analyzer/"
+        for referrer in (home, guides, tool, guides + "find-a-hum/", guides + "read-a-spectrum/"):
+            assert scope in graph[referrer], referrer
+        assert {guides + "find-a-hum/", guides + "read-a-spectrum/"} <= graph[scope]
+        page = pages[scope]
+        assert page.one("script")["src"] == "/noiselab/spectrum.js"
+        policy = page.one("meta", **{"http-equiv": "Content-Security-Policy"})["content"]
+        assert "connect-src 'none'" in policy and "media-src 'none'" in policy
+        assert "disabled" in page.one("button", id="microphone")
     seen, pending = set(), [SITE+"en/"]
     while pending:
         url = pending.pop()
@@ -102,8 +123,15 @@ def check_site():
             seen.add(url)
             pending.extend(graph[url] - seen)
     assert seen == urls, urls - seen
+    text_map = ROOT / "sitemap.txt"
+    plain_urls = "".join(node.text + "\n" for node in entries)
+    if sync_text:
+        text_map.write_text(plain_urls, encoding="utf-8")
+    assert text_map.read_text(encoding="utf-8") == plain_urls, "Run check.py --sync-text"
     print(f"{len(seen)} pages, 4 languages, reciprocal alternates and internal links verified")
 
 
 if __name__ == "__main__":
-    check_site()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sync-text", action="store_true", help="Rebuild docs/sitemap.txt from sitemap.xml")
+    check_site(parser.parse_args().sync_text)

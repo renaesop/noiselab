@@ -74,3 +74,7 @@ footer {flex-wrap:wrap}
 .calculator .split.shares {font-size:15px}
 .try-tool {display:block;margin:22px 0;padding:16px 18px;border:1px solid #40534a;border-radius:16px;background:#16211d;line-height:1.5}
 .try-tool small {display:block;color:#a7bdb5;margin-top:4px}
+
+.crumbs {display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;list-style:none;padding:0;line-height:1.6;letter-spacing:0}
+.crumbs a {color:#b9cdc5}
+.crumbs li+li::before {content:"›";color:#7a938b;margin-right:10px}
