@@ -1,5 +1,6 @@
 """Check GitHub Pages offline. Use --sync-text to update the alternate sitemap."""
 import argparse
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -58,7 +59,11 @@ def check_site(sync_text=False):
             assert len(page.select("span", itemprop="name")) == count
             assert [int(a["content"]) for a in page.select("meta", itemprop="position")] == list(range(1, count+1))
         title = page.source.split("<title>")[1].split("</title>")[0]
+        title = unescape(title)
         assert title and title not in titles, title
+        assert len(title) <= 70, (url, "Title too long", len(title))
+        if "/tools/" in url:
+            assert page.one("meta", property="og:title")["content"] == title, url
         titles.add(title)
         if "location.replace" in page.source:
             assert url.endswith("?lang=zh-Hans") and "if (!location.search)" in page.source, url
