@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6852619992">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デシベル合成計算機｜60 dB の音が 2 つ重なると何 dB？ | NoiseLab</title>
+<meta name="description" content="独立した 60 dB の音が 2 つ重なると約 63 dB。スライダーで 2 つの音のレベルを変えると、合成したレベル、増加分、エネルギーの割合がわかります。">
+<link rel="canonical" href="https://renaesop.github.io/noiselab/ja/tools/decibel-calculator/">
+<link rel="alternate" hreflang="zh-Hans" href="https://renaesop.github.io/noiselab/tools/decibel-calculator/">
+<link rel="alternate" hreflang="zh-Hant" href="https://renaesop.github.io/noiselab/zh-Hant/tools/decibel-calculator/">
+<link rel="alternate" hreflang="en" href="https://renaesop.github.io/noiselab/en/tools/decibel-calculator/">
+<link rel="alternate" hreflang="ja" href="https://renaesop.github.io/noiselab/ja/tools/decibel-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://renaesop.github.io/noiselab/en/tools/decibel-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="デシベル合成計算機｜60 dB の音が 2 つ重なると何 dB？ | NoiseLab">
+<meta property="og:description" content="独立した 60 dB の音が 2 つ重なると約 63 dB。スライダーで 2 つの音のレベルを変えると、合成したレベル、増加分、エネルギーの割合がわかります。">
+<meta property="og:url" content="https://renaesop.github.io/noiselab/ja/tools/decibel-calculator/">
+<meta property="og:image" content="https://renaesop.github.io/noiselab/launch/hum-ja.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/noiselab/style.css">
+<link rel="icon" href="/noiselab/icon.svg">
+</head>
+<body>
+<nav><a href="/noiselab/ja/"><img width="42" height="42" src="/noiselab/icon.svg" alt="">NoiseLab</a><a href="/noiselab/ja/guides/">音のガイド</a></nav>
+<div class="langs"><a lang="zh-Hans" hreflang="zh-Hans" href="/noiselab/tools/decibel-calculator/">简体中文</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/noiselab/zh-Hant/tools/decibel-calculator/">繁體中文</a> · <a lang="en" hreflang="en" href="/noiselab/en/tools/decibel-calculator/">English</a> · <a lang="ja" hreflang="ja" href="/noiselab/ja/tools/decibel-calculator/">日本語</a></div>
+<main>
+<p class="edition">NOISELAB &nbsp; / &nbsp; デシベル合成計算機</p>
+<h1>60 dB の扇風機を 2 台回すと何 dB？</h1>
+<p class="lead">同じ席で聞くと約 63 dB です。片方を 50 dB にしてみましょう。その扇風機を止めると、どれくらい静かになるでしょうか。</p>
+<figure class="plot calculator">
+  <h2 id="combined-label">合成レベル</h2>
+  <output id="total" for="level-a level-b" aria-labelledby="combined-label">63.0 dB</output>
+  <div class="split gain"><span>大きい方の音からの増加分</span><b id="gain">+3.0 dB</b></div>
+  <div class="split"><label for="level-a">音源 A</label><b id="level-a-value">60 dB</b></div>
+  <input id="level-a" type="range" min="0" max="120" step="1" value="60" disabled>
+  <div class="split"><label for="level-b">音源 B</label><b id="level-b-value">60 dB</b></div>
+  <input id="level-b" type="range" min="0" max="120" step="1" value="60" disabled>
+  <div class="presets">
+    <button type="button" data-levels="60,60" disabled>60 + 60 dB</button>
+    <button type="button" data-levels="60,50" disabled>60 + 50 dB</button>
+    <button type="button" data-levels="40,70" disabled>40 + 70 dB</button>
+  </div>
+  <div>音のエネルギーの割合</div>
+  <div class="bands" aria-hidden="true"><span id="share-a" style="width:50%"></span></div>
+  <div class="split shares"><span class="portion-a">A · <b id="level-a-share">50.0%</b></span><span class="portion-b">B · <b id="level-b-share">50.0%</b></span></div>
+  <figcaption>スライダーを動かすか、数値の組み合わせを選んでください。計算はブラウザ内で完結します。マイクは使わず、音も出ません。</figcaption>
+</figure>
+<script src="/noiselab/combine.js" defer></script>
+<h2>なぜ 3 dB しか増えないの？</h2>
+<p>デシベルは対数で表します。互いに無相関で同じレベルの音が 2 つ重なると、エネルギーは 2 倍になり、約 3 dB 上がります。60 dB と 50 dB の場合、小さい方が占めるエネルギーは全体の約 9%。こちらを止めても、下がるのは約 0.4 dB です。</p>
+<p><small><a href="https://www.osha.gov/otm/section-3-health-hazards/chapter-5">計算式は米国労働安全衛生局の技術マニュアル付録 B.3 を参照 ↗</a></small></p>
+<h2>iPhone で確かめてみる</h2>
+<p>スマホを同じ位置に置き、扇風機を 1 台ずつ動かしてから、2 台同時に回します。周波数補正と測定時間をそろえて、エネルギー平均を比べてください。ほかの音が十分小さい場所で試しましょう。背景音が大きいと、合成するときにその音を二重に数えてしまいます。 <a href="/noiselab/ja/guides/measure-noise-iphone/">iPhone で測る →</a></p>
+<p>周波数が同じで位相差が一定の音は、強め合ったり打ち消し合ったりします。その場合にはこの計算機は使えません。 <a href="/noiselab/ja/guides/speaker-interference/">音の干渉を知る →</a></p>
+<div class="store"><a class="download" href="https://apps.apple.com/app/id6852619992">App Store で見る</a><a href="/noiselab/ja/">NoiseLab ↗</a></div>
+</main>
+<footer><a href="/noiselab/ja/privacy/">プライバシーポリシー</a><a href="/noiselab/ja/guides/">音のガイド</a></footer>
+</body>
+</html>

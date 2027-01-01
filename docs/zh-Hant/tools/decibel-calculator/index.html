@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6852619992">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分貝加總計算機｜兩個 60 dB 的聲源合起來有多響？ | NoiseLab</title>
+<meta name="description" content="兩個獨立的 60 dB 聲源合起來約 63 dB。拖曳滑桿，試算總分貝、增加的分貝數與兩個聲源各自的能量占比。">
+<link rel="canonical" href="https://renaesop.github.io/noiselab/zh-Hant/tools/decibel-calculator/">
+<link rel="alternate" hreflang="zh-Hans" href="https://renaesop.github.io/noiselab/tools/decibel-calculator/">
+<link rel="alternate" hreflang="zh-Hant" href="https://renaesop.github.io/noiselab/zh-Hant/tools/decibel-calculator/">
+<link rel="alternate" hreflang="en" href="https://renaesop.github.io/noiselab/en/tools/decibel-calculator/">
+<link rel="alternate" hreflang="ja" href="https://renaesop.github.io/noiselab/ja/tools/decibel-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://renaesop.github.io/noiselab/en/tools/decibel-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="分貝加總計算機｜兩個 60 dB 的聲源合起來有多響？ | NoiseLab">
+<meta property="og:description" content="兩個獨立的 60 dB 聲源合起來約 63 dB。拖曳滑桿，試算總分貝、增加的分貝數與兩個聲源各自的能量占比。">
+<meta property="og:url" content="https://renaesop.github.io/noiselab/zh-Hant/tools/decibel-calculator/">
+<meta property="og:image" content="https://renaesop.github.io/noiselab/launch/hum-tw.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/noiselab/style.css">
+<link rel="icon" href="/noiselab/icon.svg">
+</head>
+<body>
+<nav><a href="/noiselab/zh-Hant/"><img width="42" height="42" src="/noiselab/icon.svg" alt="">NoiseLab</a><a href="/noiselab/zh-Hant/guides/">聲音指南</a></nav>
+<div class="langs"><a lang="zh-Hans" hreflang="zh-Hans" href="/noiselab/tools/decibel-calculator/">简体中文</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/noiselab/zh-Hant/tools/decibel-calculator/">繁體中文</a> · <a lang="en" hreflang="en" href="/noiselab/en/tools/decibel-calculator/">English</a> · <a lang="ja" hreflang="ja" href="/noiselab/ja/tools/decibel-calculator/">日本語</a></div>
+<main>
+<p class="edition">NOISELAB &nbsp; / &nbsp; 分貝加總計算機</p>
+<h1>兩台電扇各 60 dB，一起開有多響？</h1>
+<p class="lead">坐在同一個位子上，兩台電扇一起開約為 63 dB。試著把其中一台調到 50 dB，再看看關掉它能安靜多少。</p>
+<figure class="plot calculator">
+  <h2 id="combined-label">總音量</h2>
+  <output id="total" for="level-a level-b" aria-labelledby="combined-label">63.0 dB</output>
+  <div class="split gain"><span>比單獨較響的聲源增加</span><b id="gain">+3.0 dB</b></div>
+  <div class="split"><label for="level-a">聲源 A</label><b id="level-a-value">60 dB</b></div>
+  <input id="level-a" type="range" min="0" max="120" step="1" value="60" disabled>
+  <div class="split"><label for="level-b">聲源 B</label><b id="level-b-value">60 dB</b></div>
+  <input id="level-b" type="range" min="0" max="120" step="1" value="60" disabled>
+  <div class="presets">
+    <button type="button" data-levels="60,60" disabled>60 + 60 dB</button>
+    <button type="button" data-levels="60,50" disabled>60 + 50 dB</button>
+    <button type="button" data-levels="40,70" disabled>40 + 70 dB</button>
+  </div>
+  <div>能量占比</div>
+  <div class="bands" aria-hidden="true"><span id="share-a" style="width:50%"></span></div>
+  <div class="split shares"><span class="portion-a">A · <b id="level-a-share">50.0%</b></span><span class="portion-b">B · <b id="level-b-share">50.0%</b></span></div>
+  <figcaption>拖曳滑桿或選一組讀數。計算都在這一頁完成，不用麥克風，也不會發出聲音。</figcaption>
+</figure>
+<script src="/noiselab/combine.js" defer></script>
+<h2>為什麼只增加 3 分貝？</h2>
+<p>分貝用的是對數刻度。兩個互不相關、音量相同的聲源一起運作時，能量加倍，聲級約增加 3 分貝。如果一台是 60 dB，另一台是 50 dB，較小聲的那台只占總能量約 9%。關掉它，讀數大約會降 0.4 dB。</p>
+<p><small><a href="https://www.osha.gov/otm/section-3-health-hazards/chapter-5">計算方式參考美國職業安全衛生署《技術手冊》附錄 B.3 ↗</a></small></p>
+<h2>想用手機試試看？</h2>
+<p>讓手機留在原位，使用相同的頻率加權與量測時間，分別量兩台電扇單獨運轉時的平均聲級，再量兩台一起運轉的結果。房間裡的背景音要夠小，否則直接加總會重複計入背景音。 <a href="/noiselab/zh-Hant/guides/measure-noise-iphone/">用 iPhone 實測 →</a></p>
+<p>兩個同頻率、相位差固定的聲音可能互相增強或抵銷，不適用這個計算機。 <a href="/noiselab/zh-Hant/guides/speaker-interference/">認識聲音干涉 →</a></p>
+<div class="store"><a class="download" href="https://apps.apple.com/app/id6852619992">在 App Store 查看</a><a href="/noiselab/zh-Hant/">NoiseLab ↗</a></div>
+</main>
+<footer><a href="/noiselab/zh-Hant/privacy/">隱私政策</a><a href="/noiselab/zh-Hant/guides/">聲音指南</a></footer>
+</body>
+</html>

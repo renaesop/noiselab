@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <linearGradient id="field" x1=".088" y1="0" x2=".635" y2="1">
+    <stop stop-color="#1f2b1f"/><stop offset="1" stop-color="#060a0b"/>
+  </linearGradient>
+  <rect width="1024" height="1024" rx="220" fill="url(#field)"/>
+  <path stroke="#c2fb57" stroke-width="94" stroke-linecap="round"
+        d="M207 467v91 M329 354v316 M451 231v562 M573 399v226 M695 315v394 M817 452v120"/>
+</svg>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6852619992">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decibel addition calculator | How loud is 60 dB plus 60 dB? | NoiseLab</title>
+<meta name="description" content="Two independent 60 dB sources add up to about 63 dB. Combine two sound levels, compare the increase and see how much energy each source contributes.">
+<link rel="canonical" href="https://renaesop.github.io/noiselab/en/tools/decibel-calculator/">
+<link rel="alternate" hreflang="zh-Hans" href="https://renaesop.github.io/noiselab/tools/decibel-calculator/">
+<link rel="alternate" hreflang="zh-Hant" href="https://renaesop.github.io/noiselab/zh-Hant/tools/decibel-calculator/">
+<link rel="alternate" hreflang="en" href="https://renaesop.github.io/noiselab/en/tools/decibel-calculator/">
+<link rel="alternate" hreflang="ja" href="https://renaesop.github.io/noiselab/ja/tools/decibel-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://renaesop.github.io/noiselab/en/tools/decibel-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Decibel addition calculator | How loud is 60 dB plus 60 dB? | NoiseLab">
+<meta property="og:description" content="Two independent 60 dB sources add up to about 63 dB. Combine two sound levels, compare the increase and see how much energy each source contributes.">
+<meta property="og:url" content="https://renaesop.github.io/noiselab/en/tools/decibel-calculator/">
+<meta property="og:image" content="https://renaesop.github.io/noiselab/launch/hum-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/noiselab/style.css">
+<link rel="icon" href="/noiselab/icon.svg">
+</head>
+<body>
+<nav><a href="/noiselab/en/"><img width="42" height="42" src="/noiselab/icon.svg" alt="">NoiseLab</a><a href="/noiselab/en/guides/">Sound guides</a></nav>
+<div class="langs"><a lang="zh-Hans" hreflang="zh-Hans" href="/noiselab/tools/decibel-calculator/">简体中文</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/noiselab/zh-Hant/tools/decibel-calculator/">繁體中文</a> · <a lang="en" hreflang="en" href="/noiselab/en/tools/decibel-calculator/">English</a> · <a lang="ja" hreflang="ja" href="/noiselab/ja/tools/decibel-calculator/">日本語</a></div>
+<main>
+<p class="edition">NOISELAB &nbsp; / &nbsp; Decibel addition calculator</p>
+<h1>How loud are two 60 dB fans together?</h1>
+<p class="lead">About 63 dB at the same seat. Now turn one fan down to 50 dB in the calculator. How much quieter would the room get if you switched that fan off?</p>
+<figure class="plot calculator">
+  <h2 id="combined-label">Combined level</h2>
+  <output id="total" for="level-a level-b" aria-labelledby="combined-label">63.0 dB</output>
+  <div class="split gain"><span>Above the louder source</span><b id="gain">+3.0 dB</b></div>
+  <div class="split"><label for="level-a">Source A</label><b id="level-a-value">60 dB</b></div>
+  <input id="level-a" type="range" min="0" max="120" step="1" value="60" disabled>
+  <div class="split"><label for="level-b">Source B</label><b id="level-b-value">60 dB</b></div>
+  <input id="level-b" type="range" min="0" max="120" step="1" value="60" disabled>
+  <div class="presets">
+    <button type="button" data-levels="60,60" disabled>60 + 60 dB</button>
+    <button type="button" data-levels="60,50" disabled>60 + 50 dB</button>
+    <button type="button" data-levels="40,70" disabled>40 + 70 dB</button>
+  </div>
+  <div>Share of sound energy</div>
+  <div class="bands" aria-hidden="true"><span id="share-a" style="width:50%"></span></div>
+  <div class="split shares"><span class="portion-a">A · <b id="level-a-share">50.0%</b></span><span class="portion-b">B · <b id="level-b-share">50.0%</b></span></div>
+  <figcaption>Move a slider or pick a pair of levels. The calculation runs in your browser, with no microphone or audio playback.</figcaption>
+</figure>
+<script src="/noiselab/combine.js" defer></script>
+<h2>Why only 3 dB more?</h2>
+<p>Decibels use a logarithmic scale. Two uncorrelated sources at the same level double the sound energy, a rise of about 3 dB. At 60 and 50 dB, the quieter fan accounts for only about 9% of the total energy. Turning it off cuts the level by about 0.4 dB.</p>
+<p><small><a href="https://www.osha.gov/otm/section-3-health-hazards/chapter-5">See the calculation in the OSHA Technical Manual, appendix B.3 ↗</a></small></p>
+<h2>Try it with your phone</h2>
+<p>Keep the phone in one spot. Measure each fan alone, then both together. Use energy averages with the same weighting and duration each time. Choose a room where the background is much quieter than either fan. Otherwise you count the background twice when combining the individual readings. <a href="/noiselab/en/guides/measure-noise-iphone/">Measure with an iPhone →</a></p>
+<p>Two tones at the same frequency with a fixed phase relationship can reinforce or cancel each other. This calculator does not model that interference. <a href="/noiselab/en/guides/speaker-interference/">Explore sound interference →</a></p>
+<div class="store"><a class="download" href="https://apps.apple.com/app/id6852619992">View on the App Store</a><a href="/noiselab/en/">NoiseLab ↗</a></div>
+</main>
+<footer><a href="/noiselab/en/privacy/">Privacy policy</a><a href="/noiselab/en/guides/">Sound guides</a></footer>
+</body>
+</html>

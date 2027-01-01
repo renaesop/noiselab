@@ -24,6 +24,8 @@
 
 [20 到 80 分贝的区别](https://renaesop.github.io/noiselab/guides/decibel-examples/) · [敲击前后 dBFS 算例](https://renaesop.github.io/noiselab/guides/negative-dbfs/) · [手机分贝仪的精度](https://renaesop.github.io/noiselab/guides/sound-meter-accuracy/) · [单点干涉实验](https://renaesop.github.io/noiselab/guides/speaker-interference/)
 
+**两台风扇各 60 dB，一起开有多响？** [试试分贝叠加计算器](https://renaesop.github.io/noiselab/tools/decibel-calculator/) · [Try the dB calculator](https://renaesop.github.io/noiselab/en/tools/decibel-calculator/)
+
 ## 一分钟，找出房间里的低频声
 
 1. **放稳手机，点「开始实测」。** 看一眼主频。比如，房间里一直有一根 180 Hz 的尖峰。

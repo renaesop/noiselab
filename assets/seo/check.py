@@ -51,6 +51,9 @@ def check_site():
         if "location.replace" in page.source:
             assert url.endswith("?lang=zh-Hans") and "if (!location.search)" in page.source, url
         if "/privacy/" not in url:
+            banner = page.one("meta", name="apple-itunes-app")
+            assert banner["content"] == "app-id=" + STORE.split("/id")[-1], url
+            assert page.source.index('name="apple-itunes-app"') < page.source.index("<nav>"), url
             assert page.one("meta", name="description")["content"], url
             assert page.one("meta", property="og:url")["content"] == url
             image = page.one("meta", property="og:image")["content"]
@@ -85,6 +88,13 @@ def check_site():
                     graph[url].add(href)
             else:
                 assert (ROOT / urlsplit(href).path.removeprefix("/noiselab/")).is_file(), (url, href)
+    for prefix in ("", "en/", "ja/", "zh-Hant/"):
+        home = SITE + (prefix or "?lang=zh-Hans")
+        tool = SITE + prefix + "tools/decibel-calculator/"
+        guides = SITE + prefix + "guides/"
+        assert tool in graph[home] and tool in graph[guides], home
+        for topic in ("measure-noise-iphone/", "speaker-interference/"):
+            assert guides + topic in graph[tool] and tool in graph[guides + topic], tool
     seen, pending = set(), [SITE+"en/"]
     while pending:
         url = pending.pop()

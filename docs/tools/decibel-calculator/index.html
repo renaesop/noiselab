@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6852619992">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分贝叠加计算器｜两个 60 dB 的声源合起来有多响？ | NoiseLab</title>
+<meta name="description" content="两个独立的 60 dB 声源合起来约 63 dB。拖动滑块，算出总分贝、比单个声源多了多少，以及两个声源各占多少能量。">
+<link rel="canonical" href="https://renaesop.github.io/noiselab/tools/decibel-calculator/">
+<link rel="alternate" hreflang="zh-Hans" href="https://renaesop.github.io/noiselab/tools/decibel-calculator/">
+<link rel="alternate" hreflang="zh-Hant" href="https://renaesop.github.io/noiselab/zh-Hant/tools/decibel-calculator/">
+<link rel="alternate" hreflang="en" href="https://renaesop.github.io/noiselab/en/tools/decibel-calculator/">
+<link rel="alternate" hreflang="ja" href="https://renaesop.github.io/noiselab/ja/tools/decibel-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://renaesop.github.io/noiselab/en/tools/decibel-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="分贝叠加计算器｜两个 60 dB 的声源合起来有多响？ | NoiseLab">
+<meta property="og:description" content="两个独立的 60 dB 声源合起来约 63 dB。拖动滑块，算出总分贝、比单个声源多了多少，以及两个声源各占多少能量。">
+<meta property="og:url" content="https://renaesop.github.io/noiselab/tools/decibel-calculator/">
+<meta property="og:image" content="https://renaesop.github.io/noiselab/launch/hum-zh.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/noiselab/style.css">
+<link rel="icon" href="/noiselab/icon.svg">
+</head>
+<body>
+<nav><a href="/noiselab/?lang=zh-Hans"><img width="42" height="42" src="/noiselab/icon.svg" alt="">NoiseLab</a><a href="/noiselab/guides/">声音指南</a></nav>
+<div class="langs"><a lang="zh-Hans" hreflang="zh-Hans" href="/noiselab/tools/decibel-calculator/">简体中文</a> · <a lang="zh-Hant" hreflang="zh-Hant" href="/noiselab/zh-Hant/tools/decibel-calculator/">繁體中文</a> · <a lang="en" hreflang="en" href="/noiselab/en/tools/decibel-calculator/">English</a> · <a lang="ja" hreflang="ja" href="/noiselab/ja/tools/decibel-calculator/">日本語</a></div>
+<main>
+<p class="edition">NOISELAB &nbsp; / &nbsp; 分贝叠加计算器</p>
+<h1>两台风扇各 60 dB，一起开有多响？</h1>
+<p class="lead">在同一个座位上听，两台风扇一起开约为 63 dB。把其中一台调到 50 dB 再看看，关掉它能安静多少？</p>
+<figure class="plot calculator">
+  <h2 id="combined-label">合计声级</h2>
+  <output id="total" for="level-a level-b" aria-labelledby="combined-label">63.0 dB</output>
+  <div class="split gain"><span>比更响的那个声源高</span><b id="gain">+3.0 dB</b></div>
+  <div class="split"><label for="level-a">声源 A</label><b id="level-a-value">60 dB</b></div>
+  <input id="level-a" type="range" min="0" max="120" step="1" value="60" disabled>
+  <div class="split"><label for="level-b">声源 B</label><b id="level-b-value">60 dB</b></div>
+  <input id="level-b" type="range" min="0" max="120" step="1" value="60" disabled>
+  <div class="presets">
+    <button type="button" data-levels="60,60" disabled>60 + 60 dB</button>
+    <button type="button" data-levels="60,50" disabled>60 + 50 dB</button>
+    <button type="button" data-levels="40,70" disabled>40 + 70 dB</button>
+  </div>
+  <div>能量占比</div>
+  <div class="bands" aria-hidden="true"><span id="share-a" style="width:50%"></span></div>
+  <div class="split shares"><span class="portion-a">A · <b id="level-a-share">50.0%</b></span><span class="portion-b">B · <b id="level-b-share">50.0%</b></span></div>
+  <figcaption>拖动滑块或选一组读数。只在本页计算，无需麦克风，不会发声。</figcaption>
+</figure>
+<script src="/noiselab/combine.js" defer></script>
+<h2>为什么只多了 3 分贝？</h2>
+<p>分贝是对数刻度。两个互不相关、声级相同的声源一起工作时，能量翻倍，声级约增加 3 分贝。如果一台是 60 dB，另一台是 50 dB，较轻的那台只贡献约 9% 的总能量，关掉它，声级约降 0.4 dB。</p>
+<p><small><a href="https://www.osha.gov/otm/section-3-health-hazards/chapter-5">计算依据见美国职业安全与健康管理局《技术手册》附录 B.3 ↗</a></small></p>
+<h2>想用手机试一试？</h2>
+<p>把手机放在同一处，用同一种计权和相同的测量时长，分别测每台风扇单独运行时的平均声级，再测两台同时运行。尽量选底噪很低的房间，否则两次单独读数都会包含底噪，直接叠加就会算重。 <a href="/noiselab/guides/measure-noise-iphone/">用 iPhone 实测 →</a></p>
+<p>同频、相位关系固定的两个声音可能互相增强或抵消，这个计算器不适用。 <a href="/noiselab/guides/speaker-interference/">了解声音干涉 →</a></p>
+<div class="store"><a class="download" href="https://apps.apple.com/app/id6852619992">在 App Store 查看</a><a href="/noiselab/?lang=zh-Hans">NoiseLab ↗</a></div>
+</main>
+<footer><a href="/noiselab/privacy/?lang=zh-Hans">隐私政策</a><a href="/noiselab/guides/">声音指南</a></footer>
+</body>
+</html>
