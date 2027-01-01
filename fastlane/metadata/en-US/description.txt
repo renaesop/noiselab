@@ -1,3 +1,5 @@
+NoiseLab is a free iPhone decibel meter and spectrum analyzer. Check estimated sound levels, follow a frequency peak and compare your own readings on a noise map.
+
 The lights are off, but something is still humming. Is it the fridge, a fan or the power supply under your desk?
 
 Set your iPhone down, start measuring and look for a persistent spike. Switch off one appliance. If the spike vanishes and comes back when the appliance starts again, you have a lead.

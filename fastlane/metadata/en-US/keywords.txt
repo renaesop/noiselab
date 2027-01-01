@@ -1,1 +1,1 @@
-noise,meter,decibel,frequency,analyzer,acoustics,hum,map,interference,FFT,microphone,weather
+frequency,analyzer,fft,hum,buzz,ambient,acoustics,interference,microphone,weather,fan,low,level

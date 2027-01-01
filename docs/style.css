@@ -47,3 +47,11 @@ a:focus-visible,input:focus-visible {outline:2px solid #59ddd5;outline-offset:4p
 h1,nav,main,footer {overflow-wrap:anywhere}
 footer {flex-wrap:wrap}
 @media(max-width:480px){body{padding:24px 19px 42px} .langs{gap:6px 13px}.sample{font-size:16px} h1{letter-spacing:-.5px}}
+.screens {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px -4px 0;padding:4px}
+.screens img {display:block;width:100%;height:auto;border-radius:16px}
+.screens a {border-radius:16px}
+.screens a:hover {box-shadow:0 0 0 2px #c2fb57}
+@media(max-width:520px){
+  .screens {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:4px;padding-bottom:14px}
+  .screens a {flex:0 0 min(62%,240px);scroll-snap-align:start}
+}
